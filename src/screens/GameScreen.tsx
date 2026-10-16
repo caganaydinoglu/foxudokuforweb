@@ -1,0 +1,382 @@
+import { useEffect, useRef, useState } from 'react'
+import confetti from 'canvas-confetti'
+import { BarChart3, Check, Coins, Flame, Gift, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Timer, Trophy, X, Zap } from 'lucide-react'
+import { formatTime } from '../domain/sudoku'
+import type { GameApi } from '../game/useSudokuGame'
+import type { AppSettings } from '../store/settings'
+import { tactileFeedback } from '../store/feedback'
+import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
+import { randomFact } from '../store/foxFacts'
+import type { AuthUser } from '../store/firebase'
+import { BoardView } from '../components/BoardView'
+import { ActionBar, NumberPad } from '../components/Controls'
+import { FoxLogo } from '../components/FoxLogo'
+
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+
+const THEME_HEX = {
+  ORANGE: '#FF8C00',
+  CYAN: '#00B8D4',
+  EMERALD: '#00E676',
+  PURPLE: '#A55EEA',
+  GOLD: '#FFD60A',
+  ROSE: '#FF5FA2',
+} as const
+
+function celebrate(color: string) {
+  try {
+    const colors = [color, '#ffffff']
+    void confetti({ particleCount: 130, spread: 80, origin: { y: 0.6 }, colors })
+    window.setTimeout(
+      () => void confetti({ particleCount: 60, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }),
+      250,
+    )
+    window.setTimeout(
+      () => void confetti({ particleCount: 60, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }),
+      400,
+    )
+  } catch {
+    /* yoksay */
+  }
+}
+
+export function GameScreen({
+  game,
+  settings,
+  user,
+  coins,
+  onSignIn,
+  onNav,
+}: {
+  game: GameApi
+  settings: AppSettings
+  user: AuthUser | null
+  coins: number
+  onSignIn: () => void
+  onNav: (n: Nav) => void
+}) {
+  const { state, loading, streak } = game
+  const endRef = useRef<string | null>(null)
+  const [copied, setCopied] = useState(false)
+  const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
+  const [fact, setFact] = useState<string | null>(null)
+  const lastFact = useRef(-1)
+  const factTimer = useRef<number | null>(null)
+
+  const showFact = () => {
+    tactileFeedback(settings.vibrationEnabled, 'select')
+    const f = randomFact(lastFact.current)
+    lastFact.current = f.index
+    setFact(f.text)
+    if (factTimer.current !== null) window.clearTimeout(factTimer.current)
+    factTimer.current = window.setTimeout(() => setFact(null), 8000)
+  }
+
+  useEffect(() => () => {
+    if (factTimer.current !== null) window.clearTimeout(factTimer.current)
+  }, [])
+
+  // Oyun bitiminde tek seferlik geri bildirim (timer her saniye render eder, ref ile korunur)
+  useEffect(() => {
+    if (!state || (!state.gameWon && !state.gameLost)) {
+      endRef.current = null
+      return
+    }
+    const key = state.gameWon ? 'w' : 'l'
+    if (endRef.current !== key) {
+      endRef.current = key
+      tactileFeedback(settings.vibrationEnabled, state.gameWon ? 'win' : 'error')
+      if (state.gameWon) celebrate(THEME_HEX[settings.themeColor])
+      // Yeni kazanılan rozetler
+      const seen = loadSeenBadges()
+      const fresh = evaluateAchievements(game.stats).filter((e) => e.unlocked && !seen.has(e.def.id))
+      if (fresh.length > 0) {
+        setNewBadges(fresh)
+        saveSeenBadges(new Set([...seen, ...fresh.map((f) => f.def.id)]))
+        if (!state.gameWon) celebrate(THEME_HEX[settings.themeColor])
+      }
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state, settings.vibrationEnabled, settings.themeColor])
+
+  // Klavye: sayılar, oklar, sil, geri al, ipucu
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => {
+      if (!state || state.gameWon || state.gameLost) return
+      if (e.key >= '1' && e.key <= '9') {
+        const n = Number(e.key)
+        if (n <= state.gridSize) {
+          tactileFeedback(settings.vibrationEnabled, 'tap')
+          game.inputNumber(n)
+        }
+      } else if (e.key === 'Backspace' || e.key === 'Delete' || e.key === '0') {
+        tactileFeedback(settings.vibrationEnabled, 'tap')
+        game.erase()
+      } else if (e.key === 'u' || e.key === 'U') {
+        game.undo()
+      } else if (e.key === 'h' || e.key === 'H') {
+        game.useHint()
+      } else if (e.key.startsWith('Arrow')) {
+        e.preventDefault()
+        const r = state.selectedRow < 0 ? 0 : state.selectedRow
+        const c = state.selectedCol < 0 ? 0 : state.selectedCol
+        if (e.key === 'ArrowUp') game.selectCell(Math.max(0, r - 1), c)
+        if (e.key === 'ArrowDown') game.selectCell(Math.min(state.gridSize - 1, r + 1), c)
+        if (e.key === 'ArrowLeft') game.selectCell(r, Math.max(0, c - 1))
+        if (e.key === 'ArrowRight') game.selectCell(r, Math.min(state.gridSize - 1, c + 1))
+      }
+    }
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [game, state, settings.vibrationEnabled])
+
+  return (
+    <>
+      <header className="topbar">
+        <div className="brand fox-zone">
+          <button className="fox-btn" onClick={showFact} title="Tilkiye dokun, bilgi versin" aria-label="Tilki bilgisi">
+            <FoxLogo size={32} />
+          </button>
+          <span className="brand-text">FOXUDOKU<span className="brand-sub">powered by <b>CGN</b></span></span>
+          {fact && (
+            <div className="fox-bubble" onClick={() => setFact(null)}>
+              <b>Tilki diyor ki</b>
+              <p>{fact}</p>
+            </div>
+          )}
+        </div>
+        <div className="top-actions">
+          <button className="streak-pill" onClick={() => onNav('streak')} title="Seriler">
+            <Flame size={16} /> {streak}
+          </button>
+          <button className="coin-pill" onClick={() => onNav('shop')} title="Mağaza">
+            <Coins size={15} /> {coins}
+          </button>
+          {user ? (
+            <button
+              className="avatar"
+              onClick={() => onNav('settings')}
+              title={user.displayName ?? 'Hesabım'}
+              style={{ overflow: 'hidden', padding: 0 }}
+            >
+              {user.photoUrl ? (
+                <img src={user.photoUrl} alt="" width={32} height={32} style={{ display: 'block' }} />
+              ) : (
+                (user.displayName?.slice(0, 1) ?? 'U').toUpperCase()
+              )}
+            </button>
+          ) : (
+            <button className="avatar" onClick={onSignIn} title="Google ile giriş yap">
+              G
+            </button>
+          )}
+          <button
+            className="icon-btn"
+            title="Yeni oyun"
+            onClick={() => {
+              tactileFeedback(settings.vibrationEnabled, 'tap')
+              game.startNewGame()
+            }}
+          >
+            <Plus size={20} />
+          </button>
+          <button className="icon-btn" title="Ayarlar" onClick={() => onNav('settings')}>
+            <SettingsIcon size={20} />
+          </button>
+        </div>
+      </header>
+
+      {loading || !state ? (
+        <div className="loading">
+          <div className="spinner" />
+        </div>
+      ) : (
+        <>
+          <div className="meta">
+            <span className="meta-item">
+              <Star size={13} /> {state.difficulty}
+            </span>
+            {!settings.hardcoreMode && (
+              <>
+                <span className="sep">|</span>
+                <span className="meta-item err">
+                  <X size={13} strokeWidth={3} /> HATALAR: {state.mistakes}/{state.mistakeLimit}
+                </span>
+              </>
+            )}
+            {!settings.relaxationMode && (
+              <>
+                <span className="sep">|</span>
+                <span className="meta-item t">
+                  <Timer size={13} /> {formatTime(state.timeElapsed)}
+                </span>
+              </>
+            )}
+            <span className="sep">|</span>
+            <span>
+              {state.gridSize}x{state.gridSize}
+            </span>
+            {state.mistakeLimit > 3 && (
+              <span className="meta-item t" title="Zırh aktif">
+                <Shield size={13} />
+              </span>
+            )}
+            {state.scoreMult > 1 && (
+              <span className="meta-item t" title="Altın zar ×1,5">
+                <Zap size={13} /> ×1,5
+              </span>
+            )}
+            {state.freeHints > 0 && (
+              <span className="meta-item t" title="Bedava ipucu">
+                <Gift size={13} />
+              </span>
+            )}
+          </div>
+
+          <div className="game-layout">
+            <div className="board-wrap">
+              <BoardView
+                key={state.gameId}
+                board={state.board}
+                selectedRow={state.selectedRow}
+                selectedCol={state.selectedCol}
+                errorRow={state.errorRow}
+                errorCol={state.errorCol}
+                hideError={settings.hardcoreMode}
+                won={state.gameWon}
+                onCell={(r, c) => {
+                  tactileFeedback(settings.vibrationEnabled, 'select')
+                  game.selectCell(r, c)
+                }}
+              />
+            </div>
+
+            <div className="controls">
+              <NumberPad
+                size={state.gridSize}
+                onNumber={(n) => {
+                  if (state.errorRow !== -1 && !settings.hardcoreMode) tactileFeedback(settings.vibrationEnabled, 'error')
+                  else tactileFeedback(settings.vibrationEnabled, 'tap')
+                  game.inputNumber(n)
+                }}
+              />
+              <ActionBar
+                canUndo={state.history.length > 0}
+                canErase={state.selectedRow !== -1}
+                hints={state.hintsRemaining}
+                hintsTotal={state.hintsTotal}
+                onUndo={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  game.undo()
+                }}
+                onErase={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  game.erase()
+                }}
+                onHint={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  game.useHint()
+                }}
+              />
+              <div className="footer-note">
+                Klavye: <kbd>1</kbd>–<kbd>9</kbd> yaz • <kbd>←↑↓→</kbd> seç • <kbd>⌫</kbd> sil • <kbd>U</kbd> geri al •{' '}
+                <kbd>H</kbd> ipucu
+              </div>
+            </div>
+          </div>
+
+          {(state.gameWon || state.gameLost) && (
+            <div className="overlay">
+              <div className="dialog">
+                <h2>{state.gameWon ? 'Tebrikler Kazandınız!' : 'Oyun Bitti. Başarısız Oldunuz.'}</h2>
+                <div style={{ color: 'var(--on-surface-variant)' }}>Süre: {formatTime(state.timeElapsed)}</div>
+                <div className="score">Puan: {state.score}</div>
+                {state.badge && (
+                  <div>
+                    <span className={state.badge === 'Başarısız' ? 'badge-pill bad' : 'badge-pill'}>
+                      {state.badge === 'Başarısız' ? <X size={15} /> : <Medal size={15} />} {state.badge}
+                    </span>
+                  </div>
+                )}
+                <button className="btn" onClick={() => { setNewBadges([]); game.startNewGame() }}>
+                  YENİ OYUN
+                </button>
+                {state.gameWon && (
+                  <button
+                    className="btn ghost"
+                    onClick={async () => {
+                      const text =
+                        `FOXUDOKU ${state.gridSize}x${state.gridSize} ${state.difficulty} — ` +
+                        `${state.score} puan, süre ${formatTime(state.timeElapsed)}, ` +
+                        `ipucu ${3 - state.hintsRemaining}` +
+                        (state.badge ? `, rozet: ${state.badge}` : '') +
+                        `. Sen de oyna: https://foxudoku.web.app`
+                      try {
+                        if (navigator.share) {
+                          await navigator.share({ title: 'FOXUDOKU skorum', text })
+                        } else {
+                          await navigator.clipboard.writeText(text)
+                          setCopied(true)
+                          window.setTimeout(() => setCopied(false), 2000)
+                        }
+                      } catch {
+                        /* iptal */
+                      }
+                    }}
+                  >
+                    {copied ? <Check size={16} /> : <Share2 size={16} />}
+                    {copied ? 'Kopyalandı!' : 'Skoru Paylaş'}
+                  </button>
+                )}
+                <div className="btn-row">
+                  <button className="btn ghost" onClick={() => onNav('stats')}>
+                    <BarChart3 size={16} /> İstatistikler
+                  </button>
+                  <button className="btn ghost" onClick={() => onNav('streak')}>
+                    <Flame size={16} /> Seri
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {newBadges.length > 0 && (
+            <div className="overlay">
+              <div className="dialog">
+                <h2>Yeni Rozet!</h2>
+                <div className="unlock-list">
+                  {newBadges.map((b) => {
+                    const Icon = b.def.icon
+                    return (
+                      <div key={b.def.id} className="unlock-item">
+                        <div className={`badge-ico cat-${b.def.category}`}>
+                          <Icon size={24} />
+                        </div>
+                        <div>
+                          <b>{b.def.name}</b>
+                          <span>{b.def.desc}</span>
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+                <button className="btn" onClick={() => setNewBadges([])}>
+                  Harika!
+                </button>
+                <button
+                  className="btn ghost"
+                  onClick={() => {
+                    setNewBadges([])
+                    onNav('badges')
+                  }}
+                >
+                  <Trophy size={16} /> Tüm Rozetler
+                </button>
+              </div>
+            </div>
+          )}
+        </>
+      )}
+    </>
+  )
+}

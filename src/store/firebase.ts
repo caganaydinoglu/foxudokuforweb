@@ -1,0 +1,212 @@
+// Firebase Auth (Google) + Firestore senkronu.
+// Android'deki FirebaseManager'ın web karşılığı:
+// koleksiyon: users/{uid}/game_stats, docId: `${timestamp}_${gridSize}_${score}`
+// Firebase SDK lazy-load edilir — giriş yapılmadıkça ana pakete girmez.
+import type { FirebaseApp } from 'firebase/app'
+import type { Auth, User } from 'firebase/auth'
+import type { Firestore } from 'firebase/firestore'
+import { replaceStats, type GameStat } from './stats'
+
+export interface AuthUser {
+  uid: string
+  displayName: string | null
+  email: string | null
+  photoUrl: string | null
+}
+
+function env(name: string): string {
+  return (import.meta.env[name] as string | undefined ?? '').trim()
+}
+
+export const isFirebaseConfigured =
+  env('VITE_FIREBASE_API_KEY').length > 0 &&
+  env('VITE_FIREBASE_AUTH_DOMAIN').length > 0 &&
+  env('VITE_FIREBASE_PROJECT_ID').length > 0
+
+let app: FirebaseApp | null = null
+let auth: Auth | null = null
+let db: Firestore | null = null
+let loadPromise: Promise<{ auth: Auth; db: Firestore } | null> | null = null
+
+function getFirebase(): Promise<{ auth: Auth; db: Firestore } | null> {
+  if (!isFirebaseConfigured) return Promise.resolve(null)
+  if (auth && db) return Promise.resolve({ auth, db })
+  if (!loadPromise) {
+    loadPromise = (async () => {
+      try {
+        const { initializeApp, getApps } = await import('firebase/app')
+        if (!app) {
+          app =
+            getApps().length > 0
+              ? getApps()[0]!
+              : initializeApp({
+                  apiKey: env('VITE_FIREBASE_API_KEY'),
+                  authDomain: env('VITE_FIREBASE_AUTH_DOMAIN'),
+                  projectId: env('VITE_FIREBASE_PROJECT_ID'),
+                  storageBucket: env('VITE_FIREBASE_STORAGE_BUCKET') || undefined,
+                  messagingSenderId: env('VITE_FIREBASE_MESSAGING_SENDER_ID') || undefined,
+                  appId: env('VITE_FIREBASE_APP_ID') || undefined,
+                })
+        }
+        const { getAuth } = await import('firebase/auth')
+        const { getFirestore } = await import('firebase/firestore')
+        auth = getAuth(app)
+        db = getFirestore(app)
+        return { auth, db }
+      } catch {
+        loadPromise = null
+        return null
+      }
+    })()
+  }
+  return loadPromise
+}
+
+export function toAuthUser(u: User): AuthUser {
+  return {
+    uid: u.uid,
+    displayName: u.displayName ?? u.email?.split('@')[0] ?? 'Kullanıcı',
+    email: u.email,
+    photoUrl: u.photoURL,
+  }
+}
+
+export function subscribeAuth(cb: (u: AuthUser | null) => void): () => void {
+  if (!isFirebaseConfigured) return () => {}
+  let unsub: (() => void) | null = null
+  let cancelled = false
+  void (async () => {
+    const fb = await getFirebase()
+    if (!fb || cancelled) return
+    const { onAuthStateChanged } = await import('firebase/auth')
+    if (cancelled) return
+    unsub = onAuthStateChanged(fb.auth, (u) => cb(u ? toAuthUser(u) : null))
+  })()
+  return () => {
+    cancelled = true
+    unsub?.()
+  }
+}
+
+export async function signInWithGoogle(): Promise<AuthUser> {
+  const fb = await getFirebase()
+  if (!fb) throw new Error('Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).')
+  const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth')
+  const provider = new GoogleAuthProvider()
+  provider.setCustomParameters({ prompt: 'select_account' })
+  try {
+    const cred = await signInWithPopup(fb.auth, provider)
+    return toAuthUser(cred.user)
+  } catch (e: unknown) {
+    const code = (e as { code?: string })?.code ?? ''
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      throw new Error('Giriş işlemi iptal edildi.')
+    }
+    if (code === 'auth/popup-blocked') {
+      throw new Error('Açılır pencere engellendi. Tarayıcıda izin verip tekrar dene.')
+    }
+    if (code === 'auth/unauthorized-domain') {
+      throw new Error('Bu adres Firebase’de yetkili değil. Console → Authentication → Authorized domains’e ekle.')
+    }
+    throw new Error('Google ile giriş başarısız oldu.')
+  }
+}
+
+export async function signOutUser(): Promise<void> {
+  const fb = await getFirebase()
+  if (!fb) return
+  const { signOut } = await import('firebase/auth')
+  await signOut(fb.auth)
+}
+
+function statDoc(stat: { timestamp: number; gridSize: number; score: number }) {
+  return `${stat.timestamp}_${stat.gridSize}_${stat.score}`
+}
+
+export async function uploadStat(
+  user: AuthUser,
+  stat: { gridSize: number; difficulty: string; timeTakenSeconds: number; hintsUsed: number; score: number; badge: string | null; timestamp: number },
+): Promise<void> {
+  const fb = await getFirebase()
+  if (!fb) return
+  try {
+    const { doc, setDoc } = await import('firebase/firestore')
+    const ref = doc(fb.db, 'users', user.uid, 'game_stats', statDoc(stat))
+    await setDoc(
+      ref,
+      {
+        gridSize: stat.gridSize,
+        difficulty: stat.difficulty,
+        timeTakenSeconds: stat.timeTakenSeconds,
+        hintsUsed: stat.hintsUsed,
+        score: stat.score,
+        badge: stat.badge,
+        timestamp: stat.timestamp,
+      },
+      { merge: true },
+    )
+  } catch {
+    /* çevrimdışı vb. — yerel kayıt durur, sonraki senkron tamamlar */
+  }
+}
+
+export interface SyncResult {
+  merged: GameStat[]
+  uploaded: number
+  downloaded: number
+}
+
+// Android syncWithCloud ile aynı iki yönlü birleştirme
+export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<SyncResult> {
+  const fb = await getFirebase()
+  if (!fb) throw new Error('Firebase yapılandırılmadı.')
+  const { collection, getDocs, doc, setDoc } = await import('firebase/firestore')
+  const col = collection(fb.db, 'users', user.uid, 'game_stats')
+  const snap = await getDocs(col)
+  const remote: GameStat[] = snap.docs.map((d) => {
+    const v = d.data() as Record<string, unknown>
+    return {
+      id: d.id,
+      gridSize: typeof v.gridSize === 'number' ? v.gridSize : 9,
+      difficulty: (typeof v.difficulty === 'string' ? v.difficulty : 'ORTA') as GameStat['difficulty'],
+      timeTakenSeconds: typeof v.timeTakenSeconds === 'number' ? v.timeTakenSeconds : 0,
+      hintsUsed: typeof v.hintsUsed === 'number' ? v.hintsUsed : 0,
+      score: typeof v.score === 'number' ? v.score : 0,
+      badge: typeof v.badge === 'string' ? v.badge : null,
+      timestamp: typeof v.timestamp === 'number' ? v.timestamp : 0,
+    }
+  })
+
+  let uploaded = 0
+  for (const l of local) {
+    const exists = remote.some((r) => r.timestamp === l.timestamp && r.score === l.score)
+    if (!exists) {
+      await setDoc(
+        doc(col, statDoc(l)),
+        {
+          gridSize: l.gridSize,
+          difficulty: l.difficulty,
+          timeTakenSeconds: l.timeTakenSeconds,
+          hintsUsed: l.hintsUsed,
+          score: l.score,
+          badge: l.badge,
+          timestamp: l.timestamp,
+        },
+        { merge: true },
+      )
+      uploaded++
+    }
+  }
+
+  let downloaded = 0
+  const merged = [...local]
+  for (const r of remote) {
+    const exists = local.some((l) => l.timestamp === r.timestamp && l.score === r.score)
+    if (!exists) {
+      merged.push({ ...r, id: `cloud-${r.timestamp}-${r.score}` })
+      downloaded++
+    }
+  }
+
+  return { merged: replaceStats(merged), uploaded, downloaded }
+}

@@ -1,0 +1,217 @@
+// Tilki Parası cüzdanı + mağaza + seri dondurma.
+// Skorlar aynen durur; harcama ayrı cüzdandan yapılır.
+import type { GameStat } from './stats'
+
+export interface Wallet {
+  coins: number
+  freezes: number
+  shields: number
+  hints: number
+  mults: number
+  freeHints: number
+  openers: number
+  useShieldNext: boolean
+  useHintNext: boolean
+  useMultNext: boolean
+  useFreeHintNext: boolean
+  useOpenerNext: boolean
+  goldUnlocked: boolean
+  roseUnlocked: boolean
+  freezeLog: Record<string, true>
+}
+
+export const FREEZE_PRICE = 150
+export const SHIELD_PRICE = 60
+export const HINT_PRICE = 40
+export const MULT_PRICE = 100
+export const FREEHINT_PRICE = 80
+export const OPENER_PRICE = 50
+export const GOLD_PRICE = 300
+export const ROSE_PRICE = 300
+export const MAX_FREEZES = 2
+export const MAX_BUFFS = 3
+
+const KEY = 'foxudoku-wallet-v1'
+const MS_PER_DAY = 1000 * 60 * 60 * 24
+
+const DEFAULTS: Wallet = {
+  coins: 0,
+  freezes: 0,
+  shields: 0,
+  hints: 0,
+  mults: 0,
+  freeHints: 0,
+  openers: 0,
+  useShieldNext: false,
+  useHintNext: false,
+  useMultNext: false,
+  useFreeHintNext: false,
+  useOpenerNext: false,
+  goldUnlocked: false,
+  roseUnlocked: false,
+  freezeLog: {},
+}
+
+export function loadWallet(): Wallet {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (!raw) return { ...DEFAULTS }
+    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Wallet>) }
+  } catch {
+    return { ...DEFAULTS }
+  }
+}
+
+export function saveWallet(w: Wallet) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(w))
+  } catch {
+    /* yoksay */
+  }
+}
+
+// Oyun bitiminde para kazandır (skora dokunmaz)
+export function earnForGame(won: boolean, score: number): Wallet {
+  const w = loadWallet()
+  w.coins += won ? 10 + Math.floor(score / 100) : 2
+  saveWallet(w)
+  return w
+}
+
+export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose'
+
+export function buyItem(item: ShopItem): Wallet {
+  const w = loadWallet()
+  if (item === 'freeze' && w.coins >= FREEZE_PRICE && w.freezes < MAX_FREEZES) {
+    w.coins -= FREEZE_PRICE
+    w.freezes += 1
+  } else if (item === 'shield' && w.coins >= SHIELD_PRICE && w.shields < MAX_BUFFS) {
+    w.coins -= SHIELD_PRICE
+    w.shields += 1
+  } else if (item === 'hint' && w.coins >= HINT_PRICE && w.hints < MAX_BUFFS) {
+    w.coins -= HINT_PRICE
+    w.hints += 1
+  } else if (item === 'mult' && w.coins >= MULT_PRICE && w.mults < MAX_BUFFS) {
+    w.coins -= MULT_PRICE
+    w.mults += 1
+  } else if (item === 'freehint' && w.coins >= FREEHINT_PRICE && w.freeHints < MAX_BUFFS) {
+    w.coins -= FREEHINT_PRICE
+    w.freeHints += 1
+  } else if (item === 'opener' && w.coins >= OPENER_PRICE && w.openers < MAX_BUFFS) {
+    w.coins -= OPENER_PRICE
+    w.openers += 1
+  } else if (item === 'gold' && w.coins >= GOLD_PRICE && !w.goldUnlocked) {
+    w.coins -= GOLD_PRICE
+    w.goldUnlocked = true
+  } else if (item === 'rose' && w.coins >= ROSE_PRICE && !w.roseUnlocked) {
+    w.coins -= ROSE_PRICE
+    w.roseUnlocked = true
+  }
+  saveWallet(w)
+  return w
+}
+
+export type BuffKind = 'shield' | 'hint' | 'mult' | 'freehint' | 'opener'
+
+const NEXT_KEY: Record<BuffKind, 'useShieldNext' | 'useHintNext' | 'useMultNext' | 'useFreeHintNext' | 'useOpenerNext'> = {
+  shield: 'useShieldNext',
+  hint: 'useHintNext',
+  mult: 'useMultNext',
+  freehint: 'useFreeHintNext',
+  opener: 'useOpenerNext',
+}
+
+const STOCK_KEY: Record<BuffKind, 'shields' | 'hints' | 'mults' | 'freeHints' | 'openers'> = {
+  shield: 'shields',
+  hint: 'hints',
+  mult: 'mults',
+  freehint: 'freeHints',
+  opener: 'openers',
+}
+
+export function setNextUse(kind: BuffKind, value: boolean): Wallet {
+  const w = loadWallet()
+  w[NEXT_KEY[kind]] = value && w[STOCK_KEY[kind]] > 0
+  saveWallet(w)
+  return w
+}
+
+// Sonraki oyun için kuşanmış güçlendirmeleri harca
+export function consumeBuffs(): {
+  mistakeLimit: number
+  hintsStart: number
+  scoreMult: number
+  freeHints: number
+  opener: boolean
+} {
+  const w = loadWallet()
+  let mistakeLimit = 3
+  let hintsStart = 3
+  let scoreMult = 1
+  let freeHints = 0
+  let opener = false
+  let changed = false
+  const take = (kind: BuffKind) => {
+    if (w[NEXT_KEY[kind]] && w[STOCK_KEY[kind]] > 0) {
+      w[STOCK_KEY[kind]] -= 1
+      w[NEXT_KEY[kind]] = false
+      changed = true
+      return true
+    }
+    return false
+  }
+  if (take('shield')) mistakeLimit = 4
+  if (take('hint')) hintsStart = 4
+  if (take('mult')) scoreMult = 1.5
+  if (take('freehint')) freeHints = 1
+  if (take('opener')) opener = true
+  if (changed) saveWallet(w)
+  return { mistakeLimit, hintsStart, scoreMult, freeHints, opener }
+}
+
+function successfulDays(stats: GameStat[]): Set<number> {
+  return new Set(
+    stats
+      .filter((s) => s.badge !== 'Başarısız' && s.score > 0)
+      .map((s) => Math.floor(s.timestamp / MS_PER_DAY)),
+  )
+}
+
+// Dondurma kullanan seri hesabı. Gerektikçe dondurma harcar (idempotent: aynı güne iki kez harcamaz).
+export function resolveStreak(stats: GameStat[]): { streak: number; freezes: number } {
+  const w = loadWallet()
+  const days = successfulDays(stats)
+  if (days.size === 0) return { streak: 0, freezes: w.freezes }
+  const today = Math.floor(Date.now() / MS_PER_DAY)
+  const minDay = Math.min(...days)
+  let d = days.has(today) ? today : today - 1
+  let streak = 0
+  let freezes = w.freezes
+  const log = { ...w.freezeLog }
+  let changed = false
+  let guard = 0
+  while (d >= minDay && guard < 400) {
+    guard++
+    if (days.has(d)) {
+      streak++
+      d--
+      continue
+    }
+    if (log[d]) {
+      streak++
+      d--
+      continue
+    }
+    if (freezes > 0) {
+      freezes--
+      log[d] = true
+      changed = true
+      streak++
+      d--
+      continue
+    }
+    break
+  }
+  if (changed) saveWallet({ ...w, freezes, freezeLog: log })
+  return { streak, freezes }
+}
