@@ -12,7 +12,28 @@ export interface GameStat {
 }
 
 const KEY = 'foxudoku-stats-v1'
-const MS_PER_DAY = 1000 * 60 * 60 * 24
+export const MS_PER_DAY = 1000 * 60 * 60 * 24
+
+// Yerel takvim günü indeksi. `Math.floor(ts / MS_PER_DAY)` UTC sınırı kullanır ve
+// Türkiye (UTC+3) gibi dilimlerde 00.00–03.00 arası kazanılan oyunlar "dün" sayılır;
+// bu da seriyi bozar. Bu yüzden gün sınırını kullanıcının yerel saatine çekiyoruz.
+export function dayIndex(ts: number): number {
+  return Math.floor((ts - new Date(ts).getTimezoneOffset() * 60000) / MS_PER_DAY)
+}
+
+export function todayIndex(now: number = Date.now()): number {
+  return dayIndex(now)
+}
+
+// Yerel gün indeksinin öğle vaktine denk gelen Date'i (etiket/ay hesabı için).
+export function dayIndexToNoon(day: number): Date {
+  const guess = new Date(day * MS_PER_DAY)
+  guess.setHours(12, 0, 0, 0)
+  // Yaz saati kaymalarında bir gün ileri/geri düşerse düzelt
+  const drift = dayIndex(guess.getTime()) - day
+  if (drift !== 0) guess.setDate(guess.getDate() - drift)
+  return guess
+}
 
 export function loadStats(): GameStat[] {
   try {
@@ -63,7 +84,7 @@ export function successfulDays(stats: GameStat[]): number[] {
     ...new Set(
       stats
         .filter((s) => s.badge !== 'Başarısız' && s.score > 0)
-        .map((s) => Math.floor(s.timestamp / MS_PER_DAY)),
+        .map((s) => dayIndex(s.timestamp)),
     ),
   ].sort((a, b) => b - a)
 }
@@ -71,7 +92,7 @@ export function successfulDays(stats: GameStat[]): number[] {
 export function calcCurrentStreak(stats: GameStat[]): number {
   const days = successfulDays(stats)
   if (days.length === 0) return 0
-  const today = Math.floor(Date.now() / MS_PER_DAY)
+  const today = todayIndex()
   const first = days[0]
   if (first !== today && first !== today - 1) return 0
   let streak = 1
@@ -105,8 +126,8 @@ export function calcMaxStreak(stats: GameStat[]): number {
 
 // Kazanma sonrası streak rozeti (Android ile aynı)
 export function streakBadgeOverride(pastStats: GameStat[]): string | null {
-  const days = pastStats.map((s) => Math.floor(s.timestamp / MS_PER_DAY))
-  const today = Math.floor(Date.now() / MS_PER_DAY)
+  const days = pastStats.map((s) => dayIndex(s.timestamp))
+  const today = todayIndex()
   let streak = 1
   let prev = today
   const uniq = [...new Set(days)].sort((a, b) => b - a)

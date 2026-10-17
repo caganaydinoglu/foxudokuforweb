@@ -1,15 +1,16 @@
 import { useMemo } from 'react'
 import { ArrowLeft, Medal, Trophy, X } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
-import { calcCurrentStreak, calcMaxStreak, type GameStat } from '../store/stats'
+import { calcCurrentStreak, calcMaxStreak, dayIndex, dayIndexToNoon, todayIndex, type GameStat } from '../store/stats'
 import { ACHIEVEMENTS, evaluateAchievements } from '../store/achievements'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
 
-export function StatsScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: Nav) => void }) {
+export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; streak?: number; onNav: (n: Nav) => void }) {
   const total = useMemo(() => stats.reduce((a, s) => a + s.score, 0), [stats])
-  const cur = useMemo(() => calcCurrentStreak(stats), [stats])
   const max = useMemo(() => calcMaxStreak(stats), [stats])
+  // Başlıktaki seri ile aynı olması için (dondurma hakkı kullanılmışsa o kazanır) dışarıdan gelen değeri tercih ederiz.
+  const cur = useMemo(() => streak ?? calcCurrentStreak(stats), [streak, stats])
 
   return (
     <>
@@ -88,15 +89,15 @@ export function StatsScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: Na
   )
 }
 
-function WeeklyChart({ stats }: { stats: GameStat[] }) {  const MS = 1000 * 60 * 60 * 24
-  const today = Math.floor(Date.now() / MS)
+function WeeklyChart({ stats }: { stats: GameStat[] }) {
+  const today = todayIndex()
   const days = Array.from({ length: 7 }, (_, k) => {
-    const day = today - (6 - k)
-    const sum = stats.filter((s) => Math.floor(s.timestamp / MS) === day).reduce((a, s) => a + s.score, 0)
+    const idx = today - (6 - k)
+    const sum = stats.filter((s) => dayIndex(s.timestamp) === idx).reduce((a, s) => a + s.score, 0)
     const label =
       k === 6
         ? 'Bugün'
-        : new Date(day * MS + 12 * 3600 * 1000)
+        : dayIndexToNoon(idx)
             .toLocaleDateString('tr-TR', { weekday: 'short' })
             .replace('.', '')
             .slice(0, 3)

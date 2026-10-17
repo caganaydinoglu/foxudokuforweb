@@ -182,7 +182,7 @@ export default function App() {
           <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
-        {nav === 'stats' && <StatsScreen stats={game.stats} onNav={setNav} />}
+        {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}
       {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
       {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}
         {nav === 'settings' && (

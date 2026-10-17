@@ -1,6 +1,7 @@
 // Tilki Parası cüzdanı + mağaza + seri dondurma.
 // Skorlar aynen durur; harcama ayrı cüzdandan yapılır.
 import type { GameStat } from './stats'
+import { dayIndex, todayIndex } from './stats'
 
 export interface Wallet {
   coins: number
@@ -33,7 +34,6 @@ export const MAX_BUFFS = 3
 
 const KEY = 'foxudoku-wallet-v1'
 const UPDATED_KEY = 'foxudoku-wallet-updated-v1'
-const MS_PER_DAY = 1000 * 60 * 60 * 24
 
 const DEFAULTS: Wallet = {
   coins: 0,
@@ -234,7 +234,7 @@ function successfulDays(stats: GameStat[]): Set<number> {
   return new Set(
     stats
       .filter((s) => s.badge !== 'Başarısız' && s.score > 0)
-      .map((s) => Math.floor(s.timestamp / MS_PER_DAY)),
+      .map((s) => dayIndex(s.timestamp)),
   )
 }
 
@@ -243,7 +243,7 @@ export function resolveStreak(stats: GameStat[]): { streak: number; freezes: num
   const w = loadWallet()
   const days = successfulDays(stats)
   if (days.size === 0) return { streak: 0, freezes: w.freezes }
-  const today = Math.floor(Date.now() / MS_PER_DAY)
+  const today = todayIndex()
   const minDay = Math.min(...days)
   let d = days.has(today) ? today : today - 1
   let streak = 0
