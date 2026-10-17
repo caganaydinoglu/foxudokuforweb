@@ -220,24 +220,22 @@ export function AdminScreen({
         <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--primary)' }}>YÖNETİCİ</div>
       </header>
 
-      <div className="page">
-        <div className="duel-card" style={{ maxWidth: 900 }}>
-          <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      <div className="page admin-page">
+        <div className="admin-layout">
+          <div className="admin-sidebar">
             {tabs.map((t) => (
               <button
                 key={t.id}
                 className={tab === t.id ? 'btn' : 'btn ghost'}
-                style={{ fontSize: 12, padding: '6px 10px' }}
                 onClick={() => setTab(t.id)}
               >
                 {t.icon} {t.label}
               </button>
             ))}
           </div>
-        </div>
-
+          <div className="admin-content">
         {tab === 'genel' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card" >
             <h3>
               <Activity size={18} /> Genel İstatistikler
             </h3>
@@ -276,7 +274,7 @@ export function AdminScreen({
         )}
 
         {tab === 'duyuru' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card" >
             <h3>
               <Megaphone size={18} /> Duyuru Yayınla
             </h3>
@@ -311,7 +309,7 @@ export function AdminScreen({
         )}
 
         {tab === 'oyuncu' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card" >
             <h3>
               <Users size={18} /> Oyuncu Arama
             </h3>
@@ -358,7 +356,7 @@ export function AdminScreen({
         )}
 
         {tab === 'odalar' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card" >
             <h3>
               <Swords size={18} /> Canlı Düello Odaları
             </h3>
@@ -403,7 +401,7 @@ export function AdminScreen({
         )}
 
         {tab === 'ozellik' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card" >
             <h3>
               <Flag size={18} /> Özellik Anahtarları
             </h3>
@@ -438,7 +436,7 @@ export function AdminScreen({
         )}
 
         {tab === 'kendim' && (
-          <div className="duel-card" style={{ maxWidth: 900 }}>
+          <div className="duel-card">
             <h3>
               <Coins size={18} /> Kendime Sınırsız Para / İpucu
             </h3>
@@ -464,6 +462,8 @@ export function AdminScreen({
             </div>
           </div>
         )}
+          </div>
+        </div>
       </div>
     </>
   )
