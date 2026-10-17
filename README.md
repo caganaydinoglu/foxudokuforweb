@@ -23,12 +23,21 @@ Android uygulaması `foxudokuforandroid`'in React + Vite web portu.
 Android'deki `FirebaseManager` ile aynı model: `users/{uid}/game_stats` koleksiyonu, iki yönlü birleştirme
 (docId: `timestamp_gridSize_score`). Giriş yapılınca otomatik senkron çalışır, biten her oyun buluta yüklenir.
 
+Skorlara ek olarak cüzdan ve ayarlar da hesabına bağlıdır (`users/{uid}/meta/wallet`, `users/{uid}/meta/settings`):
+
+- **Cüzdan** (tilki parası, dondurma/güçlendirme stokları, açılan temalar, alınan eşyalar): iki cihazın verisi
+  alan alan birleştirilir — hiçbir kazanım kaybolmaz (max / OR / günlük birleşimi).
+- **Ayarlar** (tema, mod, titreşim…): kullanıcı tercihi olduğu için en son değiştiren kazanır (`updatedAt` damgası).
+
+Bu sayede telefondaki paran, aldıkların ve teman MacBook'ta Google ile giriş yapınca aynen gelir.
+
 Kurulum — **zaten yapıldı** ✅
 
 - `foxudoku` projesindeki mevcut **Foxudoku Web** uygulaması bağlandı (App ID `…1d3bfcb`).
 - `.env` dosyası CLI ile çekilen gerçek config ile dolduruldu.
-- Firestore kuralları deploy edildi (`firestore.rules`): herkes yalnızca `users/{kendi-uid}/game_stats` altına
-  yazıp okuyabilir. Android uygulaması aynı koleksiyonu kullandığı için telefonundaki verilerle çakışmaz.
+- Firestore kuralları deploy edildi (`firestore.rules`): herkes yalnızca `users/{kendi-uid}/game_stats` ve
+  `users/{kendi-uid}/meta/*` altına yazıp okuyabilir. Android uygulaması aynı koleksiyonu kullandığı için
+  telefonundaki verilerle çakışmaz.
 - `firebase.json` + `.firebaserc` hazır: ileride `npm run build && firebase deploy --only hosting` ile yayınlayabilirsin.
 
 Deploy edip gerçek domainde giriş yapacaksan tek kalan adım:
@@ -53,6 +62,9 @@ Sıfırdan kurulum (başka proje için):
    service cloud.firestore {
      match /databases/{database}/documents {
        match /users/{userId}/game_stats/{docId} {
+         allow read, write: if request.auth != null && request.auth.uid == userId;
+       }
+       match /users/{userId}/meta/{docId} {
          allow read, write: if request.auth != null && request.auth.uid == userId;
        }
      }

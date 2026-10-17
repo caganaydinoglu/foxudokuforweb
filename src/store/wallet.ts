@@ -32,6 +32,7 @@ export const MAX_FREEZES = 2
 export const MAX_BUFFS = 3
 
 const KEY = 'foxudoku-wallet-v1'
+const UPDATED_KEY = 'foxudoku-wallet-updated-v1'
 const MS_PER_DAY = 1000 * 60 * 60 * 24
 
 const DEFAULTS: Wallet = {
@@ -65,9 +66,69 @@ export function loadWallet(): Wallet {
 export function saveWallet(w: Wallet) {
   try {
     localStorage.setItem(KEY, JSON.stringify(w))
+    // Birleştirme kuralları alan bazlı olduğu için damga yalnızca teşhis amaçlı tutulur.
+    localStorage.setItem(UPDATED_KEY, String(Date.now()))
   } catch {
     /* yoksay */
   }
+}
+
+// Buluttan gelen ham veriyi güvenli bir Wallet'a çevirir (eksik/bozuk alanlara dayanıklı).
+export function parseWallet(raw: unknown): Wallet {
+  const v = (raw ?? {}) as Partial<Wallet>
+  const s = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0)
+  const b = (x: unknown) => x === true
+  return {
+    coins: s(v.coins),
+    freezes: s(v.freezes),
+    shields: s(v.shields),
+    hints: s(v.hints),
+    mults: s(v.mults),
+    freeHints: s(v.freeHints),
+    openers: s(v.openers),
+    useShieldNext: b(v.useShieldNext),
+    useHintNext: b(v.useHintNext),
+    useMultNext: b(v.useMultNext),
+    useFreeHintNext: b(v.useFreeHintNext),
+    useOpenerNext: b(v.useOpenerNext),
+    goldUnlocked: b(v.goldUnlocked),
+    roseUnlocked: b(v.roseUnlocked),
+    freezeLog: typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
+  }
+}
+
+// İki cihazın cüzdanını birleştirir. Kural: hiçbir kazanım kaybolmaz.
+//   - para ve stoklar: en yüksek değer kazanır (max)
+//   - kilitler: biri açtıysa açık kalır (OR)
+//   - dondurma kaydı: iki günlüğün birleşimi
+// Not: iki cihaz aynı parayı ayrı ayrı harcadıysa max bir miktar "fazla" gösterebilir;
+// kaybetmekten iyidir, oyun içi bir para birimi olduğu için kabul edilir.
+export function mergeWallets(a: Wallet, b: Wallet): Wallet {
+  const max = (x: number, y: number) => Math.max(x, y)
+  const merged: Wallet = {
+    coins: max(a.coins, b.coins),
+    freezes: Math.min(max(a.freezes, b.freezes), MAX_FREEZES),
+    shields: Math.min(max(a.shields, b.shields), MAX_BUFFS),
+    hints: Math.min(max(a.hints, b.hints), MAX_BUFFS),
+    mults: Math.min(max(a.mults, b.mults), MAX_BUFFS),
+    freeHints: Math.min(max(a.freeHints, b.freeHints), MAX_BUFFS),
+    openers: Math.min(max(a.openers, b.openers), MAX_BUFFS),
+    useShieldNext: a.useShieldNext || b.useShieldNext,
+    useHintNext: a.useHintNext || b.useHintNext,
+    useMultNext: a.useMultNext || b.useMultNext,
+    useFreeHintNext: a.useFreeHintNext || b.useFreeHintNext,
+    useOpenerNext: a.useOpenerNext || b.useOpenerNext,
+    goldUnlocked: a.goldUnlocked || b.goldUnlocked,
+    roseUnlocked: a.roseUnlocked || b.roseUnlocked,
+    freezeLog: { ...a.freezeLog, ...b.freezeLog },
+  }
+  // Stoğu kalmayan "sonraki oyunda kullan" bayrağını temizle
+  if (merged.shields === 0) merged.useShieldNext = false
+  if (merged.hints === 0) merged.useHintNext = false
+  if (merged.mults === 0) merged.useMultNext = false
+  if (merged.freeHints === 0) merged.useFreeHintNext = false
+  if (merged.openers === 0) merged.useOpenerNext = false
+  return merged
 }
 
 // Oyun bitiminde para kazandır (skora dokunmaz)

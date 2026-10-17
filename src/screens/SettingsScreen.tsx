@@ -92,6 +92,10 @@ export function SettingsScreen({
                 <div className="cloud-ok">
                   <Cloud size={15} style={{ verticalAlign: -2 }} /> Firebase Bulut Senkronizasyonu Aktif
                 </div>
+                <p style={{ margin: '8px 0 0', fontSize: 13 }}>
+                  Skorlar, seri, <b>tilki parası</b>, mağazadan aldıkların (dondurma, güçlendirmeler, temalar) ve
+                  ayarların hesabına bağlı. Başka bir cihazda Google ile girince hepsi geri gelir.
+                </p>
                 {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <div className="btn-row">
                   <button className="btn" style={{ marginTop: 12 }} disabled={isSyncing} onClick={onSyncNow}>
@@ -107,8 +111,9 @@ export function SettingsScreen({
               <>
                 <div className="hl">İlerlemeni Buluta Yedekle</div>
                 <p style={{ margin: '8px 0' }}>
-                  Google hesabınla oturum açarak tüm geçmiş oyunları, skorları, serileri ve rozetleri Firebase
-                  bulutunda saklayabilirsin. Cihaz değiştirsen bile hiçbir verin kaybolmaz.
+                  Google hesabınla oturum açarak geçmiş oyunlarını, skorlarını, serilerini, rozetlerini,{' '}
+                  <b>tilki paranı</b>, mağazadan aldıklarını ve ayarlarını Firebase bulutunda saklayabilirsin. Cihaz
+                  değiştirsen bile hiçbir verin kaybolmaz.
                 </p>
                 {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <button className="btn" disabled={isSyncing} onClick={onSignIn}>

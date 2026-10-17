@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
 import { useSudokuGame, type SavedStat } from './game/useSudokuGame'
-import { loadSettings, saveSettings, type AppSettings } from './store/settings'
+import { loadSettings, saveSettings, updateSettings, type AppSettings } from './store/settings'
 import { loadStats } from './store/stats'
 import {
   isFirebaseConfigured,
   signInWithGoogle,
   signOutUser,
   subscribeAuth,
+  syncMeta,
   syncWithCloud,
   uploadStat,
   type AuthUser,
@@ -19,7 +20,7 @@ import { StreakScreen } from './screens/StreakScreen'
 import { BadgesScreen } from './screens/BadgesScreen'
 import { ShopScreen } from './screens/ShopScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
-import { earnForGame, loadWallet, type Wallet } from './store/wallet'
+import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
 
@@ -48,6 +49,11 @@ export default function App() {
   // Bitmiş oyunları giriş varsa buluta yükle + tilki parası kazandır
   const userRef = useRef(user)
   userRef.current = user
+  // Senkronun her zaman en güncel cüzdan/ayarı görmesi için ref'lerde tutuyoruz.
+  const walletRef = useRef(wallet)
+  walletRef.current = wallet
+  const settingsRef = useRef(settings)
+  settingsRef.current = settings
   const handleStatSaved = useCallback((s: SavedStat) => {
     const u = userRef.current
     if (u) void uploadStat(u, s)
@@ -85,7 +91,23 @@ export default function App() {
       try {
         const res = await syncWithCloud(u, game.stats)
         game.setStats(res.merged)
-        setSyncMessage(`Senkronizasyon tamamlandı (${res.uploaded} yüklendi, ${res.downloaded} indirildi).`)
+
+        // Cüzdan + ayarlar: skorlardan ayrı belgelerde tutulur.
+        const meta = await syncMeta(u, { wallet: walletRef.current, settings: settingsRef.current })
+        saveWallet(meta.wallet)
+        setWallet(meta.wallet)
+        if (meta.settingsAdopted) {
+          // Buluttaki ayarlar daha yeni: onları benimse ve yerelde de damgala ki
+          // sonraki senkronda tekrar tekrar "buluttan alındı" demesin.
+          updateSettings(meta.settings)
+          setSettings(meta.settings)
+        }
+
+        const bits: string[] = []
+        if (meta.walletAdopted) bits.push('cüzdan bulutla birleştirildi')
+        if (meta.settingsAdopted) bits.push('ayarlar buluttan alındı')
+        const extra = bits.length > 0 ? ` ${bits.join(', ')}.` : ' Cüzdan ve ayarlar buluta yedeklendi.'
+        setSyncMessage(`Senkronizasyon tamamlandı (${res.uploaded} yüklendi, ${res.downloaded} indirildi).${extra}`)
       } catch (e) {
         setSyncMessage(e instanceof Error ? e.message : 'Senkronizasyon hatası.')
       } finally {
@@ -126,6 +148,20 @@ export default function App() {
     if (user) void doSync(user)
   }, [user, doSync])
 
+  // Oturum zaten açıksa (yeniden ziyarette) verileri kendiliğinden çek.
+  const autoSyncedRef = useRef(false)
+  useEffect(() => {
+    if (!user || autoSyncedRef.current) return
+    autoSyncedRef.current = true
+    void doSync(user)
+  }, [user, doSync])
+
+  // Kullanıcı ayarı değiştirdiğinde damgayı ilerlet (buluta yazılacak sürüm bu olur).
+  const handleSettingsChange = useCallback((s: AppSettings) => {
+    updateSettings(s)
+    setSettings(s)
+  }, [])
+
   return (
     <main className="app">
       {offline && (
@@ -152,7 +188,7 @@ export default function App() {
         {nav === 'settings' && (
           <SettingsScreen
             settings={settings}
-            onChange={setSettings}
+            onChange={handleSettingsChange}
             user={user}
             isSyncing={isSyncing}
             syncMessage={syncMessage}

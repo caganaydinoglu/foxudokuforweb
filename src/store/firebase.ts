@@ -6,6 +6,8 @@ import type { FirebaseApp } from 'firebase/app'
 import type { Auth, User } from 'firebase/auth'
 import type { Firestore } from 'firebase/firestore'
 import { replaceStats, type GameStat } from './stats'
+import { mergeWallets, parseWallet, type Wallet } from './wallet'
+import { parseSettings, settingsUpdatedAt, type AppSettings } from './settings'
 
 export interface AuthUser {
   uid: string
@@ -212,4 +214,50 @@ export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<
   }
 
   return { merged: replaceStats(merged), uploaded, downloaded }
+}
+
+export interface MetaSyncResult {
+  wallet: Wallet
+  settings: AppSettings
+  settingsAdopted: boolean
+  walletAdopted: boolean
+}
+
+// Cüzdan + ayarları bulutla senkronlar. Skorlardan farkı: bunlar tek bir belgede tutulur.
+//   - Cüzdan: kayıp olmasın diye alan alan birleştirilir (taşma/OR/max).
+//   - Ayarlar: kullanıcı tercihi olduğu için en son değiştiren kazanır (updatedAt).
+export async function syncMeta(
+  user: AuthUser,
+  local: { wallet: Wallet; settings: AppSettings },
+): Promise<MetaSyncResult> {
+  const fb = await getFirebase()
+  if (!fb) throw new Error('Firebase yapılandırılmadı.')
+  const { doc, getDoc, setDoc } = await import('firebase/firestore')
+
+  const walletRef = doc(fb.db, 'users', user.uid, 'meta', 'wallet')
+  const settingsRef = doc(fb.db, 'users', user.uid, 'meta', 'settings')
+  const [wSnap, sSnap] = await Promise.all([getDoc(walletRef), getDoc(settingsRef)])
+
+  // --- Cüzdan: kayıpsız birleştirme (hangi cihaz yeni olursa olsun hiçbir kazanım kaybolmaz) ---
+  const rawRemoteWallet = wSnap.exists() ? wSnap.data() : null
+  const remoteWallet = rawRemoteWallet ? parseWallet(rawRemoteWallet) : null
+  const wallet = mergeWallets(local.wallet, remoteWallet ?? local.wallet)
+  const walletAdopted = remoteWallet !== null
+  if (!remoteWallet || JSON.stringify(remoteWallet) !== JSON.stringify(wallet)) {
+    await setDoc(walletRef, { ...wallet, updatedAt: Date.now() })
+  }
+
+  // --- Ayarlar: en son değiştiren kazanır ---
+  const localStamp = settingsUpdatedAt()
+  const rawRemoteSettings = sSnap.exists() ? sSnap.data() : null
+  const remoteSettings = rawRemoteSettings ? parseSettings(rawRemoteSettings) : null
+  const remoteSettingsStamp =
+    rawRemoteSettings && typeof rawRemoteSettings.updatedAt === 'number' ? rawRemoteSettings.updatedAt : 0
+  const settingsAdopted = remoteSettings !== null && remoteSettingsStamp > localStamp
+  const settings = settingsAdopted && remoteSettings ? remoteSettings : local.settings
+  if (!settingsAdopted && (!remoteSettings || JSON.stringify(remoteSettings) !== JSON.stringify(settings))) {
+    await setDoc(settingsRef, { ...settings, updatedAt: localStamp > 0 ? localStamp : Date.now() })
+  }
+
+  return { wallet, settings, settingsAdopted, walletAdopted }
 }
