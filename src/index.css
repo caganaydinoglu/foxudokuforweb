@@ -137,6 +137,25 @@ body::before {
   display: inline-flex; align-items: center; justify-content: center; font-weight: 900;
   border: 1px solid var(--border-soft);
 }
+.avatar.google-avatar {
+  background: #fff; border-color: #e0e0e0; cursor: pointer; padding: 0;
+  transition: transform .16s ease, box-shadow .16s ease;
+}
+.avatar.google-avatar:hover { transform: translateY(-1px) scale(1.06); box-shadow: 0 6px 16px rgba(0, 0, 0, .28); }
+
+/* Üzerine gelince çıkan baloncuk */
+.tip { position: relative; display: inline-flex; }
+.tip::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 8px); right: 0;
+  background: var(--on-bg); color: var(--bg);
+  font-size: 12px; font-weight: 700; white-space: nowrap;
+  padding: 6px 10px; border-radius: 8px;
+  opacity: 0; pointer-events: none; transform: translateY(-4px);
+  transition: opacity .16s ease, transform .16s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .3);
+}
+.tip:hover::after, .tip:focus-within::after { opacity: 1; transform: translateY(0); }
 
 /* Game meta */
 .meta { text-align: center; padding: 10px 16px 14px; font-size: 13px; font-weight: 700; color: var(--on-surface-variant); }
@@ -390,6 +409,13 @@ body::before {
   color: var(--primary); font-weight: 700; font-size: 13px;
 }
 .sync-msg { margin-top: 8px; font-size: 13px; color: var(--primary); }
+
+/* Çevrimdışı banner */
+.offline-bar {
+  background: color-mix(in srgb, #ff8c00 18%, transparent);
+  color: var(--on-bg); font-size: 12px; font-weight: 700;
+  text-align: center; padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
+}
 
 /* QR paylaşım kartı */
 .qr-card { display: flex; align-items: center; gap: 14px; text-align: left; }

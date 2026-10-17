@@ -32,6 +32,18 @@ export default function App() {
   const [syncMessage, setSyncMessage] = useState<string | null>(null)
   const [wallet, setWallet] = useState<Wallet>(() => loadWallet())
   const [showOnboard, setShowOnboard] = useState(() => shouldShowOnboarding())
+  const [offline, setOffline] = useState(() => !navigator.onLine)
+
+  useEffect(() => {
+    const on = () => setOffline(false)
+    const off = () => setOffline(true)
+    window.addEventListener('online', on)
+    window.addEventListener('offline', off)
+    return () => {
+      window.removeEventListener('online', on)
+      window.removeEventListener('offline', off)
+    }
+  }, [])
 
   // Bitmiş oyunları giriş varsa buluta yükle + tilki parası kazandır
   const userRef = useRef(user)
@@ -116,6 +128,11 @@ export default function App() {
 
   return (
     <main className="app">
+      {offline && (
+        <div className="offline-bar">
+          Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır.
+        </div>
+      )}
       {showOnboard && (
         <Onboarding
           onDone={() => {

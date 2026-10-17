@@ -108,6 +108,9 @@ export async function signInWithGoogle(): Promise<AuthUser> {
     if (code === 'auth/unauthorized-domain') {
       throw new Error('Bu adres Firebase’de yetkili değil. Console → Authentication → Authorized domains’e ekle.')
     }
+    if (code === 'auth/network-request-failed' || !navigator.onLine) {
+      throw new Error('İnternet bağlantısı yok. Çevrimdışıyken giriş yapılamaz; oyun oynayabilirsin.')
+    }
     throw new Error('Google ile giriş başarısız oldu.')
   }
 }

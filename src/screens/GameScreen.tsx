@@ -11,6 +11,7 @@ import type { AuthUser } from '../store/firebase'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
+import { GoogleLogo } from '../components/GoogleLogo'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
 
@@ -166,9 +167,15 @@ export function GameScreen({
               )}
             </button>
           ) : (
-            <button className="avatar" onClick={onSignIn} title="Google ile giriş yap">
-              G
-            </button>
+            <span className="tip" data-tip="Google ile giriş yap">
+              <button
+                className="avatar google-avatar"
+                onClick={onSignIn}
+                aria-label="Google ile giriş yap"
+              >
+                <GoogleLogo size={17} />
+              </button>
+            </span>
           )}
           <button
             className="icon-btn"
