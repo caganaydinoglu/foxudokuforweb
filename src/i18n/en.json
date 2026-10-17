@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "You're offline — scores are saved on this device and will sync when you're back online."
+  },
+  "nav": {
+    "game": "Game",
+    "streak": "Streak",
+    "stats": "Stats",
+    "settings": "Settings",
+    "badges": "Badges",
+    "shop": "Shop",
+    "duel": "Duel"
+  },
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "loading": "Loading…",
+    "error": "Error",
+    "retry": "Try again",
+    "close": "Close",
+    "copy": "Copy",
+    "copied": "Copied",
+    "share": "Share",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK"
+  },
+  "settings": {
+    "title": "SETTINGS",
+    "theme": "Theme",
+    "themeMode": "Theme mode",
+    "themeColor": "Theme color",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "language": "Language",
+    "difficulty": "Difficulty",
+    "hardcore": "Hardcore mode",
+    "relaxation": "Relaxation mode",
+    "sync": "Sync",
+    "signIn": "Sign in with Google",
+    "signOut": "Sign out",
+    "syncNow": "Sync now",
+    "syncing": "Syncing…",
+    "deleteData": "Delete data",
+    "deleteConfirm": "All your stats on this device will be permanently deleted.",
+    "stats": "View stats",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "New game",
+    "mistakes": "Mistakes",
+    "time": "Time",
+    "hints": "Hints",
+    "undo": "Undo",
+    "erase": "Erase",
+    "hint": "Hint",
+    "won": "You won!",
+    "lost": "You lost",
+    "score": "Score",
+    "duel": "DUEL"
+  },
+  "duel": {
+    "title": "DUEL",
+    "createRoom": "Create room",
+    "joinRoom": "Join room",
+    "roomCode": "Room code",
+    "waiting": "Waiting for opponent…",
+    "startIn": "Game starting…",
+    "round": "Round",
+    "you": "YOU",
+    "opponent": "OPPONENT",
+    "exit": "EXIT DUEL",
+    "rematch": "REQUEST REMATCH",
+    "accept": "ACCEPT",
+    "reject": "REJECT",
+    "leave": "LEAVE ROOM",
+    "newRoom": "NEW ROOM",
+    "home": "HOME",
+    "opponentOffline": "Opponent offline",
+    "opponentPlaying": "Opponent in game",
+    "connectionPending": "Connecting…",
+    "connectionError": "Couldn't connect to room — check your internet.",
+    "sameAccount": "This account already created the room. Two accounts can't be used in the same browser: open an incognito window (or another browser) for the second device.",
+    "random": "RANDOM"
+  },
+  "stats": {
+    "title": "STATS",
+    "games": "Games",
+    "wins": "Wins",
+    "losses": "Losses",
+    "bestTime": "Best time",
+    "averageTime": "Average time",
+    "totalScore": "Total score",
+    "streak": "Streak",
+    "duelRecord": "Duel Record"
+  },
+  "badges": {
+    "title": "BADGES"
+  },
+  "shop": {
+    "title": "SHOP",
+    "coins": "Fox Coins",
+    "buy": "Buy",
+    "owned": "Owned"
+  },
+  "onboarding": {
+    "next": "Next",
+    "skip": "Skip",
+    "done": "Start"
+  },
+  "auth": {
+    "signIn": "Sign in with Google",
+    "signOut": "Sign out",
+    "notSignedIn": "Not signed in"
+  },
+  "errors": {
+    "generic": "Something went wrong.",
+    "network": "Check your internet connection."
+  }
+}

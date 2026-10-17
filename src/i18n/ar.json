@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "أنت غير متصل — تُحفظ النقاط على هذا الجهاز وتتم المزامنة عند عودة الإنترنت."
+  },
+  "nav": {
+    "game": "لعبة",
+    "streak": "سلسلة",
+    "stats": "إحصائيات",
+    "settings": "إعدادات",
+    "badges": "شارات",
+    "shop": "متجر",
+    "duel": "مبارزة"
+  },
+  "common": {
+    "back": "رجوع",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "loading": "جارٍ التحميل…",
+    "error": "خطأ",
+    "retry": "حاول مرة أخرى",
+    "close": "إغلاق",
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "share": "مشاركة",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "حسناً"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "theme": "السمة",
+    "themeMode": "وضع السمة",
+    "themeColor": "لون السمة",
+    "sound": "صوت",
+    "vibration": "اهتزاز",
+    "language": "لغة",
+    "difficulty": "صعوبة",
+    "hardcore": "وضع Hardcore",
+    "relaxation": "وضع الاسترخاء",
+    "sync": "مزامنة",
+    "signIn": "تسجيل الدخول عبر Google",
+    "signOut": "تسجيل الخروج",
+    "syncNow": "مزامنة الآن",
+    "syncing": "جارٍ المزامنة…",
+    "deleteData": "حذف البيانات",
+    "deleteConfirm": "سيتم حذف جميع إحصائياتك من هذا الجهاز نهائياً.",
+    "stats": "عرض الإحصائيات",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "لعبة جديدة",
+    "mistakes": "أخطاء",
+    "time": "وقت",
+    "hints": "تلميحات",
+    "undo": "تراجع",
+    "erase": "مسح",
+    "hint": "تلميح",
+    "won": "فزت!",
+    "lost": "خسرت",
+    "score": "نقاط",
+    "duel": "مبارزة"
+  },
+  "duel": {
+    "title": "مبارزة",
+    "createRoom": "إنشاء غرفة",
+    "joinRoom": "الانضمام إلى غرفة",
+    "roomCode": "رمز الغرفة",
+    "waiting": "في انتظار الخصم…",
+    "startIn": "تبدأ اللعبة…",
+    "round": "جولة",
+    "you": "أنت",
+    "opponent": "الخصم",
+    "exit": "الخروج من المبارزة",
+    "rematch": "طلب إعادة",
+    "accept": "قبول",
+    "reject": "رفض",
+    "leave": "مغادرة الغرفة",
+    "newRoom": "غرفة جديدة",
+    "home": "الرئيسية",
+    "opponentOffline": "الخصم غير متصل",
+    "opponentPlaying": "الخصم يلعب",
+    "connectionPending": "في انتظار الاتصال…",
+    "connectionError": "تعذر الاتصال بالغرفة — تحقق من الإنترنت.",
+    "sameAccount": "هذا الحساب قد أنشأ الغرفة بالفعل. لا يمكن استخدام حسابين في نفس المتصفح: افتح نافذة incognito (أو متصفح آخر) للجهاز الثاني.",
+    "random": "عشوائي"
+  },
+  "stats": {
+    "title": "إحصائيات",
+    "games": "ألعاب",
+    "wins": "انتصارات",
+    "losses": "هزائم",
+    "bestTime": "أفضل وقت",
+    "averageTime": "متوسط الوقت",
+    "totalScore": "مجموع النقاط",
+    "streak": "سلسلة",
+    "duelRecord": "سجل المبارزات"
+  },
+  "badges": {
+    "title": "شارات"
+  },
+  "shop": {
+    "title": "متجر",
+    "coins": "عملات الثعلب",
+    "buy": "شراء",
+    "owned": "مملوك"
+  },
+  "onboarding": {
+    "next": "التالي",
+    "skip": "تخطي",
+    "done": "ابدأ"
+  },
+  "auth": {
+    "signIn": "تسجيل الدخول عبر Google",
+    "signOut": "تسجيل الخروج",
+    "notSignedIn": "لم يتم تسجيل الدخول"
+  },
+  "errors": {
+    "generic": "حدث خطأ ما.",
+    "network": "تحقق من اتصال الإنترنت."
+  }
+}

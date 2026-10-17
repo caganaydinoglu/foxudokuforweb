@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "Du bist offline — Punkte werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist."
+  },
+  "nav": {
+    "game": "Spiel",
+    "streak": "Serie",
+    "stats": "Statistiken",
+    "settings": "Einstellungen",
+    "badges": "Abzeichen",
+    "shop": "Shop",
+    "duel": "Duell"
+  },
+  "common": {
+    "back": "Zurück",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "delete": "Löschen",
+    "loading": "Lädt…",
+    "error": "Fehler",
+    "retry": "Erneut versuchen",
+    "close": "Schließen",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "share": "Teilen",
+    "yes": "Ja",
+    "no": "Nein",
+    "ok": "OK"
+  },
+  "settings": {
+    "title": "EINSTELLUNGEN",
+    "theme": "Thema",
+    "themeMode": "Designmodus",
+    "themeColor": "Themenfarbe",
+    "sound": "Sound",
+    "vibration": "Vibration",
+    "language": "Sprache",
+    "difficulty": "Schwierigkeit",
+    "hardcore": "Hardcore-Modus",
+    "relaxation": "Entspannungsmodus",
+    "sync": "Synchronisation",
+    "signIn": "Mit Google anmelden",
+    "signOut": "Abmelden",
+    "syncNow": "Jetzt synchronisieren",
+    "syncing": "Synchronisiert…",
+    "deleteData": "Daten löschen",
+    "deleteConfirm": "Alle deine Statistiken auf diesem Gerät werden dauerhaft gelöscht.",
+    "stats": "Statistiken anzeigen",
+    "credits": "Entworfen von Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "Neues Spiel",
+    "mistakes": "Fehler",
+    "time": "Zeit",
+    "hints": "Hinweise",
+    "undo": "Rückgängig",
+    "erase": "Löschen",
+    "hint": "Hinweis",
+    "won": "Gewonnen!",
+    "lost": "Verloren",
+    "score": "Punkte",
+    "duel": "DUELL"
+  },
+  "duel": {
+    "title": "DUELL",
+    "createRoom": "Raum erstellen",
+    "joinRoom": "Raum beitreten",
+    "roomCode": "Raumcode",
+    "waiting": "Warte auf Gegner…",
+    "startIn": "Spiel startet…",
+    "round": "Runde",
+    "you": "DU",
+    "opponent": "GEGNER",
+    "exit": "DUELL VERLASSEN",
+    "rematch": "REVANCHE ANFRAGEN",
+    "accept": "ANNEHMEN",
+    "reject": "ABLEHNEN",
+    "leave": "RAUM VERLASSEN",
+    "newRoom": "NEUER RAUM",
+    "home": "STARTSEITE",
+    "opponentOffline": "Gegner offline",
+    "opponentPlaying": "Gegner spielt",
+    "connectionPending": "Verbindung wird hergestellt…",
+    "connectionError": "Verbindung zum Raum fehlgeschlagen — prüfe deine Internetverbindung.",
+    "sameAccount": "Dieses Konto hat den Raum bereits erstellt. Zwei Konten im selben Browser sind nicht möglich: öffne für das zweite Gerät ein privates Fenster (oder einen anderen Browser).",
+    "random": "ZUFÄLLIG"
+  },
+  "stats": {
+    "title": "STATISTIKEN",
+    "games": "Spiele",
+    "wins": "Siege",
+    "losses": "Niederlagen",
+    "bestTime": "Bestzeit",
+    "averageTime": "Durchschnittszeit",
+    "totalScore": "Gesamtpunkte",
+    "streak": "Serie",
+    "duelRecord": "Duell-Bilanz"
+  },
+  "badges": {
+    "title": "ABZEICHEN"
+  },
+  "shop": {
+    "title": "SHOP",
+    "coins": "Fuchs-Münzen",
+    "buy": "Kaufen",
+    "owned": "Im Besitz"
+  },
+  "onboarding": {
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "done": "Los geht's"
+  },
+  "auth": {
+    "signIn": "Mit Google anmelden",
+    "signOut": "Abmelden",
+    "notSignedIn": "Nicht angemeldet"
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen.",
+    "network": "Prüfe deine Internetverbindung."
+  }
+}

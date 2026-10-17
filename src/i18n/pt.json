@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "Você está offline — as pontuações ficam salvas neste dispositivo e sincronizam quando a internet voltar."
+  },
+  "nav": {
+    "game": "Jogo",
+    "streak": "Sequência",
+    "stats": "Estatísticas",
+    "settings": "Configurações",
+    "badges": "Conquistas",
+    "shop": "Loja",
+    "duel": "Duelo"
+  },
+  "common": {
+    "back": "Voltar",
+    "cancel": "Cancelar",
+    "save": "Salvar",
+    "delete": "Excluir",
+    "loading": "Carregando…",
+    "error": "Erro",
+    "retry": "Tentar de novo",
+    "close": "Fechar",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "share": "Compartilhar",
+    "yes": "Sim",
+    "no": "Não",
+    "ok": "Ok"
+  },
+  "settings": {
+    "title": "CONFIGURAÇÕES",
+    "theme": "Tema",
+    "themeMode": "Modo do tema",
+    "themeColor": "Cor do tema",
+    "sound": "Som",
+    "vibration": "Vibração",
+    "language": "Idioma",
+    "difficulty": "Dificuldade",
+    "hardcore": "Modo hardcore",
+    "relaxation": "Modo relaxamento",
+    "sync": "Sincronização",
+    "signIn": "Entrar com Google",
+    "signOut": "Sair",
+    "syncNow": "Sincronizar agora",
+    "syncing": "Sincronizando…",
+    "deleteData": "Excluir dados",
+    "deleteConfirm": "Todas as suas estatísticas deste dispositivo serão excluídas permanentemente.",
+    "stats": "Ver estatísticas",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "Novo jogo",
+    "mistakes": "Erros",
+    "time": "Tempo",
+    "hints": "Dicas",
+    "undo": "Desfazer",
+    "erase": "Apagar",
+    "hint": "Dica",
+    "won": "Você venceu!",
+    "lost": "Você perdeu",
+    "score": "Pontuação",
+    "duel": "DUELO"
+  },
+  "duel": {
+    "title": "DUELO",
+    "createRoom": "Criar sala",
+    "joinRoom": "Entrar na sala",
+    "roomCode": "Código da sala",
+    "waiting": "Aguardando oponente…",
+    "startIn": "O jogo está começando…",
+    "round": "Rodada",
+    "you": "VOCÊ",
+    "opponent": "OPONENTE",
+    "exit": "SAIR DO DUELO",
+    "rematch": "PEDIR REVANCHE",
+    "accept": "ACEITAR",
+    "reject": "RECUSAR",
+    "leave": "SAIR DA SALA",
+    "newRoom": "NOVA SALA",
+    "home": "INÍCIO",
+    "opponentOffline": "Oponente offline",
+    "opponentPlaying": "Oponente jogando",
+    "connectionPending": "Aguardando conexão…",
+    "connectionError": "Não foi possível conectar à sala — verifique sua internet.",
+    "sameAccount": "Esta conta já criou a sala. Não dá para usar duas contas no mesmo navegador: para o segundo dispositivo, abra uma janela anônima (ou outro navegador).",
+    "random": "ALEATÓRIO"
+  },
+  "stats": {
+    "title": "ESTATÍSTICAS",
+    "games": "Jogos",
+    "wins": "Vitórias",
+    "losses": "Derrotas",
+    "bestTime": "Melhor tempo",
+    "averageTime": "Tempo médio",
+    "totalScore": "Pontuação total",
+    "streak": "Sequência",
+    "duelRecord": "Histórico de duelos"
+  },
+  "badges": {
+    "title": "CONQUISTAS"
+  },
+  "shop": {
+    "title": "LOJA",
+    "coins": "Moedas da Raposa",
+    "buy": "Comprar",
+    "owned": "Possuído"
+  },
+  "onboarding": {
+    "next": "Próximo",
+    "skip": "Pular",
+    "done": "Começar"
+  },
+  "auth": {
+    "signIn": "Entrar com Google",
+    "signOut": "Sair",
+    "notSignedIn": "Não conectado"
+  },
+  "errors": {
+    "generic": "Algo deu errado.",
+    "network": "Verifique sua conexão com a internet."
+  }
+}

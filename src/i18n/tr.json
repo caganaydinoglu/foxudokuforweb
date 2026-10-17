@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır."
+  },
+  "nav": {
+    "game": "Oyun",
+    "streak": "Seri",
+    "stats": "İstatistikler",
+    "settings": "Ayarlar",
+    "badges": "Rozetler",
+    "shop": "Mağaza",
+    "duel": "Düello"
+  },
+  "common": {
+    "back": "Geri",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "loading": "Yükleniyor…",
+    "error": "Hata",
+    "retry": "Tekrar dene",
+    "close": "Kapat",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "share": "Paylaş",
+    "yes": "Evet",
+    "no": "Hayır",
+    "ok": "Tamam"
+  },
+  "settings": {
+    "title": "AYARLAR",
+    "theme": "Tema",
+    "themeMode": "Tema modu",
+    "themeColor": "Tema rengi",
+    "sound": "Ses",
+    "vibration": "Titreşim",
+    "language": "Dil",
+    "difficulty": "Zorluk",
+    "hardcore": "Hardcore modu",
+    "relaxation": "Rahatlama modu",
+    "sync": "Senkronizasyon",
+    "signIn": "Google ile giriş yap",
+    "signOut": "Çıkış yap",
+    "syncNow": "Şimdi senkronla",
+    "syncing": "Senkronlanıyor…",
+    "deleteData": "Verileri sil",
+    "deleteConfirm": "Bu cihazdaki tüm istatistikleriniz kalıcı olarak silinecek.",
+    "stats": "İstatistikleri görüntüle",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "Yeni oyun",
+    "mistakes": "Hatalar",
+    "time": "Süre",
+    "hints": "İpuçları",
+    "undo": "Geri al",
+    "erase": "Sil",
+    "hint": "İpucu",
+    "won": "Kazandın!",
+    "lost": "Kaybettin",
+    "score": "Puan",
+    "duel": "DÜELLO"
+  },
+  "duel": {
+    "title": "DÜELLO",
+    "createRoom": "Oda kur",
+    "joinRoom": "Odaya katıl",
+    "roomCode": "Oda kodu",
+    "waiting": "Rakip bekleniyor…",
+    "startIn": "Oyun başlıyor…",
+    "round": "Tur",
+    "you": "SEN",
+    "opponent": "RAKİP",
+    "exit": "DÜELLODAN ÇIK",
+    "rematch": "RÖVANŞ İSTE",
+    "accept": "KABUL ET",
+    "reject": "REDDET",
+    "leave": "ODADAN AYRIL",
+    "newRoom": "YENİ ODA",
+    "home": "ANASAYFA",
+    "opponentOffline": "Rakip çevrimdışı",
+    "opponentPlaying": "Rakip oyunda",
+    "connectionPending": "Bağlantı bekleniyor…",
+    "connectionError": "Odaya bağlanılamadı — internetini kontrol et.",
+    "sameAccount": "Bu hesap odayı zaten kurmuş. Aynı tarayıcıda iki hesap kullanılamaz: ikinci cihaz için gizli pencere (veya başka tarayıcı) aç.",
+    "random": "RASTGELE"
+  },
+  "stats": {
+    "title": "İSTATİSTİKLER",
+    "games": "Oyunlar",
+    "wins": "Galibiyetler",
+    "losses": "Mağlubiyetler",
+    "bestTime": "En iyi süre",
+    "averageTime": "Ortalama süre",
+    "totalScore": "Toplam puan",
+    "streak": "Seri",
+    "duelRecord": "Düello Karnesi"
+  },
+  "badges": {
+    "title": "ROZETLER"
+  },
+  "shop": {
+    "title": "MAĞAZA",
+    "coins": "Tilki Parası",
+    "buy": "Satın al",
+    "owned": "Sahip"
+  },
+  "onboarding": {
+    "next": "İleri",
+    "skip": "Atla",
+    "done": "Başla"
+  },
+  "auth": {
+    "signIn": "Google ile giriş yap",
+    "signOut": "Çıkış yap",
+    "notSignedIn": "Giriş yapılmadı"
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti.",
+    "network": "İnternet bağlantını kontrol et."
+  }
+}
