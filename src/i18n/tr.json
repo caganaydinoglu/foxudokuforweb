@@ -74,7 +74,8 @@
     "wonTitle": "Tebrikler Kazandınız!",
     "lostTitle": "Oyun Bitti. Başarısız Oldunuz.",
     "time": "Süre",
-    "score": "Puan"
+    "score": "Puan",
+    "title": "FOXUDOKU"
   },
   "duel": {
     "createRoom": "Oda kur",
