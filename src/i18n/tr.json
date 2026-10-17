@@ -1,0 +1,198 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronilir."
+  },
+  "nav": {
+    "game": "Oyun",
+    "streak": "Seri",
+    "stats": "İstatistikler",
+    "settings": "Ayarlar",
+    "badges": "Rozetler",
+    "shop": "Mağaza",
+    "duel": "Düello"
+  },
+  "common": {
+    "back": "Geri",
+    "cancel": "İptal",
+    "save": "Kaydet",
+    "delete": "Sil",
+    "loading": "Yükleniyor…",
+    "error": "Hata",
+    "retry": "Tekrar dene",
+    "close": "Kapat",
+    "copy": "Kopyala",
+    "copied": "Kopyalandı",
+    "share": "Paylaş",
+    "yes": "Evet",
+    "no": "Hayır",
+    "ok": "Tamam"
+  },
+  "settings": {
+    "title": "AYARLAR",
+    "theme": "Tema",
+    "themeMode": "Tema modu",
+    "themeColor": "Tema rengi",
+    "sound": "Ses",
+    "vibration": "Titreşim",
+    "language": "Dil",
+    "difficulty": "Zorluk",
+    "hardcore": "Hardcore modu",
+    "relaxation": "Rahatlama modu",
+    "sync": "Senkronizasyon",
+    "signIn": "Google ile giriş yap",
+    "signOut": "Çıkış yap",
+    "syncNow": "Şimdi senkronla",
+    "syncing": "Senkronlanıyor…",
+    "deleteData": "Verileri sil",
+    "deleteConfirm": "Bu cihazdaki tüm istatistikleriniz kalıcı olarak silinecek.",
+    "stats": "İstatistikleri görüntüle",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "foxTapTitle": "Tap to reveal fact",
+    "foxInfo": "Fox bilgi",
+    "foxSays": "Fox dedi:",
+    "streaksTitle": "Seri",
+    "shopTitle": "Mağaza",
+    "myAccount": "Hesabım",
+    "googleSignIn": "Google ile giriş yap",
+    "newGameTitle": "Yeni oyun başlat",
+    "settingsTitle": "Ayarlar",
+    "mistakesProgress": "Hatalar: {mistakes}/{limit}",
+    "armorActive": "Zırh aktif",
+    "goldenDice": "Altın zar",
+    "freeHint": "Bedava ipucu",
+    "keyboard": " Klavye",
+    "type": "yaz",
+    "select": "seç",
+    "eraseLower": "Sil (küçük)",
+    "undoLower": "Geri al (küçük)",
+    "hintLower": "ipucu (küçük)",
+    "duelTitle": "Düello",
+    "duel": "Düello",
+    "wonTitle": "Tebrikler Kazandınız!",
+    "lostTitle": "Oyun Bitti. Başarısız Oldunuz.",
+    "time": "Süre",
+    "score": "Puan"
+  },
+  "duel": {
+    "createRoom": "Oda kur",
+    "joinRoom": "Odaya katıl",
+    "roomCode": "Oda kodu",
+    "waiting": "Rakip bekleniyor…",
+    "startIn": "Oyun başlıyor…",
+    "round": "Tur",
+    "you": "SEN",
+    "opponent": "RAKİP",
+    "exit": "DÜELLODAN ÇIK",
+    "rematch": "RÖVANŞ İSTE",
+    "accept": "KABUL ET",
+    "reject": "REDDET",
+    "leave": "ODADAN AYRIL",
+    "newRoom": "YENİ ODA",
+    "home": "ANASAYFA",
+    "opponentOffline": "Rakip çevrimdışı",
+    "opponentPlaying": "Rakip oyunda",
+    "connectionPending": "Bağlantı bekleniyor…",
+    "connectionError": "Odaya bağlanılamıyor — internetini kontrol et.",
+    "sameAccount": "Bu hesap odayı zaten kurmuş. Aynı tarayıcıda iki hesap kullanılamaz: ikinci cihaz için gizli pencere (veya başka tarayıcı) aç.",
+    "random": "RASTGELE",
+    "connectionErrorGeneric": "Odaya bağlanılamıyor — internetini kontrol et.",
+    "remindNote": "Oda kurunca 4 harflik bir kod alırsın; kodu paylaş, karşı taraf koda yazsın.",
+    "notePayShare": "Rakip bu kodu taratsın",
+    "noteSetup": "Oda kurunca 4 harflik bir kod alırsın; kodu paylaş, karşı taraf koda yazsın.",
+    "notePremature": "Rakip 3 hata yaptı — tur senin.",
+    "noteWalkoverYou": "Rakip bağlantısı kesildi — hükmen kazandın.",
+    "noteWalkoverOpp": "Bağlantın kesildi — tur rakibine yazıldı.",
+    "note3Hata": "3 hata yaptın.",
+    "noteOppFaster": "Rakip daha hızlıydı ({time}).",
+    "noteDraw": "İkiniz de turu bitiremediniz.",
+    "noteResultYou": "Bulmacayı çözdün, tur senin.",
+    "noteResultOpp": "Rakibin bulmacayı çözdü.",
+    "noteResultDraw": "Berabere",
+    "noteResultWalkover": "Bağlantın kesildi — tur rakibine yazıldı.",
+    "noteResultLoss": "3 hata yaptın.",
+    "noteLossOpp": "Rakip daha hızlıydı ({time})."
+  },
+  "stats": {
+    "title": "İSTATİSTİKLER",
+    "games": "Oyunlar",
+    "wins": "Galibiyetler",
+    "losses": "Mağlubiyetler",
+    "bestTime": "En iyi süre",
+    "averageTime": "Ortalama süre",
+    "totalScore": "Toplam puan",
+    "streak": "Seri",
+    "duelRecord": "Düello Karnesi"
+  },
+  "badges": {
+    "title": "Rozetler",
+    "unlocked": "Kazanılan",
+    "all": "Hepsi",
+    "allCategories": "Tüm Kategoriler"
+  },
+  "shop": {
+    "title": "Mağaza",
+    "intro1Prefix": "10 + puan/100 ek olarak kazanılır. ",
+    "intro1Suffix": " her tur sonunda.",
+    "intro2": "Mağazadan öğeler hediye veya coinlerle satın alınabilir.",
+    "bought": "{name} satın alındı.",
+    "insufficient": "Yetersiz bakiye!",
+    "buyNames": {
+      "freeze": "150 coin - 2 adet sınır (dondurma)",
+      "shield": "60 coin - 3 adet sınır (şerbet)",
+      "hint": "40 coin - sınırsız (ipucu)",
+      "mult": "100 coin - 3 adet sınır (zar x1,5)",
+      "freehint": "80 coin - sınırsız (bedava ipucu)",
+      "opener": "50 coin - 3 adet sınır (otomatik açma)"
+    },
+    "items": {
+      "freeze": {
+        "name": "150 coin - 2 adet sınır (dondurma)",
+        "desc": "150 coin karşılık 2 adet dondurma satın alınabilir."
+      },
+      "shield": {
+        "name": "60 coin - 3 adet sınır (şerbet)",
+        "desc": "60 coin karşılık 3 adet şerbet satın alınabilir."
+      },
+      "hint": {
+        "name": "40 coin - sınırsız (ipucu)",
+        "desc": "40 coin karşılık sınırsız ipucu satın alınabilir."
+      },
+      "mult": {
+        "name": "100 coin - 3 adet sınır (zar x1,5)",
+        "desc": "100 coin karşılık 3 adet zar x1,5 satın alınabilir."
+      },
+      "freehint": {
+        "name": "80 coin - sınırsız (bedava ipucu)",
+        "desc": "80 coin karşılık sınırsız bedava ipucu satın alınabilir."
+      },
+      "opener": {
+        "name": "50 coin - 3 adet sınır (otomatik açma)",
+        "desc": "50 coin karşılık 3 adet otomatik açma satın alınabilir."
+      }
+    },
+    "useNext": "Sonraki kullan"
+  },
+  "auth": {
+    "signIn": "Google ile giriş yap",
+    "signOut": "Çıkış yap",
+    "notSignedIn": "Giriş yapılmadı"
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti.",
+    "network": "İnternet bağlantını kontrol et."
+  },
+  "onboarding": {
+    "next": "İleri",
+    "skip": "Atla",
+    "done": "Başla"
+  },
+  "streak": {
+    "title": "Seriler",
+    "currentStreak": "Mevcut Seriniz",
+    "howItWorks": "Seri Nasıl Çalışır?",
+    "howItWorksDetail": "Sadece başarılı bir Sudoku bulmacası tamamladığınızda o günkü seriniz ilerler. Mevcut serinizi kaybetmemek için her gün oynamayı unutmayın!"
+  }
+}

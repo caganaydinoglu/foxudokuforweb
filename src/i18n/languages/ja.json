@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "オフライン中 — スコアはこの端末に保存され、ネットに繋がったら同期します。"
+  },
+  "nav": {
+    "game": "ゲーム",
+    "streak": "連勝",
+    "stats": "統計",
+    "settings": "設定",
+    "badges": "バッジ",
+    "shop": "ショップ",
+    "duel": "デュエル"
+  },
+  "common": {
+    "back": "戻る",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "loading": "読み込み中…",
+    "error": "エラー",
+    "retry": "再試行",
+    "close": "閉じる",
+    "copy": "コピー",
+    "copied": "コピーしました",
+    "share": "共有",
+    "yes": "はい",
+    "no": "いいえ",
+    "ok": "OK"
+  },
+  "settings": {
+    "title": "設定",
+    "theme": "テーマ",
+    "themeMode": "テーマモード",
+    "themeColor": "テーマカラー",
+    "sound": "サウンド",
+    "vibration": "バイブレーション",
+    "language": "言語",
+    "difficulty": "難易度",
+    "hardcore": "ハードコアモード",
+    "relaxation": "リラックスモード",
+    "sync": "同期",
+    "signIn": "Googleでログイン",
+    "signOut": "ログアウト",
+    "syncNow": "今すぐ同期",
+    "syncing": "同期中…",
+    "deleteData": "データを削除",
+    "deleteConfirm": "この端末の統計データがすべて完全に削除されます。",
+    "stats": "統計を見る",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "新しいゲーム",
+    "mistakes": "ミス",
+    "time": "時間",
+    "hints": "ヒント",
+    "undo": "元に戻す",
+    "erase": "消す",
+    "hint": "ヒント",
+    "won": "勝った!",
+    "lost": "負けた",
+    "score": "スコア",
+    "duel": "デュエル"
+  },
+  "duel": {
+    "title": "デュエル",
+    "createRoom": "ルームを作る",
+    "joinRoom": "ルームに参加",
+    "roomCode": "ルームコード",
+    "waiting": "対戦相手を待っています…",
+    "startIn": "まもなく開始…",
+    "round": "ラウンド",
+    "you": "あなた",
+    "opponent": "対戦相手",
+    "exit": "デュエルを退出",
+    "rematch": "再戦をリクエスト",
+    "accept": "承諾",
+    "reject": "拒否",
+    "leave": "ルームを退出",
+    "newRoom": "新しいルーム",
+    "home": "ホーム",
+    "opponentOffline": "対戦相手がオフライン",
+    "opponentPlaying": "対戦相手がプレイ中",
+    "connectionPending": "接続を待っています…",
+    "connectionError": "ルームに接続できませんでした — ネットを確認してください。",
+    "sameAccount": "このアカウントはすでにルームを作成しています。同じブラウザで2つのアカウントは使えません: 2台目の端末にはシークレットウィンドウ(または別ブラウザ)を使ってください。",
+    "random": "ランダム"
+  },
+  "stats": {
+    "title": "統計",
+    "games": "ゲーム数",
+    "wins": "勝利",
+    "losses": "敗北",
+    "bestTime": "ベストタイム",
+    "averageTime": "平均タイム",
+    "totalScore": "合計スコア",
+    "streak": "連勝",
+    "duelRecord": "デュエル成績"
+  },
+  "badges": {
+    "title": "バッジ"
+  },
+  "shop": {
+    "title": "ショップ",
+    "coins": "フォックスコイン",
+    "buy": "購入",
+    "owned": "所持"
+  },
+  "onboarding": {
+    "next": "次へ",
+    "skip": "スキップ",
+    "done": "スタート"
+  },
+  "auth": {
+    "signIn": "Googleでログイン",
+    "signOut": "ログアウト",
+    "notSignedIn": "未ログイン"
+  },
+  "errors": {
+    "generic": "何かがうまくいかなかった。",
+    "network": "インターネット接続を確認してください。"
+  }
+}

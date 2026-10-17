@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
 import { BarChart3, Check, Coins, Flame, Gift, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
@@ -58,6 +59,7 @@ export function GameScreen({
   onNav: (n: Nav) => void
 }) {
   const { state, loading, streak } = game
+  const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
@@ -136,10 +138,10 @@ export function GameScreen({
     <>
       <header className="topbar">
         <div className="brand fox-zone">
-          <button className="fox-btn" onClick={showFact} title="Tilkiye dokun, bilgi versin" aria-label="Tilki bilgisi">
+          <button className="fox-btn" onClick={showFact} title={t('game.foxTapTitle')} aria-label={t('game.foxInfo')}>
             <FoxLogo size={32} />
           </button>
-          <span className="brand-text">FOXUDOKU<span className="brand-sub">powered by <b>CGN</b></span></span>
+          <span className="brand-text">{t('game.title')}<span className="brand-sub">powered by <b>CGN</b></span></span>
           {fact && (
             <div className="fox-bubble" onClick={() => setFact(null)}>
               <b>Tilki diyor ki</b>
@@ -148,17 +150,17 @@ export function GameScreen({
           )}
         </div>
         <div className="top-actions">
-          <button className="streak-pill" onClick={() => onNav('streak')} title="Seriler">
+          <button className="streak-pill" onClick={() => onNav('streak')} title={t('game.streaksTitle')}>
             <Flame size={16} /> {streak}
           </button>
-          <button className="coin-pill" onClick={() => onNav('shop')} title="Mağaza">
+          <button className="coin-pill" onClick={() => onNav('shop')} title={t('game.shopTitle')}>
             <Coins size={15} /> {coins}
           </button>
           {user ? (
             <button
               className="avatar"
               onClick={() => onNav('settings')}
-              title={user.displayName ?? 'Hesabım'}
+              title={user.displayName ?? t('game.myAccount')}
               style={{ overflow: 'hidden', padding: 0 }}
             >
               {user.photoUrl ? (
@@ -180,7 +182,7 @@ export function GameScreen({
           )}
           <button
             className="icon-btn"
-            title="Yeni oyun"
+            title={t('game.newGameTitle')}
             onClick={() => {
               tactileFeedback(settings.vibrationEnabled, 'tap')
               game.startNewGame()
@@ -188,7 +190,7 @@ export function GameScreen({
           >
             <Plus size={20} />
           </button>
-          <button className="icon-btn" title="Ayarlar" onClick={() => onNav('settings')}>
+          <button className="icon-btn" title={t('game.settingsTitle')} onClick={() => onNav('settings')}>
             <SettingsIcon size={20} />
           </button>
         </div>
@@ -225,17 +227,17 @@ export function GameScreen({
               {state.gridSize}x{state.gridSize}
             </span>
             {state.mistakeLimit > 3 && (
-              <span className="meta-item t" title="Zırh aktif">
+              <span className="meta-item t" title={t('game.armorActive')}>
                 <Shield size={13} />
               </span>
             )}
             {state.scoreMult > 1 && (
-              <span className="meta-item t" title="Altın zar ×1,5">
+              <span className="meta-item t" title={t('game.goldenDice')}>
                 <Zap size={13} /> ×1,5
               </span>
             )}
             {state.freeHints > 0 && (
-              <span className="meta-item t" title="Bedava ipucu">
+              <span className="meta-item t" title={t('game.freeHint')}>
                 <Gift size={13} />
               </span>
             )}
@@ -298,7 +300,7 @@ export function GameScreen({
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('duel')
                 }}
-                title="Düello"
+                title={t('game.duelTitle')}
               >
                 <Swords size={17} /> DÜELLO
               </button>
@@ -308,7 +310,7 @@ export function GameScreen({
           {(state.gameWon || state.gameLost) && (
             <div className="overlay">
               <div className="dialog">
-                <h2>{state.gameWon ? 'Tebrikler Kazandınız!' : 'Oyun Bitti. Başarısız Oldunuz.'}</h2>
+                <h2>{state.gameWon ? t('game.wonTitle') : t('game.lostTitle')}</h2>
                 <div style={{ color: 'var(--on-surface-variant)' }}>Süre: {formatTime(state.timeElapsed)}</div>
                 <div className="score">Puan: {state.score}</div>
                 {state.badge && (
@@ -319,21 +321,21 @@ export function GameScreen({
                   </div>
                 )}
                 <button className="btn" onClick={() => { setNewBadges([]); game.startNewGame() }}>
-                  YENİ OYUN
+                  {t('game.newGame')}
                 </button>
                 {state.gameWon && (
                   <button
                     className="btn ghost"
                     onClick={async () => {
                       const text =
-                        `FOXUDOKU ${state.gridSize}x${state.gridSize} ${state.difficulty} — ` +
+                        `${t('game.title')} ${state.gridSize}x${state.gridSize} ${state.difficulty} — ` +
                         `${state.score} puan, süre ${formatTime(state.timeElapsed)}, ` +
                         `ipucu ${3 - state.hintsRemaining}` +
                         (state.badge ? `, rozet: ${state.badge}` : '') +
                         `. Sen de oyna: https://foxudoku.web.app`
                       try {
                         if (navigator.share) {
-                          await navigator.share({ title: 'FOXUDOKU skorum', text })
+                          await navigator.share({ title: `${t('game.title')} skorum`, text })
                         } else {
                           await navigator.clipboard.writeText(text)
                           setCopied(true)
@@ -350,10 +352,10 @@ export function GameScreen({
                 )}
                 <div className="btn-row">
                   <button className="btn ghost" onClick={() => onNav('stats')}>
-                    <BarChart3 size={16} /> İstatistikler
+                    <BarChart3 size={16} /> {t('game.stats')}
                   </button>
                   <button className="btn ghost" onClick={() => onNav('streak')}>
-                    <Flame size={16} /> Seri
+                    <Flame size={16} /> {t('game.streak')}
                   </button>
                 </div>
               </div>
@@ -363,7 +365,7 @@ export function GameScreen({
           {newBadges.length > 0 && (
             <div className="overlay">
               <div className="dialog">
-                <h2>Yeni Rozet!</h2>
+                <h2>{t('game.newBadgeTitle')}</h2>
                 <div className="unlock-list">
                   {newBadges.map((b) => {
                     const Icon = b.def.icon
@@ -381,7 +383,7 @@ export function GameScreen({
                   })}
                 </div>
                 <button className="btn" onClick={() => setNewBadges([])}>
-                  Harika!
+                  {t('game.unlockSuccess')}
                 </button>
                 <button
                   className="btn ghost"
@@ -390,7 +392,7 @@ export function GameScreen({
                     onNav('badges')
                   }}
                 >
-                  <Trophy size={16} /> Tüm Rozetler
+                  <Trophy size={16} /> {t('game.allBadges')}
                 </button>
               </div>
             </div>

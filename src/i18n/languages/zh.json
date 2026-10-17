@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "你已离线 — 得分会保存在本设备，联网后自动同步。"
+  },
+  "nav": {
+    "game": "游戏",
+    "streak": "连胜",
+    "stats": "统计",
+    "settings": "设置",
+    "badges": "徽章",
+    "shop": "商店",
+    "duel": "对决"
+  },
+  "common": {
+    "back": "返回",
+    "cancel": "取消",
+    "save": "保存",
+    "delete": "删除",
+    "loading": "加载中…",
+    "error": "错误",
+    "retry": "重试",
+    "close": "关闭",
+    "copy": "复制",
+    "copied": "已复制",
+    "share": "分享",
+    "yes": "是",
+    "no": "否",
+    "ok": "好"
+  },
+  "settings": {
+    "title": "设置",
+    "theme": "主题",
+    "themeMode": "主题模式",
+    "themeColor": "主题颜色",
+    "sound": "音效",
+    "vibration": "震动",
+    "language": "语言",
+    "difficulty": "难度",
+    "hardcore": "硬核模式",
+    "relaxation": "放松模式",
+    "sync": "同步",
+    "signIn": "使用 Google 登录",
+    "signOut": "退出登录",
+    "syncNow": "立即同步",
+    "syncing": "同步中…",
+    "deleteData": "删除数据",
+    "deleteConfirm": "本设备上的所有统计数据将被永久删除。",
+    "stats": "查看统计",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "新游戏",
+    "mistakes": "错误",
+    "time": "时间",
+    "hints": "提示",
+    "undo": "撤销",
+    "erase": "擦除",
+    "hint": "提示",
+    "won": "你赢了！",
+    "lost": "你输了",
+    "score": "分数",
+    "duel": "对决"
+  },
+  "duel": {
+    "title": "对决",
+    "createRoom": "创建房间",
+    "joinRoom": "加入房间",
+    "roomCode": "房间码",
+    "waiting": "等待对手…",
+    "startIn": "游戏即将开始…",
+    "round": "回合",
+    "you": "你",
+    "opponent": "对手",
+    "exit": "退出对决",
+    "rematch": "请求重赛",
+    "accept": "接受",
+    "reject": "拒绝",
+    "leave": "离开房间",
+    "newRoom": "新房间",
+    "home": "主页",
+    "opponentOffline": "对手已离线",
+    "opponentPlaying": "对手游戏中",
+    "connectionPending": "连接中…",
+    "connectionError": "无法连接到房间 — 请检查网络。",
+    "sameAccount": "此账号已创建了房间。同一浏览器无法使用两个账号：第二个设备请打开隐身窗口（或换浏览器）。",
+    "random": "随机"
+  },
+  "stats": {
+    "title": "统计",
+    "games": "游戏数",
+    "wins": "胜利",
+    "losses": "失败",
+    "bestTime": "最佳时间",
+    "averageTime": "平均时间",
+    "totalScore": "总分数",
+    "streak": "连胜",
+    "duelRecord": "对决战绩"
+  },
+  "badges": {
+    "title": "徽章"
+  },
+  "shop": {
+    "title": "商店",
+    "coins": "狐狸币",
+    "buy": "购买",
+    "owned": "已拥有"
+  },
+  "onboarding": {
+    "next": "下一步",
+    "skip": "跳过",
+    "done": "开始"
+  },
+  "auth": {
+    "signIn": "使用 Google 登录",
+    "signOut": "退出登录",
+    "notSignedIn": "未登录"
+  },
+  "errors": {
+    "generic": "出了点问题。",
+    "network": "请检查网络连接。"
+  }
+}

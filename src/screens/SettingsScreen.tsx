@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Shield } from 'lucide-react'
+import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
+import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
@@ -42,10 +45,13 @@ export function SettingsScreen({
   onCleared: () => void
 }) {
   const [showDelete, setShowDelete] = useState(false)
+  const [lang, setLang] = useState<LangCode>(() => getStoredLang())
   const [showAdminGate, setShowAdminGate] = useState(false)
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
   const ADMIN_PW = 'foxu' // dekoratif kapı; asıl güvenlik sunucu tarafında (isAdmin e-posta kontrolü)
+
+  const { t } = useTranslation()
 
   const isAdminAccount = !!user && user.email === 'aydinoglucagan@gmail.com'
 
@@ -69,16 +75,53 @@ export function SettingsScreen({
     <>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button className="icon-btn" onClick={() => onNav('game')} title="Geri">
-            <ArrowLeft size={20} />
+          <button className="icon-btn" onClick={() => onNav('game')} title={t('common.back')}>            <ArrowLeft size={20} />
           </button>
-          <h1 className="page-title">AYARLAR</h1>
+          <h1 className="page-title">{t('settings.title')}</h1>
         </div>
       </header>
 
       <div className="page settings">
         <div className="set-grid">
           <div className="set-col">
+        <div className="center">
+          <h3 style={{ margin: '8px 0' }}>DİL</h3>
+          <div className="card" style={{ textAlign: 'left' }}>
+            <div className="hl">Arayüz dili</div>
+            <select
+              value={lang}
+              onChange={(e) => {
+                const code = e.target.value as LangCode
+                setLang(code)
+                void loadLanguage(code).then(() => {
+                  i18n.changeLanguage(code)
+                  setStoredLang(code)
+                })
+              }}
+              style={{
+                width: '100%',
+                marginTop: 8,
+                padding: '10px 12px',
+                borderRadius: 12,
+                background: 'var(--bg)',
+                color: 'var(--on-bg)',
+                border: '1px solid var(--border-soft)',
+                fontFamily: 'inherit',
+                fontSize: 14,
+                fontWeight: 700,
+              }}
+            >
+              {SUPPORTED_LANGUAGES.map((l) => (
+                <option key={l.code} value={l.code}>
+                  {l.native}
+                </option>
+              ))}
+            </select>
+            <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--on-surface-variant)' }}>
+              Seçiminiz bu cihazda saklanır. Varsayılan dil Türkçe'dir.
+            </p>
+          </div>
+        </div>
         <div className="center">
           <h3 style={{ margin: '8px 0' }}>BULUT &amp; GOOGLE HESABI</h3>
           <div className="card" style={{ textAlign: 'left' }}>
@@ -275,7 +318,7 @@ export function SettingsScreen({
             }}
             title="Yönetim paneli"
           >
-            Designed by Çağan Aydınoğlu
+            {t('settings.credits')}
           </b>
           <div>cagandev@icloud.com</div>
           <div style={{ color: 'var(--on-surface-variant)', marginTop: 8 }}>© 2026 FOXUDOKU • Tüm hakları saklıdır</div>

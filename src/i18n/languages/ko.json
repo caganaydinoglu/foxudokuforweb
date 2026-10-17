@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "오프라인 상태예요 — 점수는 이 기기에 저장되고, 인터넷 연결 시 동기화돼요."
+  },
+  "nav": {
+    "game": "게임",
+    "streak": "연승",
+    "stats": "통계",
+    "settings": "설정",
+    "badges": "배지",
+    "shop": "상점",
+    "duel": "대결"
+  },
+  "common": {
+    "back": "뒤로",
+    "cancel": "취소",
+    "save": "저장",
+    "delete": "삭제",
+    "loading": "로딩 중…",
+    "error": "오류",
+    "retry": "다시 시도",
+    "close": "닫기",
+    "copy": "복사",
+    "copied": "복사됨",
+    "share": "공유",
+    "yes": "예",
+    "no": "아니오",
+    "ok": "확인"
+  },
+  "settings": {
+    "title": "설정",
+    "theme": "테마",
+    "themeMode": "테마 모드",
+    "themeColor": "테마 색상",
+    "sound": "소리",
+    "vibration": "진동",
+    "language": "언어",
+    "difficulty": "난이도",
+    "hardcore": "하드코어 모드",
+    "relaxation": "릴렉스 모드",
+    "sync": "동기화",
+    "signIn": "Google로 로그인",
+    "signOut": "로그아웃",
+    "syncNow": "지금 동기화",
+    "syncing": "동기화 중…",
+    "deleteData": "데이터 삭제",
+    "deleteConfirm": "이 기기의 모든 통계가 영구적으로 삭제됩니다.",
+    "stats": "통계 보기",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "새 게임",
+    "mistakes": "실수",
+    "time": "시간",
+    "hints": "힌트",
+    "undo": "되돌리기",
+    "erase": "지우기",
+    "hint": "힌트",
+    "won": "승리!",
+    "lost": "패배",
+    "score": "점수",
+    "duel": "대결"
+  },
+  "duel": {
+    "title": "대결",
+    "createRoom": "방 만들기",
+    "joinRoom": "방 참가",
+    "roomCode": "방 코드",
+    "waiting": "상대 기다리는 중…",
+    "startIn": "게임 시작 중…",
+    "round": "라운드",
+    "you": "나",
+    "opponent": "상대",
+    "exit": "대결 나가기",
+    "rematch": "재대결 요청",
+    "accept": "수락",
+    "reject": "거절",
+    "leave": "방 나가기",
+    "newRoom": "새 방",
+    "home": "홈",
+    "opponentOffline": "상대 오프라인",
+    "opponentPlaying": "상대 플레이 중",
+    "connectionPending": "연결 대기 중…",
+    "connectionError": "방에 연결할 수 없어요 — 인터넷을 확인해 주세요.",
+    "sameAccount": "이 계정은 이미 방을 만들었어요. 같은 브라우저에서 두 계정은 사용할 수 없어요: 두 번째 기기를 위해 시크릿 창(또는 다른 브라우저)을 열어주세요.",
+    "random": "랜덤"
+  },
+  "stats": {
+    "title": "통계",
+    "games": "게임 수",
+    "wins": "승리",
+    "losses": "패배",
+    "bestTime": "최고 기록",
+    "averageTime": "평균 시간",
+    "totalScore": "총 점수",
+    "streak": "연승",
+    "duelRecord": "대결 전적"
+  },
+  "badges": {
+    "title": "배지"
+  },
+  "shop": {
+    "title": "상점",
+    "coins": "여우 코인",
+    "buy": "구매",
+    "owned": "보유"
+  },
+  "onboarding": {
+    "next": "다음",
+    "skip": "건너뛰기",
+    "done": "시작"
+  },
+  "auth": {
+    "signIn": "Google로 로그인",
+    "signOut": "로그아웃",
+    "notSignedIn": "로그인되지 않음"
+  },
+  "errors": {
+    "generic": "문제가 발생했어요.",
+    "network": "인터넷 연결을 확인해 주세요."
+  }
+}

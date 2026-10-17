@@ -1,0 +1,124 @@
+{
+  "app": {
+    "title": "FOXUDOKU - powered by CGN",
+    "offline": "Je bent offline — scores worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent."
+  },
+  "nav": {
+    "game": "Spel",
+    "streak": "Streak",
+    "stats": "Statistieken",
+    "settings": "Instellingen",
+    "badges": "Badges",
+    "shop": "Winkel",
+    "duel": "Duel"
+  },
+  "common": {
+    "back": "Terug",
+    "cancel": "Annuleren",
+    "save": "Opslaan",
+    "delete": "Verwijderen",
+    "loading": "Laden…",
+    "error": "Fout",
+    "retry": "Opnieuw proberen",
+    "close": "Sluiten",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "share": "Delen",
+    "yes": "Ja",
+    "no": "Nee",
+    "ok": "Oké"
+  },
+  "settings": {
+    "title": "INSTELLINGEN",
+    "theme": "Thema",
+    "themeMode": "Themamodus",
+    "themeColor": "Themakleur",
+    "sound": "Geluid",
+    "vibration": "Trilling",
+    "language": "Taal",
+    "difficulty": "Moeilijkheid",
+    "hardcore": "Hardcore-modus",
+    "relaxation": "Ontspanningsmodus",
+    "sync": "Synchronisatie",
+    "signIn": "Inloggen met Google",
+    "signOut": "Uitloggen",
+    "syncNow": "Nu synchroniseren",
+    "syncing": "Synchroniseren…",
+    "deleteData": "Gegevens verwijderen",
+    "deleteConfirm": "Al je statistieken op dit apparaat worden permanent verwijderd.",
+    "stats": "Statistieken bekijken",
+    "credits": "Designed by Çağan Aydınoğlu"
+  },
+  "game": {
+    "title": "FOXUDOKU",
+    "newGame": "Nieuw spel",
+    "mistakes": "Fouten",
+    "time": "Tijd",
+    "hints": "Hints",
+    "undo": "Ongedaan maken",
+    "erase": "Wissen",
+    "hint": "Hint",
+    "won": "Gewonnen!",
+    "lost": "Verloren",
+    "score": "Score",
+    "duel": "DUEL"
+  },
+  "duel": {
+    "title": "DUEL",
+    "createRoom": "Kamer maken",
+    "joinRoom": "Kamer joinen",
+    "roomCode": "Kamercode",
+    "waiting": "Wachten op tegenstander…",
+    "startIn": "Spel begint…",
+    "round": "Ronde",
+    "you": "JIJ",
+    "opponent": "TEGENSTANDER",
+    "exit": "DUEL VERLATEN",
+    "rematch": "REMATCH AANVRAGEN",
+    "accept": "ACCEPTEREN",
+    "reject": "WEIGEREN",
+    "leave": "KAMER VERLATEN",
+    "newRoom": "NIEUWE KAMER",
+    "home": "STARTPAGINA",
+    "opponentOffline": "Tegenstander offline",
+    "opponentPlaying": "Tegenstander speelt",
+    "connectionPending": "Verbinding wordt gemaakt…",
+    "connectionError": "Kon niet verbinden met de kamer — controleer je internet.",
+    "sameAccount": "Dit account heeft de kamer al gemaakt. Je kunt niet twee accounts in dezelfde browser gebruiken: open een incognitovenster (of een andere browser) voor het tweede apparaat.",
+    "random": "WILLEKEURIG"
+  },
+  "stats": {
+    "title": "STATISTIEKEN",
+    "games": "Spellen",
+    "wins": "Gewonnen",
+    "losses": "Verloren",
+    "bestTime": "Beste tijd",
+    "averageTime": "Gemiddelde tijd",
+    "totalScore": "Totale score",
+    "streak": "Streak",
+    "duelRecord": "Duelrecord"
+  },
+  "badges": {
+    "title": "BADGES"
+  },
+  "shop": {
+    "title": "WINKEL",
+    "coins": "Vosmunten",
+    "buy": "Kopen",
+    "owned": "In bezit"
+  },
+  "onboarding": {
+    "next": "Volgende",
+    "skip": "Overslaan",
+    "done": "Starten"
+  },
+  "auth": {
+    "signIn": "Inloggen met Google",
+    "signOut": "Uitloggen",
+    "notSignedIn": "Niet ingelogd"
+  },
+  "errors": {
+    "generic": "Er ging iets mis.",
+    "network": "Controleer je internetverbinding."
+  }
+}
