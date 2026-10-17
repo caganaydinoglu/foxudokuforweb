@@ -7,6 +7,7 @@ import {
   ArrowLeft,
   Coins,
   Database,
+  Download,
   Flag,
   Lightbulb,
   Megaphone,
@@ -15,6 +16,7 @@ import {
   Shield,
   Swords,
   Trash2,
+  Trophy,
   Users,
 } from 'lucide-react'
 import type { AuthUser } from '../store/firebase'
@@ -30,9 +32,17 @@ import {
   listUsers,
   setAnnouncement,
   setFeatureFlag,
+  getLeaderboard,
+  getAdminLog,
+  logAdminAction,
+  exportUsersCsv,
+  deleteOldRooms,
+  setUserBanned,
   type FeatureFlags,
   type LiveRoom,
   type AdminUserSummary,
+  type LeaderboardEntry,
+  type AdminLogEntry,
 } from '../store/admin'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
@@ -42,6 +52,7 @@ const FEATURE_LABELS: Record<keyof FeatureFlags, string> = {
   shopEnabled: 'Mağaza',
   statsEnabled: 'İstatistikler',
   onboardingEnabled: 'Karşılama (onboarding)',
+  maintenanceMode: 'Bakım modu',
 }
 
 export function AdminScreen({
@@ -58,7 +69,7 @@ export function AdminScreen({
   const isAdmin = isAdminUser(user)
 
   // Sekmeler
-  const [tab, setTab] = useState<'genel' | 'duyuru' | 'oyuncu' | 'odalar' | 'ozellik' | 'kendim'>('genel')
+  const [tab, setTab] = useState<'genel' | 'duyuru' | 'oyuncu' | 'odalar' | 'ozellik' | 'kendim' | 'liderlik' | 'log'>('genel')
 
   // Genel istatistikler
   const [agg, setAgg] = useState<{ users: number; rooms: number; activeRooms: number } | null>(null)
@@ -154,7 +165,105 @@ export function AdminScreen({
     }
   }
 
-  // Kendime sınırsız para/ipucu
+  // Oyuncu detay modalı
+  const [detailUser, setDetailUser] = useState<AdminUserSummary | null>(null)
+  const [detailGameCount, setDetailGameCount] = useState<number | null>(null)
+  const [detailLoading, setDetailLoading] = useState(false)
+  const openDetail = async (u: AdminUserSummary) => {
+    setDetailUser(u)
+    setDetailGameCount(null)
+    setDetailLoading(true)
+    try {
+      const m = await import('firebase/firestore')
+      const app = await import('firebase/app')
+      const apps = app.getApps()
+      if (!apps.length) throw new Error('no app')
+      const db = m.getFirestore(apps[0])
+      const snap = await m.getDocs(m.collection(db, 'users', u.uid, 'game_stats'))
+      setDetailGameCount(snap.size)
+    } catch {
+      setDetailGameCount(0)
+    } finally {
+      setDetailLoading(false)
+    }
+  }
+  // Liderlik tablosu
+  const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([])
+  const [lbLoading, setLbLoading] = useState(false)
+  const loadLb = async () => {
+    setLbLoading(true)
+    try {
+      setLeaderboard(await getLeaderboard(20))
+    } finally {
+      setLbLoading(false)
+    }
+  }
+  useEffect(() => {
+    if (isAdmin && tab === 'liderlik') void loadLb()
+  }, [isAdmin, tab])
+
+  // Admin log
+  const [adminLog, setAdminLog] = useState<AdminLogEntry[]>([])
+  const [logLoading, setLogLoading] = useState(false)
+  const loadLog = async () => {
+    setLogLoading(true)
+    try {
+      setAdminLog(await getAdminLog(40))
+    } finally {
+      setLogLoading(false)
+    }
+  }
+  useEffect(() => {
+    if (isAdmin && tab === 'log') void loadLog()
+  }, [isAdmin, tab])
+
+  // Oda temizliği
+  const [cleanupMsg, setCleanupMsg] = useState<string | null>(null)
+  const [cleanupLoading, setCleanupLoading] = useState(false)
+  const doCleanup = async () => {
+    setCleanupLoading(true)
+    setCleanupMsg(null)
+    try {
+      const n = await deleteOldRooms(24 * 60 * 60 * 1000)
+      setCleanupMsg(`${n} oda silindi (24 saatten eski veya bitmiş).`)
+      await logAdminAction('rooms_cleanup', `${n} oda`)
+      void loadRooms()
+    } catch (e) {
+      setCleanupMsg('Hata: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+    } finally {
+      setCleanupLoading(false)
+    }
+  }
+
+  // Veri dışa aktarma
+  const exportCsv = async () => {
+    try {
+      const csv = await exportUsersCsv()
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `foxudoku-users-${new Date().toISOString().slice(0, 10)}.csv`
+      a.click()
+      URL.revokeObjectURL(url)
+      await logAdminAction('export_csv')
+    } catch (e) {
+      alert('Dışa aktarma hatası: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+    }
+  }
+
+  // Ban toggle
+  const toggleBan = async (u: AdminUserSummary) => {
+    const next = !u.banned
+    try {
+      await setUserBanned(u.uid, next)
+      setUsers((prev) => prev.map((x) => (x.uid === u.uid ? { ...x, banned: next } : x)))
+      await logAdminAction(next ? 'user_ban' : 'user_unban', u.email ?? u.uid)
+    } catch (e) {
+      alert('Hata: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+    }
+  }
+
   const grantSelf = () => {
     const next: Wallet = {
       ...wallet,
@@ -206,6 +315,8 @@ export function AdminScreen({
     { id: 'odalar', label: 'Odalar', icon: <Swords size={14} /> },
     { id: 'ozellik', label: 'Özellikler', icon: <Flag size={14} /> },
     { id: 'kendim', label: 'Kendim', icon: <Coins size={14} /> },
+    { id: 'liderlik', label: 'Liderlik', icon: <Trophy size={14} /> },
+    { id: 'log', label: 'Log', icon: <Database size={14} /> },
   ]
 
   return (
@@ -241,6 +352,9 @@ export function AdminScreen({
             </h3>
             <button className="btn ghost" onClick={() => void refreshAgg()} disabled={aggLoading}>
               <RefreshCw size={14} /> {aggLoading ? 'Yükleniyor…' : 'Yenile'}
+            </button>
+            <button className="btn ghost" onClick={() => void exportCsv()} style={{ marginLeft: 6 }}>
+              <Download size={14} /> CSV İndir
             </button>
             {agg ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 8 }}>
@@ -345,6 +459,22 @@ export function AdminScreen({
                     <div style={{ color: 'var(--on-surface-variant)', marginTop: 2 }}>
                       Oyun: {u.gameCount} • Skor: {u.totalScore} • UID: {u.uid.slice(0, 8)}…
                     </div>
+                    <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
+                      <button
+                        className="btn ghost"
+                        style={{ fontSize: 11, padding: '4px 8px' }}
+                        onClick={() => void openDetail(u)}
+                      >
+                        Detay
+                      </button>
+                      <button
+                        className={u.banned ? 'btn' : 'btn ghost'}
+                        style={{ fontSize: 11, padding: '4px 8px', background: u.banned ? 'var(--error)' : undefined }}
+                        onClick={() => void toggleBan(u)}
+                      >
+                        {u.banned ? 'Engeli Kaldır' : 'Engelle'}
+                      </button>
+                    </div>
                   </div>
                 ))
               )}
@@ -363,6 +493,15 @@ export function AdminScreen({
             <button className="btn ghost" onClick={() => void loadRooms()} disabled={roomsLoading}>
               <RefreshCw size={14} /> {roomsLoading ? 'Yükleniyor…' : 'Yenile'}
             </button>
+            <button
+              className="btn ghost"
+              onClick={() => void doCleanup()}
+              disabled={cleanupLoading}
+              style={{ marginLeft: 6 }}
+            >
+              <Trash2 size={14} /> {cleanupLoading ? 'Temizleniyor…' : '24s+ / bitmiş odaları sil'}
+            </button>
+            {cleanupMsg && <p className="duel-note" style={{ marginTop: 6 }}>{cleanupMsg}</p>}
             <div style={{ marginTop: 10, maxHeight: 360, overflow: 'auto' }}>
               {rooms.length === 0 ? (
                 <p className="duel-note">Oda yok.</p>
@@ -435,6 +574,83 @@ export function AdminScreen({
           </div>
         )}
 
+        {tab === 'liderlik' && (
+          <div className="duel-card">
+            <h3>
+              <Trophy size={18} /> Liderlik Tablosu
+            </h3>
+            <button className="btn ghost" onClick={() => void loadLb()} disabled={lbLoading}>
+              <RefreshCw size={14} /> {lbLoading ? 'Yükleniyor…' : 'Yenile'}
+            </button>
+            <div style={{ marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
+              {leaderboard.length === 0 ? (
+                <p className="duel-note">Kayıt yok.</p>
+              ) : (
+                leaderboard.map((e, i) => (
+                  <div
+                    key={e.uid}
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      padding: '8px 10px',
+                      marginBottom: 4,
+                      background: 'var(--bg)',
+                      borderRadius: 10,
+                      fontSize: 12,
+                    }}
+                  >
+                    <div>
+                      <span style={{ fontWeight: 900, marginRight: 8 }}>#{i + 1}</span>
+                      <span style={{ fontWeight: 700 }}>{e.displayName ?? '(isimsiz)'}</span>
+                      <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>{e.email ?? e.uid.slice(0, 8)}</div>
+                    </div>
+                    <div style={{ textAlign: 'right' }}>
+                      <div style={{ fontWeight: 900, color: 'var(--primary)' }}>{e.totalScore}</div>
+                      <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>{e.gameCount} oyun</div>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+
+        {tab === 'log' && (
+          <div className="duel-card">
+            <h3>
+              <Database size={18} /> Admin Log
+            </h3>
+            <button className="btn ghost" onClick={() => void loadLog()} disabled={logLoading}>
+              <RefreshCw size={14} /> {logLoading ? 'Yükleniyor…' : 'Yenile'}
+            </button>
+            <div style={{ marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
+              {adminLog.length === 0 ? (
+                <p className="duel-note">Kayıt yok.</p>
+              ) : (
+                adminLog.map((l, i) => (
+                  <div
+                    key={i}
+                    style={{
+                      padding: '6px 10px',
+                      marginBottom: 4,
+                      background: 'var(--bg)',
+                      borderRadius: 8,
+                      fontSize: 12,
+                    }}
+                  >
+                    <div style={{ fontWeight: 700 }}>{l.action}</div>
+                    {l.detail && <div style={{ color: 'var(--on-surface-variant)' }}>{l.detail}</div>}
+                    <div style={{ color: 'var(--on-surface-variant)', fontSize: 10, marginTop: 2 }}>
+                      {new Date(l.at).toLocaleString('tr-TR')}
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+        )}
+
         {tab === 'kendim' && (
           <div className="duel-card">
             <h3>
@@ -462,9 +678,29 @@ export function AdminScreen({
             </div>
           </div>
         )}
+        {detailUser && (
+          <div className="overlay">
+            <div className="dialog">
+              <h2>{detailUser.displayName ?? '(isimsiz)'}</h2>
+              <p style={{ color: 'var(--on-surface-variant)', fontSize: 13 }}>{detailUser.email ?? detailUser.uid}</p>
+              <div style={{ marginTop: 10, fontSize: 13 }}>
+                <div>Oyun sayısı: {detailGameCount === null ? '…' : detailGameCount} (kayıtlı tur)</div>
+                <div>Toplam skor: {detailUser.totalScore}</div>
+                <div>Kayıtlı oyun (meta): {detailUser.gameCount}</div>
+                <div>Durum: {detailUser.banned ? 'ENGELLİ' : 'Aktif'}</div>
+              </div>
+              {detailLoading && <p className="duel-note">Yükleniyor…</p>}
+              <div className="btn-row" style={{ width: '100%', marginTop: 12 }}>
+                <button className="btn ghost" onClick={() => setDetailUser(null)}>
+                  KAPAT
+                </button>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
       </div>
+    </div>
+  </div>
     </>
   )
 }

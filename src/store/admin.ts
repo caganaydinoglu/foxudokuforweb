@@ -54,6 +54,7 @@ export interface FeatureFlags {
   shopEnabled: boolean
   statsEnabled: boolean
   onboardingEnabled: boolean
+  maintenanceMode: boolean
 }
 
 export const DEFAULT_FLAGS: FeatureFlags = {
@@ -61,6 +62,7 @@ export const DEFAULT_FLAGS: FeatureFlags = {
   shopEnabled: true,
   statsEnabled: true,
   onboardingEnabled: true,
+  maintenanceMode: false,
 }
 
 export async function getFeatureFlags(): Promise<FeatureFlags> {
@@ -88,6 +90,7 @@ export interface AdminUserSummary {
   gameCount: number
   totalScore: number
   lastActive: number
+  banned: boolean
 }
 
 export async function listUsers(): Promise<AdminUserSummary[]> {
@@ -96,7 +99,7 @@ export async function listUsers(): Promise<AdminUserSummary[]> {
   try {
     const snap = await getDocs(collection(db, 'users'))
     for (const d of snap.docs) {
-      const data = d.data() as { email?: string; displayName?: string; totalScore?: number; gameCount?: number; lastActive?: number }
+      const data = d.data() as { email?: string; displayName?: string; totalScore?: number; gameCount?: number; lastActive?: number; banned?: boolean }
       out.push({
         uid: d.id,
         email: data.email ?? null,
@@ -104,6 +107,7 @@ export async function listUsers(): Promise<AdminUserSummary[]> {
         gameCount: data.gameCount ?? 0,
         totalScore: data.totalScore ?? 0,
         lastActive: data.lastActive ?? 0,
+        banned: data.banned === true,
       })
     }
   } catch (e) {
@@ -160,4 +164,90 @@ export async function getAggregateStats(): Promise<{ users: number; rooms: numbe
     rooms: rooms.length,
     activeRooms: rooms.filter((r) => r.status === 'playing' || r.status === 'waiting').length,
   }
+}
+
+export async function setUserBanned(uid: string, banned: boolean): Promise<void> {
+  const { db, doc, setDoc } = await fs()
+  await setDoc(doc(db, 'users', uid), { banned, bannedAt: banned ? Date.now() : null }, { merge: true })
+}
+
+export async function deleteOldRooms(olderThanMs: number): Promise<number> {
+  const { db, collection, getDocs, deleteDoc, doc } = await fs()
+  let deleted = 0
+  try {
+    const snap = await getDocs(collection(db, 'rooms'))
+    const cutoff = Date.now() - olderThanMs
+    for (const d of snap.docs) {
+      const data = d.data() as { updatedAt?: number; status?: string }
+      const updatedAt = data.updatedAt ?? 0
+      if (updatedAt < cutoff || data.status === 'finished') {
+        try {
+          await deleteDoc(doc(db, 'rooms', d.id))
+          deleted++
+        } catch {
+          /* yoksay */
+        }
+      }
+    }
+  } catch (e) {
+    console.warn('deleteOldRooms failed', e)
+  }
+  return deleted
+}
+
+export interface LeaderboardEntry {
+  uid: string
+  displayName: string | null
+  email: string | null
+  totalScore: number
+  gameCount: number
+}
+
+export async function getLeaderboard(limit = 20): Promise<LeaderboardEntry[]> {
+  const users = await listUsers()
+  return users
+    .filter((u) => u.totalScore > 0)
+    .sort((a, b) => b.totalScore - a.totalScore)
+    .slice(0, limit)
+    .map((u) => ({ uid: u.uid, displayName: u.displayName, email: u.email, totalScore: u.totalScore, gameCount: u.gameCount }))
+}
+
+export interface AdminLogEntry {
+  at: number
+  action: string
+  detail?: string
+}
+
+export async function logAdminAction(action: string, detail?: string): Promise<void> {
+  try {
+    const { db, collection, addDoc } = await fs()
+    await addDoc(collection(db, 'admin_log'), { at: Date.now(), action, detail: detail ?? null })
+  } catch {
+    /* yoksay */
+  }
+}
+
+export async function getAdminLog(limit = 30): Promise<AdminLogEntry[]> {
+  const { db, collection, getDocs, query, orderBy, limit: lim } = await fs()
+  const out: AdminLogEntry[] = []
+  try {
+    const q = query(collection(db, 'admin_log'), orderBy('at', 'desc'), lim(limit))
+    const snap = await getDocs(q)
+    for (const d of snap.docs) {
+      const data = d.data() as { at?: number; action?: string; detail?: string }
+      out.push({ at: data.at ?? 0, action: data.action ?? '', detail: data.detail })
+    }
+  } catch (e) {
+    console.warn('getAdminLog failed', e)
+  }
+  return out
+}
+
+export async function exportUsersCsv(): Promise<string> {
+  const users = await listUsers()
+  const header = 'uid,email,displayName,gameCount,totalScore,lastActive,banned'
+  const rows = users.map((u) =>
+    [u.uid, u.email ?? '', (u.displayName ?? '').replace(/,/g, ' '), u.gameCount, u.totalScore, u.lastActive, u.banned].join(','),
+  )
+  return [header, ...rows].join('\n')
 }

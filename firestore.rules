@@ -17,9 +17,14 @@ service cloud.firestore {
     match /users/{userId}/meta/{docId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
     }
-    // Admin: tüm kullanıcı belgelerini okuyabilir (yönetim paneli için).
+    // Admin log (denetim izi): yalnızca admin yazar ve okur.
+    match /admin_log/{docId} {
+      allow read, write: if isAdmin();
+    }
+    // Kullanıcı ban alanı: yalnızca admin yazabilir (kullanıcı kendi belgesini okur).
     match /users/{userId} {
-      allow read: if isAdmin();
+      allow read: if request.auth != null && (request.auth.uid == userId || isAdmin());
+      allow write: if isAdmin();
     }
     match /users/{userId}/{sub}/{docId} {
       allow read: if isAdmin();
