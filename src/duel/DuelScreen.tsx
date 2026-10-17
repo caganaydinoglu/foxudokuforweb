@@ -784,6 +784,16 @@ export default function DuelScreen({
               <>
                 <div className="duel-label">ODA KODU</div>
                 <div className="duel-code">{room.code}</div>
+                <div className="duel-qr">
+                  <img
+                    src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(shareLink(room.code))}`}
+                    alt="Oda QR kodu"
+                    width={160}
+                    height={160}
+                    loading="lazy"
+                  />
+                  <div className="duel-meta-mini">Rakip bu kodu taratsın</div>
+                </div>
                 <div className="duel-meta-mini">
                   {room.gridSize}x{room.gridSize} • {room.difficulty}
                 </div>
@@ -845,7 +855,10 @@ export default function DuelScreen({
 
   const total = room ? room.gridSize * room.gridSize : 81
   const myGivens = gs ? gs.board.flat().filter((c) => c.isFixed).length : 0
-  const myFilled = gs ? gs.board.flat().filter((c) => c.value !== 0).length - myGivens : 0
+  // Yalnızca doğru yerleştirilen hücreler (rakiple aynı tanım).
+  const myFilled = gs
+    ? gs.board.flat().filter((c, i) => !c.isFixed && c.value !== 0 && c.value === gs.solution.flat()[i]?.value).length
+    : 0
   const myFinish = room ? (mySide === 'host' ? room.hostFinish : room.guestFinish) : null
   const oppFinish = room ? (mySide === 'host' ? room.guestFinish : room.hostFinish) : null
   const myWin = result.winner === mySide

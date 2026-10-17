@@ -126,7 +126,10 @@ export function useDuelGame(opts: {
     if (!state || !progressRef.current) return
     const total = state.gridSize * state.gridSize
     const givens = state.board.flat().filter((c) => c.isFixed).length
-    const filled = state.board.flat().filter((c) => c.value !== 0).length - givens
+    // İlerleme: yalnızca DOĞRU yerleştirilen (çözümle eşleşen) hücreler sayılır;
+    // yanlış bir sayı ilerleme olarak sayılmaz, aksi halde çubuk aldatıcı dolardı.
+    const solFlat = state.solution.flat()
+    const filled = state.board.flat().filter((c, i) => !c.isFixed && c.value !== 0 && c.value === solFlat[i]?.value).length
     progressRef.current({ filled, total: total - givens, mistakes: state.mistakes })
   }, [state])
 
