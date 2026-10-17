@@ -64,8 +64,13 @@ function getFirebase(): Promise<{ auth: Auth; db: Firestore } | null> {
   return loadPromise
 }
 
-export function toAuthUser(u: User): AuthUser {
-  return {
+// Ek modüller (ör. düello) için Firestore erişimi. Yapılandırma yoksa null.
+export async function getFirestoreDb(): Promise<Firestore | null> {
+  const fb = await getFirebase()
+  return fb ? fb.db : null
+}
+
+export function toAuthUser(u: User): AuthUser {  return {
     uid: u.uid,
     displayName: u.displayName ?? u.email?.split('@')[0] ?? 'Kullanıcı',
     email: u.email,

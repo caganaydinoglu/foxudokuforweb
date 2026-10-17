@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Timer, Trophy, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings } from '../store/settings'
@@ -13,7 +13,8 @@ import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
 import { GoogleLogo } from '../components/GoogleLogo'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+// DÜELLO modülü izole: bu rota App.tsx'te ayrı paket olarak yüklenir.
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
 
 const THEME_HEX = {
   ORANGE: '#FF8C00',
@@ -289,6 +290,18 @@ export function GameScreen({
                 Klavye: <kbd>1</kbd>–<kbd>9</kbd> yaz • <kbd>←↑↓→</kbd> seç • <kbd>⌫</kbd> sil • <kbd>U</kbd> geri al •{' '}
                 <kbd>H</kbd> ipucu
               </div>
+
+              {/* DÜELLO girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
+              <button
+                className="duel-entry"
+                onClick={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  onNav('duel')
+                }}
+                title="Arkadaşınla düello"
+              >
+                <Swords size={17} /> ARKADAŞINLA DÜELLO
+              </button>
             </div>
           </div>
 

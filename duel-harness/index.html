@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Düello test</title>
+    <style>
+      body { margin: 0; }
+      #root { display: flex !important; justify-content: flex-start !important; align-items: stretch; }
+      .pane { width: 50%; min-width: 0; overflow-x: hidden; outline: 1px solid #888; }
+      body.single .pane { width: 100%; }
+      .pane .app { max-width: none !important; }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./harness.tsx"></script>
+  </body>
+</html>

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
 import { useSudokuGame, type SavedStat } from './game/useSudokuGame'
 import { loadSettings, saveSettings, updateSettings, type AppSettings } from './store/settings'
@@ -22,10 +22,17 @@ import { ShopScreen } from './screens/ShopScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+// DÜELLO: ayrı paket olarak (anasayfayı yavaşlatmasın, kaldırması kolay olsun).
+// Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
+const DuelScreen = lazy(() => import('./duel/DuelScreen'))
+
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
 
 export default function App() {
-  const [nav, setNav] = useState<Nav>('game')
+  // ?oda=KOD bağlantısıyla gelindiyse doğrudan düelloya gir.
+  const [nav, setNav] = useState<Nav>(() =>
+    new URLSearchParams(window.location.search).has('oda') ? 'duel' : 'game',
+  )
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings())
   const [sysDark, setSysDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -182,6 +189,18 @@ export default function App() {
           <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
+        {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
+        {nav === 'duel' && (
+          <Suspense
+            fallback={
+              <div className="loading">
+                <div className="spinner" />
+              </div>
+            }
+          >
+            <DuelScreen user={user} onSignIn={handleSignIn} onNav={setNav} />
+          </Suspense>
+        )}
         {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}
       {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
       {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}

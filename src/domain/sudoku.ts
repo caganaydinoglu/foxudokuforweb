@@ -39,24 +39,39 @@ export function isValidAt(grid: SudokuCell[][], size: number, row: number, col: 
   return true
 }
 
-function shuffled<T>(arr: T[]): T[] {
+// Tohumlu rastgele sayı üreteci (mulberry32). Aynı tohum -> aynı bulmaca.
+// Düello modunda iki cihazın aynı tahtayı görmesi için kullanılır.
+export type Rng = () => number
+
+export function seededRng(seed: number): Rng {
+  let a = seed >>> 0
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0
+    let t = a
+    t = Math.imul(t ^ (t >>> 15), t | 1)
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61)
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
+  }
+}
+
+function shuffled<T>(arr: T[], rng: Rng): T[] {
   const a = [...arr]
   for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    const j = Math.floor(rng() * (i + 1))
     ;[a[i], a[j]] = [a[j], a[i]]
   }
   return a
 }
 
-function fillBoard(grid: SudokuCell[][], size: number): boolean {
+function fillBoard(grid: SudokuCell[][], size: number, rng: Rng): boolean {
   for (let row = 0; row < size; row++) {
     for (let col = 0; col < size; col++) {
       if (grid[row][col].value === 0) {
-        const nums = shuffled(Array.from({ length: size }, (_, i) => i + 1))
+        const nums = shuffled(Array.from({ length: size }, (_, i) => i + 1), rng)
         for (const num of nums) {
           if (isValidAt(grid, size, row, col, num)) {
             grid[row][col].value = num
-            if (fillBoard(grid, size)) return true
+            if (fillBoard(grid, size, rng)) return true
             grid[row][col].value = 0
           }
         }
@@ -69,8 +84,8 @@ function fillBoard(grid: SudokuCell[][], size: number): boolean {
 
 export type Difficulty = 'KOLAY' | 'ORTA' | 'ZOR'
 
-export function removeCountFor(size: number, difficulty: Difficulty): number {
-  const rand = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1))
+export function removeCountFor(size: number, difficulty: Difficulty, rng: Rng = Math.random): number {
+  const rand = (a: number, b: number) => a + Math.floor(rng() * (b - a + 1))
   if (size === 9) {
     if (difficulty === 'KOLAY') return rand(30, 40)
     if (difficulty === 'ORTA') return rand(41, 50)
@@ -81,18 +96,22 @@ export function removeCountFor(size: number, difficulty: Difficulty): number {
   return rand(18, 22)
 }
 
+// `seed` verilmezse eskisi gibi rastgele üretir (anasayfa akışı değişmez).
 export function generateSudoku(
   size: number,
   difficulty: Difficulty,
+  seed?: number,
 ): { puzzle: SudokuCell[][]; solution: SudokuCell[][] } {
+  const rng: Rng = seed === undefined ? Math.random : seededRng(seed)
   const grid = createEmptyGrid(size)
-  fillBoard(grid, size)
+  fillBoard(grid, size, rng)
   const solution = cloneGrid(grid)
 
   // Tek çözümlü garantisi: her silmede çözümü say, 2. çözüm çıkarsa geri al
-  const target = removeCountFor(size, difficulty)
+  const target = removeCountFor(size, difficulty, rng)
   const order = shuffled(
     Array.from({ length: size * size }, (_, i) => [Math.floor(i / size), i % size] as [number, number]),
+    rng,
   )
   let removed = 0
   for (const [r, c] of order) {

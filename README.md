@@ -12,6 +12,7 @@ Android uygulaması `foxudokuforandroid`'in React + Vite web portu.
 - 🎨 Tema renkleri: Turuncu / Camgöbeği / Zümrüt / Mor + Açık / Karanlık / Sistem (varsayılan AMOLED siyah + tilki turuncusu)
 - ⚙️ Rahatlama modu (süreyi gizle), Hardcore (hatayı gizle), Titreşim (`navigator.vibrate`), bildirim tercihi
 - ⌨️ Klavye: `1-9` yaz, `oklar` seç, `⌫` sil, `U` geri al, `H` ipucu
+- ⚔️ Arkadaşınla **düello** (oda kodu/link, aynı bulmaca, erken bitiren kazanır) — izole modül, bkz. aşağısı
 
 ## Yeni oyun
 
@@ -92,3 +93,35 @@ npm run preview
 Veriler giriş yapılmadıysa `localStorage`'da saklanır (`foxudoku-stats-v1`, `foxudoku-settings-v1`).
 Google ile giriş yapılınca Firestore'a iki yönlü senkronize edilir. `.env.example` dosyasını `.env` olarak
 kopyalayıp doldurmayı unutma — `.env` commit'lenmez.
+
+## Düello modu (izole modül)
+
+Arkadaşınla aynı bulmacayı iki cihazda yarışarak çözme. Anasayfadaki **ARKADAŞINLA DÜELLO** tuşuyla girilir;
+oyun/kontroller ekranına hiç dokunmaz.
+
+- Tüm kod tek klasörde: `src/duel/` (`room.ts` = oda API'si, `useDuelGame.ts` = oyun motoru, `DuelScreen.tsx` = arayüz).
+- Anasayfa bağlantıları: `GameScreen`'deki tek tuş, `App.tsx`'teki tek `lazy()` satırı + `'duel'` rotası,
+  `index.css` sonundaki `.duel-*` blokları, `firestore.rules` içindeki `rooms/{code}` bloğu.
+- **Kaldırmak için:** `src/duel/` klasörünü sil, `GameScreen`'deki düello tuşunu, `App.tsx`'teki `duel`
+  satırlarını ve `index.css`'teki düello bloğunu kaldır (kurallar bloğu kalabilir, zararsızdır).
+
+Nasıl çalışır:
+
+- Oda `rooms/{4 haneli kod}` belgesinde tutulur: `status` (waiting/playing/finished), `seed`, boyut, zorluk,
+  `host`/`guest` (kalp atışı + ilerleme), `hostFinish`/`guestFinish`.
+- **Aynı bulmaca:** üretici tohumlanabilir hale getirildi (`generateSudoku(size, diff, seed)`). İki cihaz aynı
+  tohumdan birebir aynı tahtayı ve çözümü üretir. Anasayfa tohum vermez → eski rastgele davranış aynen sürer.
+- **Adil başlangıç:** iki taraf da odada olunca kurucu oyunu başlatır, iki cihazda 3-2-1 geri sayım olur.
+- **Kazanan:** bitiş saatleri **sunucu zaman damgasıyla** (`serverTimestamp`) yazılır → telefon saatleri farklı
+  olsa da erken bitiren doğru belirlenir. Çözen kaybedeni yener; 3 hata yapan kaybeder; iki taraf da bitiremezse
+  berabere. Rakip 30 sn sessiz kalırsa hükmen kazanılır (kalp atışı temelli).
+- Düelloda kazanılan puan geçmişe/seriye işlenmez; kazanılan tilki parası da yoktur.
+- Düello Google girişi ister (eşleşme `uid` ile yapılır).
+
+Test koşum takımı (üretim derlemesine girmez): `duel-harness/` + `vite.duel-harness.config.ts`, sahte Firestore
+ile iki sanal cihazı aynı sayfada çalıştırır.
+`npx vite --config vite.duel-harness.config.ts` → `http://localhost:5199/`.
+
+Bilinen sınır: bulmacanın çözümü cihazda olduğu için hile teknik olarak mümkündür (arkadaş arası oyun için
+kabul edildi). Oda belgeleri kendiliğinden silinmez; kurucu odadan ayrılırsa bekleyen oda silinir.
+
