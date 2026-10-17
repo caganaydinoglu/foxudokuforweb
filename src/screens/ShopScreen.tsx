@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Coins, Eye, Gift, Lightbulb, Palette, Shield, Snowflake, Zap } from 'lucide-react'
 import {
   FREEHINT_PRICE,
@@ -23,6 +24,7 @@ type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
 
 export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWallet: (w: Wallet) => void; onNav: (n: Nav) => void }) {
   const [msg, setMsg] = useState<string | null>(null)
+  const { t } = useTranslation()
 
   const stockOf = (item: ShopItem): number => {
     if (item === 'freeze') return wallet.freezes
@@ -44,7 +46,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
       stockOfItem(after, item) > before ||
       after.goldUnlocked !== beforeGold ||
       after.roseUnlocked !== beforeRose
-    setMsg(got ? `${name} alındı!` : 'Yetersiz para veya stok dolu.')
+    setMsg(got ? t('shop.bought', { name }) : t('shop.insufficient'))
   }
 
   const toggle = (kind: BuffKind) => {
@@ -56,10 +58,10 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
     <>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button className="icon-btn" onClick={() => onNav('game')} title="Geri">
+          <button className="icon-btn" onClick={() => onNav('game')} title={t('common.back')}>
             <ArrowLeft size={20} />
           </button>
-          <h1 className="page-title">MAĞAZA</h1>
+          <h1 className="page-title">{t('shop.title')}</h1>
         </div>
         <div className="coin-pill">
           <Coins size={16} /> {wallet.coins}
@@ -68,102 +70,102 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
 
       <div className="page">
         <div className="card" style={{ textAlign: 'left' }}>
-          Her zafer <b className="hl">10 + skor/100</b> tilki parası kazandırır, kayıp 2 para verir.
-          Skorların aynen durur; harcama cüzdandan yapılır.
+          {t('shop.intro1Prefix')}<b className="hl">10 + skor/100</b>{t('shop.intro1Suffix')}
+          {t('shop.intro2')}
           {msg && <div className="sync-msg">{msg}</div>}
         </div>
 
         <ShopRow
           icon={<Snowflake size={26} />}
           cls="cat-hiz"
-          name="Seri Dondurma"
-          desc="Kaçırdığın bir gün serin sıfırlanmaz; otomatik kullanılır."
+          name={t('shop.items.freeze.name')}
+          desc={t('shop.items.freeze.desc')}
           price={FREEZE_PRICE}
           owned={`${wallet.freezes}/${MAX_FREEZES}`}
           canBuy={wallet.coins >= FREEZE_PRICE && wallet.freezes < MAX_FREEZES}
-          onBuy={() => buy('freeze', 'Seri dondurma')}
+          onBuy={() => buy('freeze', t('shop.buyNames.freeze'))}
         />
 
         <ShopRow
           icon={<Shield size={26} />}
           cls="cat-zorluk"
-          name="Zırh"
-          desc="Sonraki oyunda 4 hata hakkı verir (normalde 3)."
+          name={t('shop.items.shield.name')}
+          desc={t('shop.items.shield.desc')}
           price={SHIELD_PRICE}
           owned={`${wallet.shields}/${MAX_BUFFS}`}
           canBuy={wallet.coins >= SHIELD_PRICE && wallet.shields < MAX_BUFFS}
-          onBuy={() => buy('shield', 'Zırh')}
-          toggle={wallet.shields > 0 ? <ToggleMini label="Sonraki oyunda kullan" checked={wallet.useShieldNext} onChange={() => toggle('shield')} /> : undefined}
+          onBuy={() => buy('shield', t('shop.buyNames.shield'))}
+          toggle={wallet.shields > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useShieldNext} onChange={() => toggle('shield')} /> : undefined}
         />
 
         <ShopRow
           icon={<Lightbulb size={26} />}
           cls="cat-skor"
-          name="İpucu Paketi"
-          desc="Sonraki oyuna 4 ipucuyla başlarsın."
+          name={t('shop.items.hint.name')}
+          desc={t('shop.items.hint.desc')}
           price={HINT_PRICE}
           owned={`${wallet.hints}/${MAX_BUFFS}`}
           canBuy={wallet.coins >= HINT_PRICE && wallet.hints < MAX_BUFFS}
-          onBuy={() => buy('hint', 'İpucu paketi')}
-          toggle={wallet.hints > 0 ? <ToggleMini label="Sonraki oyunda kullan" checked={wallet.useHintNext} onChange={() => toggle('hint')} /> : undefined}
+          onBuy={() => buy('hint', t('shop.buyNames.hint'))}
+          toggle={wallet.hints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useHintNext} onChange={() => toggle('hint')} /> : undefined}
         />
 
         <ShopRow
           icon={<Zap size={26} />}
           cls="cat-skor"
-          name="Altın Zar"
-          desc="Sonraki oyunun kazanç puanı ×1,5 olur."
+          name={t('shop.items.mult.name')}
+          desc={t('shop.items.mult.desc')}
           price={MULT_PRICE}
           owned={`${wallet.mults}/${MAX_BUFFS}`}
           canBuy={wallet.coins >= MULT_PRICE && wallet.mults < MAX_BUFFS}
-          onBuy={() => buy('mult', 'Altın zar')}
-          toggle={wallet.mults > 0 ? <ToggleMini label="Sonraki oyunda kullan" checked={wallet.useMultNext} onChange={() => toggle('mult')} /> : undefined}
+          onBuy={() => buy('mult', t('shop.buyNames.mult'))}
+          toggle={wallet.mults > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useMultNext} onChange={() => toggle('mult')} /> : undefined}
         />
 
         <ShopRow
           icon={<Gift size={26} />}
           cls="cat-ustalik"
-          name="Bilge Tüy"
-          desc="Sonraki oyunda 1 ipucu bedava: stoktan düşmez, puanı kırmaz."
+          name={t('shop.items.freehint.name')}
+          desc={t('shop.items.freehint.desc')}
           price={FREEHINT_PRICE}
           owned={`${wallet.freeHints}/${MAX_BUFFS}`}
           canBuy={wallet.coins >= FREEHINT_PRICE && wallet.freeHints < MAX_BUFFS}
-          onBuy={() => buy('freehint', 'Bilge tüy')}
-          toggle={wallet.freeHints > 0 ? <ToggleMini label="Sonraki oyunda kullan" checked={wallet.useFreeHintNext} onChange={() => toggle('freehint')} /> : undefined}
+          onBuy={() => buy('freehint', t('shop.buyNames.freehint'))}
+          toggle={wallet.freeHints > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useFreeHintNext} onChange={() => toggle('freehint')} /> : undefined}
         />
 
         <ShopRow
           icon={<Eye size={26} />}
           cls="cat-oyun"
-          name="Isınma Turu"
-          desc="Sonraki oyun 2 hücresi açılmış başlar."
+          name={t('shop.items.opener.name')}
+          desc={t('shop.items.opener.desc')}
           price={OPENER_PRICE}
           owned={`${wallet.openers}/${MAX_BUFFS}`}
           canBuy={wallet.coins >= OPENER_PRICE && wallet.openers < MAX_BUFFS}
-          onBuy={() => buy('opener', 'Isınma turu')}
-          toggle={wallet.openers > 0 ? <ToggleMini label="Sonraki oyunda kullan" checked={wallet.useOpenerNext} onChange={() => toggle('opener')} /> : undefined}
+          onBuy={() => buy('opener', t('shop.buyNames.opener'))}
+          toggle={wallet.openers > 0 ? <ToggleMini label={t('shop.useNext')} checked={wallet.useOpenerNext} onChange={() => toggle('opener')} /> : undefined}
         />
 
         <ShopRow
           icon={<Palette size={26} />}
           cls="cat-skor"
-          name="Altın Tema"
-          desc="Kalıcı altın arayüz rengi. Ayarlardan seçilir."
+          name={t('shop.items.gold.name')}
+          desc={t('shop.items.gold.desc')}
           price={GOLD_PRICE}
-          owned={wallet.goldUnlocked ? 'Açık' : 'Kilitli'}
+          owned={wallet.goldUnlocked ? t('shop.unlocked') : t('shop.locked')}
           canBuy={!wallet.goldUnlocked && wallet.coins >= GOLD_PRICE}
-          onBuy={() => buy('gold', 'Altın tema')}
+          onBuy={() => buy('gold', t('shop.buyNames.gold'))}
         />
 
         <ShopRow
           icon={<Palette size={26} />}
           cls="cat-rozet"
-          name="Gül Teması"
-          desc="Kalıcı pembe arayüz rengi. Ayarlardan seçilir."
+          name={t('shop.items.rose.name')}
+          desc={t('shop.items.rose.desc')}
           price={ROSE_PRICE}
-          owned={wallet.roseUnlocked ? 'Açık' : 'Kilitli'}
+          owned={wallet.roseUnlocked ? t('shop.unlocked') : t('shop.locked')}
           canBuy={!wallet.roseUnlocked && wallet.coins >= ROSE_PRICE}
-          onBuy={() => buy('rose', 'Gül teması')}
+          onBuy={() => buy('rose', t('shop.buyNames.rose'))}
         />
       </div>
     </>

@@ -65,7 +65,7 @@ i18n.use(initReactI18next).init({
 export async function loadLanguage(code: LangCode) {
   if (i18n.hasResourceBundle(code, 'translation')) return
   try {
-    const mod = await import(`./${code}.json`)
+    const mod = await import(`./languages/${code}.json`)
     i18n.addResourceBundle(code, 'translation', mod.default ?? mod, true, true)
   } catch (e) {
     console.warn('Dil yüklenemedi:', code, e)

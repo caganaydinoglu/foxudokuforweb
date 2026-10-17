@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Lock } from 'lucide-react'
 import {
   ACHIEVEMENTS,
@@ -12,6 +13,7 @@ type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
 
 export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: Nav) => void }) {
   const [cat, setCat] = useState<CategoryKey | 'all'>('all')
+  const { t } = useTranslation()
   const evaluated = useMemo(() => evaluateAchievements(stats), [stats])
   const unlockedCount = evaluated.filter((e) => e.unlocked).length
   const shown = cat === 'all' ? evaluated : evaluated.filter((e) => e.def.category === cat)
@@ -20,16 +22,16 @@ export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: N
     <>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button className="icon-btn" onClick={() => onNav('game')} title="Geri">
+          <button className="icon-btn" onClick={() => onNav('game')} title={t('badges.back')}>
             <ArrowLeft size={20} />
           </button>
-          <h1 className="page-title">ROZETLER</h1>
+          <h1 className="page-title">{t('badges.title')}</h1>
         </div>
       </header>
 
       <div className="page">
         <div className="summary">
-          <div> Açılan Rozet</div>
+          <div>{t('badges.unlocked')}</div>
           <div className="total">
             {unlockedCount}/{ACHIEVEMENTS.length}
           </div>
@@ -40,7 +42,7 @@ export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: N
 
         <div className="chip-row">
           <button className={cat === 'all' ? 'chip sel' : 'chip'} onClick={() => setCat('all')}>
-            Tümü
+            {t('badges.all')}
           </button>
           {CATEGORIES.map((c) => (
             <button
