@@ -19,6 +19,7 @@ import { StatsScreen } from './screens/StatsScreen'
 import { StreakScreen } from './screens/StreakScreen'
 import { BadgesScreen } from './screens/BadgesScreen'
 import { ShopScreen } from './screens/ShopScreen'
+import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
@@ -28,7 +29,7 @@ import type { DuelStatPayload } from './duel/DuelScreen'
 // Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
 const DuelScreen = lazy(() => import('./duel/DuelScreen'))
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'admin'
 
 export default function App() {
   // ?oda=KOD bağlantısıyla gelindiyse doğrudan düelloya gir.
@@ -233,6 +234,9 @@ export default function App() {
         {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}
       {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
       {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}
+        {nav === 'admin' && (
+          <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
+        )}
         {nav === 'settings' && (
           <SettingsScreen
             settings={settings}

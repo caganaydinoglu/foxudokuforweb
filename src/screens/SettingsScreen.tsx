@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw } from 'lucide-react'
+import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Shield } from 'lucide-react'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { clearStats } from '../store/stats'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
 
 const COLORS: { id: ThemeColor; hex: string; price?: number; key?: 'GOLD' | 'ROSE' }[] = [
   { id: 'ORANGE', hex: '#FF8C00' },
@@ -42,6 +42,27 @@ export function SettingsScreen({
   onCleared: () => void
 }) {
   const [showDelete, setShowDelete] = useState(false)
+  const [showAdminGate, setShowAdminGate] = useState(false)
+  const [adminPw, setAdminPw] = useState('')
+  const [adminErr, setAdminErr] = useState<string | null>(null)
+  const ADMIN_PW = 'foxu' // dekoratif kapı; asıl güvenlik sunucu tarafında (isAdmin e-posta kontrolü)
+
+  const isAdminAccount = !!user && user.email === 'aydinoglucagan@gmail.com'
+
+  const tryAdmin = () => {
+    if (!isAdminAccount) {
+      setAdminErr('Yönetici Google hesabıyla giriş yapmalısınız.')
+      return
+    }
+    if (adminPw !== ADMIN_PW) {
+      setAdminErr('Şifre hatalı.')
+      return
+    }
+    setShowAdminGate(false)
+    setAdminPw('')
+    setAdminErr(null)
+    onNav('admin')
+  }
   const set = <K extends keyof AppSettings>(k: K, v: AppSettings[K]) => onChange({ ...settings, [k]: v })
 
   return (
@@ -245,7 +266,17 @@ export function SettingsScreen({
         </div>
 
         <div className="credits">
-          <b>Designed by Çağan Aydınoğlu</b>
+          <b
+            style={{ cursor: 'pointer', userSelect: 'none' }}
+            onClick={() => {
+              setAdminErr(null)
+              setAdminPw('')
+              setShowAdminGate(true)
+            }}
+            title="Yönetim paneli"
+          >
+            Designed by Çağan Aydınoğlu
+          </b>
           <div>cagandev@icloud.com</div>
           <div style={{ color: 'var(--on-surface-variant)', marginTop: 8 }}>© 2026 FOXUDOKU • Tüm hakları saklıdır</div>
           <div style={{ color: 'var(--on-surface-variant)', fontSize: 12 }}>
@@ -276,6 +307,44 @@ export function SettingsScreen({
             <button className="btn ghost" onClick={() => setShowDelete(false)}>
               İPTAL
             </button>
+          </div>
+        </div>
+      )}
+      {showAdminGate && (
+        <div className="overlay">
+          <div className="dialog">
+            <h2>
+              <Shield size={20} color="var(--primary)" /> Yönetici Kapısı
+            </h2>
+            <p style={{ color: 'var(--on-surface-variant)', fontSize: 13 }}>
+              Bu alan yalnızca yöneticiye aittir. Devam etmek için yönetici şifresini girin.
+            </p>
+            <input
+              type="password"
+              className="duel-input"
+              style={{ fontSize: 16, letterSpacing: 2, padding: '10px 12px' }}
+              placeholder="Şifre"
+              value={adminPw}
+              autoFocus
+              onChange={(e) => setAdminPw(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') tryAdmin()
+              }}
+            />
+            {adminErr && (
+              <p style={{ color: 'var(--error)', fontSize: 12, marginTop: 8, fontWeight: 700 }}>{adminErr}</p>
+            )}
+            <div className="btn-row" style={{ width: '100%', marginTop: 12 }}>
+              <button className="btn ghost" onClick={() => setShowAdminGate(false)}>
+                İPTAL
+              </button>
+              <button className="btn" onClick={tryAdmin}>
+                GİR
+              </button>
+            </div>
+            <p style={{ color: 'var(--on-surface-variant)', fontSize: 11, marginTop: 10 }}>
+              Varsayılan şifre: <code>foxu</code> (kodda değiştirilebilir).
+            </p>
           </div>
         </div>
       )}
