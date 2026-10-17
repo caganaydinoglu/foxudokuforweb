@@ -5,18 +5,20 @@ import type { AuthUser } from '../src/store/firebase'
 import { generateSudoku } from '../src/domain/sudoku'
 import {
   decideWinner,
+  duelScore,
   isOnline,
   parseRoom,
   randomCode,
   randomSeed,
   readCodeFromUrl,
+  roundResult,
   shareLink,
   type DuelFinish,
   type DuelPlayer,
   type DuelRoom,
 } from '@realroom'
 
-export { decideWinner, isOnline, parseRoom, randomCode, randomSeed, readCodeFromUrl, shareLink }
+export { decideWinner, duelScore, isOnline, parseRoom, randomCode, randomSeed, readCodeFromUrl, roundResult, shareLink }
 export type { DuelFinish, DuelPlayer, DuelRoom }
 export type DuelStatus = 'waiting' | 'playing' | 'finished'
 export type DuelWinner = 'host' | 'guest' | 'draw' | null
@@ -34,7 +36,7 @@ function emit(code: string) {
 }
 
 function player(u: AuthUser, filled = 0, total = 0): DuelPlayer {
-  return { uid: u.uid, name: u.displayName ?? 'Oyuncu', photo: u.photoUrl, seen: Date.now(), filled, total }
+  return { uid: u.uid, name: u.displayName ?? 'Oyuncu', photo: u.photoUrl, seen: Date.now(), filled, total, mistakes: 0 }
 }
 
 export async function createRoom(user: AuthUser, opts: { gridSize: number; difficulty: Difficulty }): Promise<string> {
@@ -46,6 +48,10 @@ export async function createRoom(user: AuthUser, opts: { gridSize: number; diffi
     seed: randomSeed(),
     gridSize: opts.gridSize,
     difficulty: opts.difficulty,
+    round: 1,
+    results: {},
+    rematch: null,
+    rematchRejected: null,
     host: player(user),
     guest: null,
     hostFinish: null,
@@ -94,14 +100,19 @@ export async function sendFinish(code: string, isHost: boolean, f: { won: boolea
   emit(code)
 }
 
-export async function sendProgress(code: string, isHost: boolean, filled: number, total: number): Promise<void> {
+export async function sendProgress(
+  code: string,
+  isHost: boolean,
+  progress: { filled: number; total: number; mistakes: number },
+): Promise<void> {
   await wait(5)
   const r = rooms.get(code)
   if (!r) return
   const p = isHost ? r.host : r.guest
   if (!p) return
-  p.filled = filled
-  p.total = total
+  p.filled = progress.filled
+  p.total = progress.total
+  p.mistakes = progress.mistakes
   p.seen = Date.now()
   emit(code)
 }
@@ -116,14 +127,54 @@ export async function sendHeartbeat(code: string, isHost: boolean): Promise<void
   emit(code)
 }
 
-export async function rematch(code: string): Promise<void> {
+export async function recordResult(code: string, round: number, winner: 'host' | 'guest' | 'draw'): Promise<void> {
+  await wait(5)
+  const r = rooms.get(code)
+  if (!r) return
+  if (r.results[String(round)]) return
+  r.results = { ...r.results, [String(round)]: winner }
+  emit(code)
+}
+
+export async function requestRematch(code: string, fromUid: string): Promise<void> {
+  await wait(5)
+  const r = rooms.get(code)
+  if (!r) return
+  r.rematch = { from: fromUid, at: Date.now() }
+  r.rematchRejected = null
+  emit(code)
+}
+
+export async function cancelRematch(code: string): Promise<void> {
+  await wait(5)
+  const r = rooms.get(code)
+  if (!r) return
+  r.rematch = null
+  emit(code)
+}
+
+export async function rejectRematch(code: string, byUid: string): Promise<void> {
+  await wait(5)
+  const r = rooms.get(code)
+  if (!r) return
+  r.rematch = null
+  r.rematchRejected = { from: byUid, at: Date.now() }
+  emit(code)
+}
+
+export async function acceptRematch(code: string): Promise<void> {
   await wait(5)
   const r = rooms.get(code)
   if (!r) return
   r.status = 'waiting'
   r.seed = randomSeed()
+  r.round += 1
+  r.rematch = null
+  r.rematchRejected = null
   r.hostFinish = null
   r.guestFinish = null
+  r.host = { ...r.host, filled: 0, total: 0, mistakes: 0, seen: Date.now() }
+  if (r.guest) r.guest = { ...r.guest, filled: 0, total: 0, mistakes: 0, seen: Date.now() }
   emit(code)
 }
 
@@ -142,6 +193,10 @@ export function __seedRoom(code: string, host: AuthUser, opts: { gridSize: numbe
     seed: randomSeed(),
     gridSize: opts.gridSize,
     difficulty: opts.difficulty,
+    round: 1,
+    results: {},
+    rematch: null,
+    rematchRejected: null,
     host: player(host),
     guest: null,
     hostFinish: null,

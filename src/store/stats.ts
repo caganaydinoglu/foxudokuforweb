@@ -1,5 +1,11 @@
 import type { Difficulty } from '../domain/sudoku'
 
+/** Oyun türü: tek kişilik (klasik) veya düello. Eski kayıtlarda alan yok = solo. */
+export type GameMode = 'solo' | 'duel'
+
+/** Düello turunun bitiş biçimi. */
+export type DuelResultKind = 'solved' | 'opponent-failed' | 'walkover' | 'lost' | 'draw'
+
 export interface GameStat {
   id: string
   gridSize: number
@@ -9,6 +15,14 @@ export interface GameStat {
   score: number
   badge: string | null
   timestamp: number
+  /** 'duel' ise bu oyun düelloda oynandı (yoksa klasik). */
+  mode?: GameMode
+  /** Düelloda rakibin görünen adı. */
+  opponent?: string | null
+  /** Düello turunun sonucu. */
+  duelResult?: DuelResultKind | null
+  /** Düelloda kaçıncı tur olduğu. */
+  duelRound?: number | null
 }
 
 const KEY = 'foxudoku-stats-v1'
@@ -142,4 +156,70 @@ export function streakBadgeOverride(pastStats: GameStat[]): string | null {
   if (streak === 7) return '7 Günlük Seri Azimli'
   if (streak === 30) return '30 Günlük Seri Sudoku Efsanesi'
   return null
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// DÜELLO KARNESİ — istatistik ekranındaki ayrı bölüm için özet
+// ─────────────────────────────────────────────────────────────────────────────
+
+export interface DuelSummary {
+  total: number
+  wins: number
+  /** Gerçekten çözerek kazanılan turlar */
+  solvedWins: number
+  /** Rakip 3 hata yaptığı/ayrıldığı için kazanılan turlar */
+  walkoverWins: number
+  losses: number
+  draws: number
+  bestScore: number
+  fastestSeconds: number | null
+  recent: GameStat[]
+}
+
+export function isDuelStat(s: GameStat): boolean {
+  return s.mode === 'duel'
+}
+
+/** Düello turu kazanılmış mı? (sonuç alanı olmayan eski kayıtta puana bakılır) */
+export function duelIsWin(s: GameStat): boolean {
+  if (s.duelResult === 'solved' || s.duelResult === 'opponent-failed' || s.duelResult === 'walkover') return true
+  if (s.duelResult === 'lost' || s.duelResult === 'draw') return false
+  return s.score > 0
+}
+
+export function duelSummary(stats: GameStat[]): DuelSummary {
+  const duels = stats.filter(isDuelStat)
+  let wins = 0
+  let solvedWins = 0
+  let walkoverWins = 0
+  let losses = 0
+  let draws = 0
+  let bestScore = 0
+  let fastestSeconds: number | null = null
+  for (const s of duels) {
+    if (s.duelResult === 'draw') {
+      draws++
+    } else if (duelIsWin(s)) {
+      wins++
+      if (s.duelResult === 'solved') solvedWins++
+      else walkoverWins++
+    } else {
+      losses++
+    }
+    if (s.score > bestScore) bestScore = s.score
+    if (s.duelResult === 'solved' && (fastestSeconds === null || s.timeTakenSeconds < fastestSeconds)) {
+      fastestSeconds = s.timeTakenSeconds
+    }
+  }
+  return {
+    total: duels.length,
+    wins,
+    solvedWins,
+    walkoverWins,
+    losses,
+    draws,
+    bestScore,
+    fastestSeconds,
+    recent: duels.slice(0, 6),
+  }
 }

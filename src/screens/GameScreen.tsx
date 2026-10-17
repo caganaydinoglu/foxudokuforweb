@@ -298,9 +298,9 @@ export function GameScreen({
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('duel')
                 }}
-                title="Arkadaşınla düello"
+                title="Düello"
               >
-                <Swords size={17} /> ARKADAŞINLA DÜELLO
+                <Swords size={17} /> DÜELLO
               </button>
             </div>
           </div>

@@ -48,7 +48,7 @@ export function useDuelGame(opts: {
   /** Geri sayım bitince true olur; süre o zaman işlemeye başlar. */
   active: boolean
   onFinish: (payload: DuelFinishPayload) => void
-  onProgress?: (filled: number, total: number) => void
+  onProgress?: (progress: { filled: number; total: number; mistakes: number }) => void
 }) {
   const { seed, gridSize, difficulty, active } = opts
   const finishRef = useRef(opts.onFinish)
@@ -109,12 +109,14 @@ export function useDuelGame(opts: {
     }
   }, [active])
 
-  // Rakip ilerlemesi: dolu hücre sayısını yayınla
+  // Rakip ilerlemesi: benim doldurduğum hücre sayısı + hata sayısı
+  // (verilen/sabit hücreler ilerleme sayılmaz, yoksa çubuk baştan yarı dolu görünür)
   useEffect(() => {
     if (!state || !progressRef.current) return
     const total = state.gridSize * state.gridSize
-    const filled = state.board.flat().filter((c) => c.value !== 0).length
-    progressRef.current(filled, total)
+    const givens = state.board.flat().filter((c) => c.isFixed).length
+    const filled = state.board.flat().filter((c) => c.value !== 0).length - givens
+    progressRef.current({ filled, total: total - givens, mistakes: state.mistakes })
   }, [state])
 
   // Oyun bitti bilgisini durumdan okuyup DİŞARIYA (sunucuya) bir effect ile

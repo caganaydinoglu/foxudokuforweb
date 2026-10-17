@@ -1,7 +1,17 @@
 import { useMemo } from 'react'
-import { ArrowLeft, Medal, Trophy, X } from 'lucide-react'
+import { ArrowLeft, Medal, Swords, Trophy, X } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
-import { calcCurrentStreak, calcMaxStreak, dayIndex, dayIndexToNoon, todayIndex, type GameStat } from '../store/stats'
+import {
+  calcCurrentStreak,
+  calcMaxStreak,
+  dayIndex,
+  dayIndexToNoon,
+  duelIsWin,
+  duelSummary,
+  todayIndex,
+  type DuelResultKind,
+  type GameStat,
+} from '../store/stats'
 import { ACHIEVEMENTS, evaluateAchievements } from '../store/achievements'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
@@ -51,6 +61,8 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
 
             <WeeklyChart stats={stats} />
 
+            <DuelCard stats={stats} />
+
             <BadgeTeaser stats={stats} onNav={onNav} />
 
             <ActivityHeatmap stats={stats} />
@@ -61,9 +73,20 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
                 <div className="top">
                   <b style={{ color: 'var(--on-bg)' }}>
                     {s.gridSize}x{s.gridSize} - {s.difficulty}
+                    {s.mode === 'duel' && (
+                      <span className="duel-tag">
+                        <Swords size={11} /> DÜELLO{s.duelRound ? ` • TUR ${s.duelRound}` : ''}
+                      </span>
+                    )}
                   </b>
                   <span className="pts">{s.score} Puan</span>
                 </div>
+                {s.mode === 'duel' && (
+                  <div className="duel-history-sub">
+                    {s.opponent ? `Rakip: ${s.opponent}` : 'Rakip: —'}
+                    {s.duelResult ? ` • ${duelKindLabel(s.duelResult)}` : ''}
+                  </div>
+                )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
                   <span>Süre: {formatTime(s.timeTakenSeconds)}</span>
                   <span>İpucu: {s.hintsUsed}</span>
@@ -86,6 +109,76 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
         )}
       </div>
     </>
+  )
+}
+
+function duelKindLabel(k: DuelResultKind | null | undefined): string {
+  switch (k) {
+    case 'solved':
+      return 'çözerek kazandın'
+    case 'opponent-failed':
+      return 'rakip 3 hata yaptı'
+    case 'walkover':
+      return 'hükmen'
+    case 'lost':
+      return 'kaybettin'
+    case 'draw':
+      return 'berabere'
+    default:
+      return '—'
+  }
+}
+
+/** İstatistiklerdeki ayrı "Düello Karnesi" bölümü (hiç düello yoksa görünmez). */
+function DuelCard({ stats }: { stats: GameStat[] }) {
+  const d = useMemo(() => duelSummary(stats), [stats])
+  if (d.total === 0) return null
+  return (
+    <div className="card duel-summary">
+      <h3>
+        <Swords size={16} /> Düello Karnesi
+      </h3>
+      <div className="duel-sum-cols">
+        <div className="duel-sum-cell win">
+          <b>{d.wins}</b>
+          <span>Galibiyet</span>
+        </div>
+        <div className="duel-sum-cell lose">
+          <b>{d.losses}</b>
+          <span>Yenilgi</span>
+        </div>
+        <div className="duel-sum-cell draw">
+          <b>{d.draws}</b>
+          <span>Berabere</span>
+        </div>
+      </div>
+      <div className="duel-sum-meta">
+        <span>{d.total} tur oynandı</span>
+        <span>
+          {d.solvedWins} çözerek • {d.walkoverWins} hükmen
+        </span>
+        {d.fastestSeconds !== null && <span>En hızlı çözüm: {formatTime(d.fastestSeconds)}</span>}
+        {d.bestScore > 0 && <span>En yüksek puan: {d.bestScore}</span>}
+      </div>
+      <div className="duel-sum-list">
+        {d.recent.map((s) => {
+          const win = duelIsWin(s)
+          const draw = s.duelResult === 'draw'
+          return (
+            <div key={s.id} className="duel-sum-row">
+              <span className={draw ? 'duel-res draw' : win ? 'duel-res win' : 'duel-res lose'}>
+                {draw ? 'B' : win ? 'G' : 'Y'}
+              </span>
+              <span className="duel-sum-opp">{s.opponent ?? 'Rakip'}</span>
+              <span className="duel-sum-kind">{duelKindLabel(s.duelResult)}</span>
+              <span className="duel-sum-time">
+                {s.duelResult === 'solved' ? formatTime(s.timeTakenSeconds) : '—'}
+              </span>
+            </div>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 

@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import './index.css'
 import { useSudokuGame, type SavedStat } from './game/useSudokuGame'
 import { loadSettings, saveSettings, updateSettings, type AppSettings } from './store/settings'
-import { loadStats } from './store/stats'
+import { insertStat, loadStats, type GameStat } from './store/stats'
 import {
   isFirebaseConfigured,
   signInWithGoogle,
@@ -21,6 +21,8 @@ import { BadgesScreen } from './screens/BadgesScreen'
 import { ShopScreen } from './screens/ShopScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
+// Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
+import type { DuelStatPayload } from './duel/DuelScreen'
 
 // DÜELLO: ayrı paket olarak (anasayfayı yavaşlatmasın, kaldırması kolay olsun).
 // Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
@@ -68,6 +70,33 @@ export default function App() {
   }, [])
 
   const game = useSudokuGame(handleStatSaved)
+
+  // Düello turu bitince: oyun geçmişine yaz, giriş varsa buluta yükle,
+  // yalnızca bulmacayı gerçekten çözdüyse tilki parası ver.
+  const gameSetStats = game.setStats
+  const handleDuelStat = useCallback(
+    (p: DuelStatPayload) => {
+      const timestamp = Date.now()
+      const payload: Omit<GameStat, 'id' | 'timestamp'> = {
+        gridSize: p.gridSize,
+        difficulty: p.difficulty,
+        timeTakenSeconds: p.timeTakenSeconds,
+        hintsUsed: p.hintsUsed,
+        score: p.score,
+        badge: p.badge,
+        mode: 'duel',
+        opponent: p.opponent,
+        duelResult: p.resultKind,
+        duelRound: p.round,
+      }
+      const updated = insertStat({ ...payload, timestamp })
+      gameSetStats(updated)
+      const u = userRef.current
+      if (u) void uploadStat(u, { ...payload, timestamp })
+      if (p.solved) setWallet(earnForGame(true, p.score))
+    },
+    [gameSetStats],
+  )
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)')
@@ -198,7 +227,7 @@ export default function App() {
               </div>
             }
           >
-            <DuelScreen user={user} onSignIn={handleSignIn} onNav={setNav} />
+            <DuelScreen user={user} onSignIn={handleSignIn} onNav={setNav} onDuelStat={handleDuelStat} />
           </Suspense>
         )}
         {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}

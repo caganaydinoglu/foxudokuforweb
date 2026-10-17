@@ -15,28 +15,36 @@ import {
   Crown,
   Loader2,
   LogOut,
-  RefreshCw,
+  Send,
   Share2,
   Swords,
   Trophy,
   UserX,
+  X,
 } from 'lucide-react'
-import { formatTime, type Difficulty } from '../domain/sudoku'
+import { formatTime, winBadge, type Difficulty } from '../domain/sudoku'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
+import type { DuelResultKind } from '../store/stats'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { GoogleLogo } from '../components/GoogleLogo'
 import type { AuthUser } from '../store/firebase'
 import { useDuelGame, type DuelFinishPayload } from './useDuelGame'
 import {
+  acceptRematch,
+  cancelRematch,
   createRoom,
   decideWinner,
   deleteRoom,
+  duelScore,
   isOnline,
   joinRoom,
   readCodeFromUrl,
-  rematch,
+  recordResult,
+  rejectRematch,
+  requestRematch,
+  roundResult,
   sendFinish,
   sendHeartbeat,
   sendProgress,
@@ -49,6 +57,25 @@ import {
 } from './room'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
+
+/** Tur bitince anasayfaya (App) bildirilen özet — geçmişe/istatistiğe bu yazılır. */
+export interface DuelStatPayload {
+  gridSize: number
+  difficulty: Difficulty
+  timeTakenSeconds: number
+  hintsUsed: number
+  /** Bulmacayı gerçekten çözdüysem kazanılan puan, yoksa 0 */
+  score: number
+  solved: boolean
+  won: boolean
+  resultKind: DuelResultKind
+  opponent: string | null
+  round: number
+  badge: string
+}
+
+/** İstek/gönderi zaman aşımı (ms) */
+const REQUEST_TTL = 60_000
 
 const SIZES = [6, 9] as const
 const DIFFS: Difficulty[] = ['KOLAY', 'ORTA', 'ZOR']
@@ -76,6 +103,7 @@ function PlayerChip({
   online,
   finish,
   progress,
+  showCount,
 }: {
   player: DuelPlayer | null
   me: boolean
@@ -83,7 +111,10 @@ function PlayerChip({
   online: boolean
   finish: { won: boolean; timeSeconds: number } | null
   progress: number
+  /** Rakip kartında doldurulan hücre + hata sayısını göster */
+  showCount?: boolean
 }) {
+  const pct = Math.max(0, Math.min(100, Math.round(progress * 100)))
   return (
     <div className={me ? 'duel-chip me' : 'duel-chip'}>
       <div className="duel-avatar" style={player?.photo ? { backgroundImage: `url(${player.photo})` } : undefined}>
@@ -101,9 +132,21 @@ function PlayerChip({
             {finish.won ? `bitti • ${formatTime(finish.timeSeconds)}` : '3 hata'}
           </div>
         ) : (
-          <div className="duel-prog">
-            <span style={{ width: `${Math.round(progress * 100)}%` }} />
-          </div>
+          <>
+            <div className="duel-prog">
+              <span style={{ width: `${pct}%` }} />
+            </div>
+            {showCount && player && player.total > 0 && (
+              <div className="duel-chip-count">
+                <b>{player.filled}</b>/{player.total} hücre
+                {player.mistakes > 0 && (
+                  <span className="duel-chip-err">
+                    <AlertTriangle size={11} /> {player.mistakes} hata
+                  </span>
+                )}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
@@ -114,10 +157,13 @@ export default function DuelScreen({
   user,
   onSignIn,
   onNav,
+  onDuelStat,
 }: {
   user: AuthUser | null
   onSignIn: () => void
   onNav: (n: Nav) => void
+  /** Tur bitince çağrılır — oyun geçmişine/seriye yazılması App'in işi. */
+  onDuelStat?: (payload: DuelStatPayload) => void
 }) {
   const settings = useMemo(() => loadSettings(), [])
   const vib = settings.vibrationEnabled
@@ -135,11 +181,15 @@ export default function DuelScreen({
   const [countdown, setCountdown] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
 
-  const startedRef = useRef(false)
+  const countedRoundRef = useRef<number | null>(null)
   const isHostRef = useRef(false)
   const autoJoinRef = useRef(false)
-  const progressRef = useRef({ at: 0, filled: -1 })
+  const progressRef = useRef({ at: 0, filled: -1, mistakes: -1 })
   const celebratedRef = useRef(false)
+  /** Geçmişe yazılan turlar: "kod-tur" — aynı tur iki kez yazılmaz. */
+  const recordedRoundsRef = useRef<Set<string>>(new Set())
+  const statRef = useRef(onDuelStat)
+  statRef.current = onDuelStat
 
   const isHost = !!room && !!user && room.host.uid === user.uid
   isHostRef.current = isHost
@@ -154,9 +204,21 @@ export default function DuelScreen({
   const oppOnline = isOnline(opponent, now)
 
   const result = useMemo(
-    () => (room ? decideWinner(room, now) : { winner: null as null | 'host' | 'guest' | 'draw', reason: null as DuelReason }),
+    () => (room ? decideWinner(room, now) : { winner: null as null | 'host' | 'guest' | 'draw', reason: null as DuelReason, final: false }),
     [room, now],
   )
+  const score = useMemo(() => (room ? duelScore(room) : { host: 0, guest: 0, draw: 0 }), [room])
+  const myRoundWins = mySide === 'host' ? score.host : score.guest
+  const oppRoundWins = mySide === 'host' ? score.guest : score.host
+
+  // Rövanş isteği durumu
+  const req = room?.rematch ?? null
+  const reqMine = !!req && !!user && req.from === user.uid
+  const reqTheirs = !!req && !!user && req.from !== user.uid
+  const reqExpired = !!req && now - req.at > REQUEST_TTL
+  const lastRejected = room?.rematchRejected ?? null
+  // Reddedilme notu yalnızca isteği gönderene gösterilir (yeni turda temizlenir).
+  const showRejected = !req && !!lastRejected && !!user && lastRejected.from !== user.uid
 
   const phase: 'signin' | 'lobby' | 'connecting' | 'waiting' | 'playing' | 'result' = !user
     ? 'signin'
@@ -205,26 +267,28 @@ export default function DuelScreen({
     return () => window.clearInterval(id)
   }, [code, room?.host.uid, user])
 
-  // İki taraf da hazırsa kurucu oyunu başlatır (geri sayım iki tarafta da olur).
+  // İki taraf da hazırsa oyun başlar (geri sayım iki tarafta da aynı anda olur).
+  // Kural: misafir çevrimiçiyse kurucu başlatır; kurucu yoksa misafir başlatır.
   useEffect(() => {
-    if (!room || !code || !isHost) return
+    if (!room || !code) return
     if (room.status !== 'waiting' || !room.guest) return
-    if (!isOnline(room.guest, now) || !isOnline(room.host, now)) return
+    if (!isOnline(room.guest, now)) return
+    if (!isOnline(room.host, now) && isHost) return
     const t = window.setTimeout(() => void startRoom(code).catch(() => undefined), 1200)
     return () => window.clearTimeout(t)
   }, [room, code, isHost, now])
 
-  // Durum 'playing' olunca 3-2-1 geri sayım
+  // Durum 'playing' olunca 3-2-1 geri sayım (her turda yeniden).
   useEffect(() => {
     if (room?.status !== 'playing') {
-      startedRef.current = false
+      countedRoundRef.current = null
       setCountdown(null)
       return
     }
-    if (startedRef.current) return
-    startedRef.current = true
+    if (countedRoundRef.current === room.round) return
+    countedRoundRef.current = room.round
     setCountdown(3)
-  }, [room?.status])
+  }, [room?.status, room?.round])
 
   useEffect(() => {
     if (countdown === null || countdown <= 0) return
@@ -244,16 +308,18 @@ export default function DuelScreen({
   )
 
   const onProgress = useCallback(
-    (filled: number, total: number) => {
+    (p: { filled: number; total: number; mistakes: number }) => {
       const c = code
       if (!c) return
       const st = progressRef.current
-      if (filled === st.filled) return
-      const t = Date.now()
-      if (t - st.at < 2000) return
-      st.at = t
-      st.filled = filled
-      void sendProgress(c, isHostRef.current, filled, total)
+      const mistakesChanged = p.mistakes !== st.mistakes
+      if (!mistakesChanged && p.filled === st.filled) return
+      // Hata değişimi anında gider (nadir ve önemli); dolu hücre sayısı 2 sn'de bir.
+      if (!mistakesChanged && Date.now() - st.at < 2000) return
+      st.at = Date.now()
+      st.filled = p.filled
+      st.mistakes = p.mistakes
+      void sendProgress(c, isHostRef.current, p)
     },
     [code],
   )
@@ -267,6 +333,62 @@ export default function DuelScreen({
     onProgress,
   })
   const gs = duel.state
+  const gsRef = useRef(gs)
+  gsRef.current = gs
+
+  // Tur sonucu netleşince odadaki tur skoruna işle (iki cihaz da aynı değeri yazar).
+  useEffect(() => {
+    if (!room || !code || !result.final || result.winner === null) return
+    if (roundResult(room)) return
+    void recordResult(code, room.round, result.winner)
+  }, [room, code, result.final, result.winner])
+
+  // Tur bitince kendi oyun geçmişime yaz (tur başına bir kez) — istatistik ve seri buradan işler.
+  useEffect(() => {
+    if (!room || !user || !mySide || !result.final || result.winner === null) return
+    const key = `${room.code}-${room.round}`
+    if (recordedRoundsRef.current.has(key)) return
+    recordedRoundsRef.current.add(key)
+
+    const myFinishData = mySide === 'host' ? room.hostFinish : room.guestFinish
+    const timeSeconds = myFinishData?.timeSeconds ?? gsRef.current?.timeElapsed ?? 0
+    const live = gsRef.current
+    const hintsUsed = live ? live.hintsTotal - live.hintsRemaining : 0
+    const myWin = result.winner === mySide
+    const kind: DuelResultKind =
+      result.winner === 'draw'
+        ? 'draw'
+        : myWin
+          ? result.reason === 'solved'
+            ? 'solved'
+            : result.reason === 'opponent-failed'
+              ? 'opponent-failed'
+              : 'walkover'
+          : 'lost'
+    const solved = kind === 'solved'
+    const score = solved ? (myFinishData?.score ?? live?.score ?? 0) : 0
+    const badge = solved
+      ? winBadge(timeSeconds, hintsUsed, room.difficulty)
+      : kind === 'draw'
+        ? 'Berabere'
+        : kind === 'lost'
+          ? 'Başarısız'
+          : 'Hükmen'
+
+    statRef.current?.({
+      gridSize: room.gridSize,
+      difficulty: room.difficulty,
+      timeTakenSeconds: timeSeconds,
+      hintsUsed,
+      score,
+      solved,
+      won: myWin,
+      resultKind: kind,
+      opponent: opponent?.name ?? null,
+      round: room.round,
+      badge,
+    })
+  }, [room, user, mySide, result.final, result.winner, result.reason, opponent?.name])
 
   // Kazandıysam konfeti
   useEffect(() => {
@@ -365,19 +487,37 @@ export default function DuelScreen({
     setLoaded(false)
     setError(null)
     setCopied(false)
-    startedRef.current = false
+    countedRoundRef.current = null
     setCountdown(null)
-    progressRef.current = { at: 0, filled: -1 }
+    progressRef.current = { at: 0, filled: -1, mistakes: -1 }
     if (c && wasHost && waiting) void deleteRoom(c)
   }, [code, room?.status])
 
-  const doRematch = useCallback(() => {
+  // Rövans: istek gönder → karşı taraf kabul ederse aynı odada yeni tur.
+  const doRequestRematch = useCallback(() => {
+    if (!code || !user) return
+    setError(null)
+    void requestRematch(code, user.uid).catch(() => setError('Rövanş isteği gönderilemedi.'))
+  }, [code, user])
+
+  const doCancelRematch = useCallback(() => {
+    if (!code) return
+    void cancelRematch(code).catch(() => undefined)
+  }, [code])
+
+  const doAcceptRematch = useCallback(() => {
     if (!code) return
     setError(null)
     celebratedRef.current = false
-    // Yeni bulmaca üretilecek; tahta sıfırlanır, sonra kurucu tekrar başlatır.
-    void rematch(code).catch(() => setError('Rövanş başlatılamadı.'))
+    countedRoundRef.current = null
+    // Yeni bulmaca + yeni tur; geri sayım iki ekranda da aynı anda başlar.
+    void acceptRematch(code).catch(() => setError('Rövanş başlatılamadı.'))
   }, [code])
+
+  const doRejectRematch = useCallback(() => {
+    if (!code || !user) return
+    void rejectRematch(code, user.uid).catch(() => undefined)
+  }, [code, user])
 
   const copyCode = useCallback(async () => {
     if (!room) return
@@ -432,9 +572,12 @@ export default function DuelScreen({
         <div className="page">
           <div className="duel-card center">
             <Swords size={42} color="var(--primary)" />
-            <h3>Arkadaşınla düello</h3>
+            <h3>Düello</h3>
             <p className="duel-note">
-              Aynı bulmacayı iki cihazda çöz, önce bitiren kazanır. 3 hata yapan kaybeder.
+              Aynı bulmacayı iki cihazda çöz, önce bitiren kazanır. 3 hata yapan turu kaybeder.
+            </p>
+            <p className="duel-note">
+              Bir tur bitince rövanş isteyebilirsin: karşı taraf kabul ederse ikinizde de aynı anda yeni tur başlar.
             </p>
             <p className="duel-note">Düello için Google ile giriş yapman gerekiyor (eşleşme adresi).</p>
             <button className="btn" onClick={onSignIn}>
@@ -478,7 +621,7 @@ export default function DuelScreen({
             <button className="btn" disabled={busy} onClick={() => void doCreate()}>
               {busy ? <Loader2 size={16} className="spin" /> : <Swords size={16} />} ODA KUR
             </button>
-            <p className="duel-note">Oda kurunca 4 harflik bir kod alırsın; kodu arkadaşına gönder.</p>
+            <p className="duel-note">Oda kurunca 4 harflik bir kod alırsın; kodu paylaş, karşı taraf koda yazsın.</p>
           </div>
 
           <div className="duel-card">
@@ -505,7 +648,8 @@ export default function DuelScreen({
 
           {error && <div className="duel-error">{error}</div>}
           <div className="duel-note center" style={{ padding: '0 24px 24px' }}>
-            Düelloda kazandığın puan geçmişine işlenmez; seri ve rekorlar etkilenmez.
+            Düelloda çözdüğün turlar puanına ve serine yazılır; rakibin hata yapmasıyla kazandığın turlar
+            “hükmen” olarak kaydedilir (puansız, sersiz).
           </div>
         </div>
       </>
@@ -539,25 +683,43 @@ export default function DuelScreen({
   if (phase === 'waiting' && room) {
     const guest = room.guest
     const guestHere = !!guest && isOnline(guest, now)
+    const newRound = room.round > 1
     return (
       <>
         {header}
         <div className="page">
           <div className="duel-card center">
-            <div className="duel-label">ODA KODU</div>
-            <div className="duel-code">{room.code}</div>
-            <div className="duel-meta-mini">
-              {room.gridSize}x{room.gridSize} • {room.difficulty}
-            </div>
-            <div className="btn-row" style={{ width: '100%' }}>
-              <button className="btn ghost" onClick={() => void copyCode()}>
-                {copied ? <Check size={16} /> : <Copy size={16} />} KOPYALA
-              </button>
-              <button className="btn" onClick={() => void shareRoom()}>
-                <Share2 size={16} /> PAYLAŞ
-              </button>
-            </div>
-            <div className="duel-link">{shareLink(room.code)}</div>
+            {newRound ? (
+              <>
+                <div className="duel-label">TUR {room.round}</div>
+                <div className="duel-bigscore">
+                  SEN <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> RAKİP
+                </div>
+                <div className="duel-meta-mini">
+                  {room.gridSize}x{room.gridSize} • {room.difficulty}
+                </div>
+                <div className="duel-wait">
+                  <Loader2 size={16} className="spin" /> Yeni bulmaca hazırlanıyor — geri sayım birazdan…
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="duel-label">ODA KODU</div>
+                <div className="duel-code">{room.code}</div>
+                <div className="duel-meta-mini">
+                  {room.gridSize}x{room.gridSize} • {room.difficulty}
+                </div>
+                <div className="btn-row" style={{ width: '100%' }}>
+                  <button className="btn ghost" onClick={() => void copyCode()}>
+                    {copied ? <Check size={16} /> : <Copy size={16} />} KOPYALA
+                  </button>
+                  <button className="btn" onClick={() => void shareRoom()}>
+                    <Share2 size={16} /> PAYLAŞ
+                  </button>
+                </div>
+                <div className="duel-link">{shareLink(room.code)}</div>
+              </>
+            )}
           </div>
 
           <div className="duel-players">
@@ -582,10 +744,10 @@ export default function DuelScreen({
           <div className="duel-wait">
             {guest && guestHere ? (
               <>
-                <Loader2 size={16} className="spin" /> Rakip katıldı — oyun birazdan başlıyor…
+                <Loader2 size={16} className="spin" /> Rakip burada — oyun birazdan başlıyor…
               </>
             ) : (
-              <>Arkadaşını bekliyoruz. Kodu gönder, “Odaya katıl”a yazsın.</>
+              <>Rakip bekleniyor. Oda kodunu paylaş, karşı taraf “Odaya katıl” kısmına yazsın.</>
             )}
           </div>
 
@@ -602,26 +764,29 @@ export default function DuelScreen({
   }
 
   const total = room ? room.gridSize * room.gridSize : 81
-  const myFilled = gs ? gs.board.flat().filter((c) => c.value !== 0).length : 0
+  const myGivens = gs ? gs.board.flat().filter((c) => c.isFixed).length : 0
+  const myFilled = gs ? gs.board.flat().filter((c) => c.value !== 0).length - myGivens : 0
   const myFinish = room ? (mySide === 'host' ? room.hostFinish : room.guestFinish) : null
   const oppFinish = room ? (mySide === 'host' ? room.guestFinish : room.hostFinish) : null
   const myWin = result.winner === mySide
   const reasonText =
     result.winner === 'draw'
-      ? 'İkiniz de bitiremediniz.'
+      ? 'İkiniz de turu bitiremediniz.'
       : myWin
         ? result.reason === 'walkover'
           ? 'Rakibin bağlantısı kesildi — hükmen kazandın.'
           : result.reason === 'opponent-failed'
-            ? 'Rakibin 3 hata yaptı.'
+            ? 'Rakibin 3 hata yaptı — tur senin.'
             : oppFinish?.won
-              ? `Rakibin daha hızlıydı (${formatTime(oppFinish.timeSeconds)}).`
+              ? `Daha hızlıydın — rakip süresi ${formatTime(oppFinish.timeSeconds)}.`
+              : 'Bulmacayı çözdün, tur senin.'
+        : result.reason === 'walkover'
+          ? 'Bağlantın kesildi — tur rakibine yazıldı.'
+          : myFinish && !myFinish.won
+            ? '3 hata yaptın.'
+            : oppFinish?.won
+              ? `Rakip daha hızlıydı (${formatTime(oppFinish.timeSeconds)}).`
               : 'Rakibin bulmacayı çözdü.'
-        : myFinish && !myFinish.won
-          ? '3 hata yaptın.'
-          : oppFinish?.won
-            ? `Rakip daha hızlıydı (${formatTime(oppFinish.timeSeconds)}).`
-            : 'Rakibin bulmacayı çözdü.'
 
   return (
     <>
@@ -641,6 +806,13 @@ export default function DuelScreen({
           </span>
         </div>
 
+        <div className="duel-roundbar">
+          <span className="duel-round">TUR {room?.round ?? 1}</span>
+          <span className="duel-scoreline">
+            SEN <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> RAKİP
+          </span>
+        </div>
+
         <div className="duel-players compact">
           <PlayerChip
             player={mySide === 'host' ? room?.host ?? null : room?.guest ?? null}
@@ -648,7 +820,7 @@ export default function DuelScreen({
             label="SEN"
             online
             finish={myFinish}
-            progress={total > 0 ? myFilled / total : 0}
+            progress={total > myGivens ? myFilled / (total - myGivens) : 0}
           />
           <div className={oppOnline ? 'duel-vs' : 'duel-vs off'}>
             <Swords size={16} />
@@ -661,6 +833,7 @@ export default function DuelScreen({
             online={oppOnline}
             finish={oppFinish}
             progress={opponent && opponent.total > 0 ? opponent.filled / opponent.total : 0}
+            showCount
           />
         </div>
 
@@ -746,10 +919,10 @@ export default function DuelScreen({
                 'BERABERE'
               ) : myWin ? (
                 <>
-                  <Trophy size={24} color="var(--primary)" /> KAZANDIN!
+                  <Trophy size={24} color="var(--primary)" /> TURU KAZANDIN!
                 </>
               ) : (
-                'KAYBETTİN'
+                'TURU KAYBETTİN'
               )}
             </h2>
             <div style={{ color: 'var(--on-surface-variant)' }}>{reasonText}</div>
@@ -769,13 +942,61 @@ export default function DuelScreen({
               </div>
             </div>
 
-            {opponent && oppOnline ? (
-              <button className="btn" onClick={doRematch}>
-                <RefreshCw size={16} /> RÖVANŞ
-              </button>
+            <div className="duel-scorebox">
+              <div className="duel-label">TUR {room?.round ?? 1} • MAÇ SKORU</div>
+              <div className="duel-bigscore">
+                SEN <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> RAKİP
+              </div>
+              {score.draw > 0 && <div className="duel-meta-mini">{score.draw} berabere</div>}
+            </div>
+
+            {!opponent || !oppOnline ? (
+              <div className="duel-note">Rakip ayrıldı — devam etmek için yeni oda kur.</div>
+            ) : reqTheirs ? (
+              reqExpired ? (
+                <div className="duel-note">Rövanş isteği zaman aşımına uğradı.</div>
+              ) : (
+                <div className="duel-request">
+                  <div className="duel-request-head">
+                    <Swords size={16} /> <b>{opponent.name}</b> rövanş istiyor!
+                  </div>
+                  <div className="btn-row" style={{ width: '100%' }}>
+                    <button className="btn ghost" onClick={doRejectRematch}>
+                      <X size={16} /> REDDET
+                    </button>
+                    <button className="btn" onClick={doAcceptRematch}>
+                      <Check size={16} /> KABUL ET
+                    </button>
+                  </div>
+                </div>
+              )
+            ) : reqMine ? (
+              reqExpired ? (
+                <div className="duel-request">
+                  <div className="duel-note">İstek yanıtlanmadı.</div>
+                  <button className="btn" onClick={doRequestRematch}>
+                    <Send size={16} /> TEKRAR İSTE
+                  </button>
+                </div>
+              ) : (
+                <div className="duel-request">
+                  <div className="duel-request-head">
+                    <Loader2 size={16} className="spin" /> Rövanş isteği gönderildi — onay bekleniyor…
+                  </div>
+                  <button className="btn ghost" onClick={doCancelRematch}>
+                    İSTEĞİ GERİ ÇEK
+                  </button>
+                </div>
+              )
             ) : (
-              <div className="duel-note">Rakip ayrıldı — rövanş için yeni oda kur.</div>
+              <>
+                {showRejected && <div className="duel-note">Rövanş isteğin reddedildi.</div>}
+                <button className="btn" onClick={doRequestRematch}>
+                  <Send size={16} /> RÖVANŞ İSTE
+                </button>
+              </>
             )}
+
             <div className="btn-row duel-result-actions">
               <button className="btn ghost" onClick={doLeave}>
                 <Swords size={16} /> YENİ ODA

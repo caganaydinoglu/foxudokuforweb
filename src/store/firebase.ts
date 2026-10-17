@@ -133,28 +133,52 @@ function statDoc(stat: { timestamp: number; gridSize: number; score: number }) {
   return `${stat.timestamp}_${stat.gridSize}_${stat.score}`
 }
 
-export async function uploadStat(
-  user: AuthUser,
-  stat: { gridSize: number; difficulty: string; timeTakenSeconds: number; hintsUsed: number; score: number; badge: string | null; timestamp: number },
-): Promise<void> {
+/** Kayda yazılacak istatistik alanları (düello alanları opsiyonel). */
+type StatFields = {
+  gridSize: number
+  difficulty: string
+  timeTakenSeconds: number
+  hintsUsed: number
+  score: number
+  badge: string | null
+  timestamp: number
+  mode?: string
+  opponent?: string | null
+  duelResult?: string | null
+  duelRound?: number | null
+}
+
+/**
+ * Firestore'a yazılacak alanlar. Düello alanları yalnızca düello kaydında eklenir:
+ * Firestore `undefined` kabul etmez, ayrıca Android aynı koleksiyonu okuduğu için
+ * klasik kayıtların şekli hiç değişmesin.
+ */
+function statData(stat: StatFields): Record<string, unknown> {
+  const data: Record<string, unknown> = {
+    gridSize: stat.gridSize,
+    difficulty: stat.difficulty,
+    timeTakenSeconds: stat.timeTakenSeconds,
+    hintsUsed: stat.hintsUsed,
+    score: stat.score,
+    badge: stat.badge,
+    timestamp: stat.timestamp,
+  }
+  if (stat.mode === 'duel') {
+    data.mode = 'duel'
+    data.opponent = stat.opponent ?? null
+    data.duelResult = stat.duelResult ?? null
+    data.duelRound = stat.duelRound ?? null
+  }
+  return data
+}
+
+export async function uploadStat(user: AuthUser, stat: StatFields): Promise<void> {
   const fb = await getFirebase()
   if (!fb) return
   try {
     const { doc, setDoc } = await import('firebase/firestore')
     const ref = doc(fb.db, 'users', user.uid, 'game_stats', statDoc(stat))
-    await setDoc(
-      ref,
-      {
-        gridSize: stat.gridSize,
-        difficulty: stat.difficulty,
-        timeTakenSeconds: stat.timeTakenSeconds,
-        hintsUsed: stat.hintsUsed,
-        score: stat.score,
-        badge: stat.badge,
-        timestamp: stat.timestamp,
-      },
-      { merge: true },
-    )
+    await setDoc(ref, statData(stat), { merge: true })
   } catch {
     /* çevrimdışı vb. — yerel kayıt durur, sonraki senkron tamamlar */
   }
@@ -175,7 +199,7 @@ export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<
   const snap = await getDocs(col)
   const remote: GameStat[] = snap.docs.map((d) => {
     const v = d.data() as Record<string, unknown>
-    return {
+    const stat: GameStat = {
       id: d.id,
       gridSize: typeof v.gridSize === 'number' ? v.gridSize : 9,
       difficulty: (typeof v.difficulty === 'string' ? v.difficulty : 'ORTA') as GameStat['difficulty'],
@@ -185,25 +209,24 @@ export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<
       badge: typeof v.badge === 'string' ? v.badge : null,
       timestamp: typeof v.timestamp === 'number' ? v.timestamp : 0,
     }
+    // Düello kayıtları (Android bu alanları yok sayar, sorun değil)
+    if (v.mode === 'duel') {
+      stat.mode = 'duel'
+      stat.opponent = typeof v.opponent === 'string' ? v.opponent : null
+      const kind = v.duelResult
+      if (kind === 'solved' || kind === 'opponent-failed' || kind === 'walkover' || kind === 'lost' || kind === 'draw') {
+        stat.duelResult = kind
+      }
+      if (typeof v.duelRound === 'number') stat.duelRound = v.duelRound
+    }
+    return stat
   })
 
   let uploaded = 0
   for (const l of local) {
     const exists = remote.some((r) => r.timestamp === l.timestamp && r.score === l.score)
     if (!exists) {
-      await setDoc(
-        doc(col, statDoc(l)),
-        {
-          gridSize: l.gridSize,
-          difficulty: l.difficulty,
-          timeTakenSeconds: l.timeTakenSeconds,
-          hintsUsed: l.hintsUsed,
-          score: l.score,
-          badge: l.badge,
-          timestamp: l.timestamp,
-        },
-        { merge: true },
-      )
+      await setDoc(doc(col, statDoc(l)), statData(l), { merge: true })
       uploaded++
     }
   }

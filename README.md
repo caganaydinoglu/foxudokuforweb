@@ -12,7 +12,7 @@ Android uygulaması `foxudokuforandroid`'in React + Vite web portu.
 - 🎨 Tema renkleri: Turuncu / Camgöbeği / Zümrüt / Mor + Açık / Karanlık / Sistem (varsayılan AMOLED siyah + tilki turuncusu)
 - ⚙️ Rahatlama modu (süreyi gizle), Hardcore (hatayı gizle), Titreşim (`navigator.vibrate`), bildirim tercihi
 - ⌨️ Klavye: `1-9` yaz, `oklar` seç, `⌫` sil, `U` geri al, `H` ipucu
-- ⚔️ Arkadaşınla **düello** (oda kodu/link, aynı bulmaca, erken bitiren kazanır) — izole modül, bkz. aşağısı
+- ⚔️ **Düello** (oda kodu/link, aynı bulmaca, erken bitiren kazanır, çok turlu rövanş) — izole modül, bkz. aşağısı
 
 ## Yeni oyun
 
@@ -96,32 +96,47 @@ kopyalayıp doldurmayı unutma — `.env` commit'lenmez.
 
 ## Düello modu (izole modül)
 
-Arkadaşınla aynı bulmacayı iki cihazda yarışarak çözme. Anasayfadaki **ARKADAŞINLA DÜELLO** tuşuyla girilir;
-oyun/kontroller ekranına hiç dokunmaz.
+Aynı bulmacayı iki cihazda yarışarak çözme. Anasayfadaki **DÜELLO** tuşuyla girilir; oyun/kontroller
+ekranına hiç dokunmaz. Aynı odada **birden çok tur** oynanabilir.
 
 - Tüm kod tek klasörde: `src/duel/` (`room.ts` = oda API'si, `useDuelGame.ts` = oyun motoru, `DuelScreen.tsx` = arayüz).
-- Anasayfa bağlantıları: `GameScreen`'deki tek tuş, `App.tsx`'teki tek `lazy()` satırı + `'duel'` rotası,
-  `index.css` sonundaki `.duel-*` blokları, `firestore.rules` içindeki `rooms/{code}` bloğu.
+- Anasayfa bağlantıları: `GameScreen`'deki tek tuş, `App.tsx`'teki tek `lazy()` satırı + `'duel'` rotası +
+  `onDuelStat` köprüsü, `index.css` sonundaki `.duel-*` blokları, `firestore.rules` içindeki `rooms/{code}` bloğu.
 - **Kaldırmak için:** `src/duel/` klasörünü sil, `GameScreen`'deki düello tuşunu, `App.tsx`'teki `duel`
-  satırlarını ve `index.css`'teki düello bloğunu kaldır (kurallar bloğu kalabilir, zararsızdır).
+  satırlarını (lazy import, rota, `handleDuelStat`) ve `index.css`'teki düello bloğunu kaldır (kurallar bloğu
+  kalabilir, zararsızdır).
 
 Nasıl çalışır:
 
 - Oda `rooms/{4 haneli kod}` belgesinde tutulur: `status` (waiting/playing/finished), `seed`, boyut, zorluk,
-  `host`/`guest` (kalp atışı + ilerleme), `hostFinish`/`guestFinish`.
+  `round` (tur no), `results` (tur sonuçları), `rematch`/`rematchRejected` (rövanş isteği), `host`/`guest`
+  (kalp atışı + ilerleme + hata sayısı), `hostFinish`/`guestFinish`.
 - **Aynı bulmaca:** üretici tohumlanabilir hale getirildi (`generateSudoku(size, diff, seed)`). İki cihaz aynı
   tohumdan birebir aynı tahtayı ve çözümü üretir. Anasayfa tohum vermez → eski rastgele davranış aynen sürer.
-- **Adil başlangıç:** iki taraf da odada olunca kurucu oyunu başlatır, iki cihazda 3-2-1 geri sayım olur.
+- **Adil başlangıç:** iki taraf da odada olunca oyun başlar, iki cihazda 3-2-1 geri sayım olur. Kurucu
+  çevrimdışıysa misafir de başlatabilir.
 - **Kazanan:** bitiş saatleri **sunucu zaman damgasıyla** (`serverTimestamp`) yazılır → telefon saatleri farklı
   olsa da erken bitiren doğru belirlenir. Çözen kaybedeni yener; 3 hata yapan kaybeder; iki taraf da bitiremezse
   berabere. Rakip 30 sn sessiz kalırsa hükmen kazanılır (kalp atışı temelli).
-- Düelloda kazanılan puan geçmişe/seriye işlenmez; kazanılan tilki parası da yoktur.
+- **Tur skoru:** sonuç kesinleşince iki cihaz da aynı değeri `results.{tur}` alanına yazar (idempotent).
+  Ekranda `TUR n` ve `SEN x – y RAKİP` görünür.
+- **Çok turlu akış:** tur bitince **RÖVANŞ İSTE** ile karşı tarafa istek gider; o taraf **KABUL ET** derse
+  aynı odada yeni tohumla yeni tur açılır ve iki cihazda aynı anda geri sayım başlar. İstek 60 sn'de
+  zaman aşımına uğrar, **REDDET** ile iptal edilir. Kaç tur istenirse aynı oda açık kalır.
+- **Rakip ilerlemesi:** doldurulan hücre sayısı (verilenler hariç) ve **rakip hata sayısı** canlı akar
+  (hata anında, dolu hücre 2 sn'de bir — yazma trafiğini şişirmemek için).
+- **Geçmişe yazılır:** her tur `game_stats`e `mode: 'duel'`, `opponent`, `duelResult`, `duelRound` alanlarıyla
+  kaydedilir (Android ile aynı koleksiyon). **Çözerek** kazanılan tur normal puanı alır ve **seriye sayılır**;
+  rakibin hata yapması/ayrılmasıyla kazanılan tur `Hükmen` (0 puan, seri sayılmaz), kayıp `Başarısız`
+  (0 puan), beraberlik `Berabere` olarak yazılır. Tilki parası yalnızca çözerek kazanınca verilir.
+- Geçmiş İstatistikler ekranında ayrı **Düello Karnesi** bölümü vardır (galibiyet/yenilgi/berabere, en hızlı
+  çözüm, en yüksek puan, son düellolar); hiç düello yoksa görünmez.
 - Düello Google girişi ister (eşleşme `uid` ile yapılır).
 
 Test koşum takımı (üretim derlemesine girmez): `duel-harness/` + `vite.duel-harness.config.ts`, sahte Firestore
 ile iki sanal cihazı aynı sayfada çalıştırır.
 `npx vite --config vite.duel-harness.config.ts` → `http://localhost:5199/`.
 
-Bilinen sınır: bulmacanın çözümü cihazda olduğu için hile teknik olarak mümkündür (arkadaş arası oyun için
-kabul edildi). Oda belgeleri kendiliğinden silinmez; kurucu odadan ayrılırsa bekleyen oda silinir.
+Bilinen sınır: bulmacanın çözümü cihazda olduğu için hile teknik olarak mümkündür (kabul edildi). Oda
+belgeleri kendiliğinden silinmez; kurucu bekleyen odadan ayrılırsa oda silinir.
 

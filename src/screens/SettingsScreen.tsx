@@ -206,7 +206,7 @@ export function SettingsScreen({
         <InstallSection />
 
         <div className="center">
-          <h3>ARKADAŞINA TARAT!</h3>
+          <h3>TELEFONUNDAN TARAT!</h3>
           <div className="card qr-card">
             <img src="/qr-site.png" alt="FOXUDOKU QR kodu" width={180} height={180} className="qr-img" />
             <div style={{ textAlign: 'left' }}>
