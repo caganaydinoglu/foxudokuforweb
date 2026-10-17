@@ -63,6 +63,7 @@ export function useDuelGame(opts: {
 
   const [state, setState] = useState<DuelGameState | null>(null)
   const timerRef = useRef<number | null>(null)
+  const startAtRef = useRef<number>(0)
   const finishedRef = useRef(false)
 
   // Yeni bulmaca (veya rövanş) geldiğinde tahtayı kur
@@ -93,21 +94,31 @@ export function useDuelGame(opts: {
     })
   }, [puzzle, gridSize, difficulty, seed])
 
-  // Süre: yalnızca aktifken ve oyun bitmemişken işler
+  // Süre: duvar saati üzerinden hesaplanır (setInterval biriktirmesi değil) — sekme arkada
+  // kalınca da doğru kalır ve sekmeye dönüldüğü an atlar.
   useEffect(() => {
     if (timerRef.current !== null) {
       window.clearInterval(timerRef.current)
       timerRef.current = null
     }
     if (!active) return
-    timerRef.current = window.setInterval(() => {
-      setState((s) => (s && s.outcome === 'playing' ? { ...s, timeElapsed: s.timeElapsed + 1 } : s))
-    }, 1000)
+    // Aktif olduğundaki süre: state'te birikmiş süre (rövanş sonrası sıfırdan başlar).
+    startAtRef.current = Date.now() - (state?.timeElapsed ?? 0) * 1000
+    const tick = () => {
+      setState((s) => {
+        if (!s || s.outcome !== 'playing') return s
+        const elapsed = Math.floor((Date.now() - startAtRef.current) / 1000)
+        if (elapsed <= s.timeElapsed) return s
+        return { ...s, timeElapsed: elapsed }
+      })
+    }
+    tick()
+    timerRef.current = window.setInterval(tick, 500)
     return () => {
       if (timerRef.current !== null) window.clearInterval(timerRef.current)
       timerRef.current = null
     }
-  }, [active])
+  }, [active]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Rakip ilerlemesi: benim doldurduğum hücre sayısı + hata sayısı
   // (verilen/sabit hücreler ilerleme sayılmaz, yoksa çubuk baştan yarı dolu görünür)

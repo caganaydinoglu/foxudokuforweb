@@ -754,3 +754,31 @@ kbd {
 }
 .duel-history-sub { font-size: 12px; color: var(--on-surface-variant); margin-top: 4px; }
 
+
+/* ── Düello: çevrimdışı/bağlantı uyarısı ─────────────────────────────────── */
+.duel-conn {
+  max-width: 560px; width: 100%; margin: 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--on-surface-variant); border-radius: 12px; padding: 10px 14px;
+  font-size: 12px; font-weight: 700;
+}
+.duel-exit { margin-top: 2px; }
+.duel-head { display: flex; flex-direction: column; gap: 6px; }
+
+/* ── Düello: sayfa kaymasın (alçak pencereler / MacBook 13") ─────────────── */
+.page.duel { padding-bottom: 14px; }
+.duel-seg { flex-wrap: wrap; }
+
+@media (min-width: 920px) {
+  /* Oyun ekranı: tahta kalan yüksekliğe göre küçülür, sayfa kaymaz */
+  .page.duel-play { flex: 1 1 auto; min-height: 0; overflow: hidden; gap: 8px; padding-bottom: 10px; }
+  .page.duel-play .duel-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; padding: 0 4px; }
+  .page.duel-play .meta { text-align: left; padding: 0; }
+  .page.duel-play .duel-roundbar { padding: 0; }
+  .page.duel-play .duel-players.compact { padding: 0 16px 4px; }
+  .page.duel-play .game-layout { flex: 1 1 auto; min-height: 0; align-items: stretch; padding: 0 40px; }
+  .page.duel-play .board-wrap { min-height: 0; display: flex; justify-content: center; align-items: center; }
+  .page.duel-play .board { height: 100%; width: auto; max-width: 100%; }
+  .page.duel-play .controls { align-self: center; }
+}

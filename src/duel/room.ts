@@ -216,7 +216,14 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
   if (!snap.exists()) throw new Error('Oda bulunamadı. Kodu kontrol et.')
   const room = parseRoom(snap.data(), code)
   if (!room) throw new Error('Oda okunamadı.')
-  if (room.host.uid === user.uid) return room // kendi odasına tekrar giriyor
+  if (room.host.uid === user.uid) {
+    // Tarayıcı tek bir Google oturumunu sekmeler arasında paylaşır; iki sekmede iki
+    // hesap açılsa bile ikisi de son giren hesabı görür. Bu durumda misafir hiç
+    // yazılmaz ve oyun asla başlamaz — sessizce beklemek yerine açıkça söylüyoruz.
+    throw new Error(
+      'Bu hesap odayı zaten kurmuş. Aynı tarayıcıda iki hesap kullanılamaz: ikinci cihaz için gizli pencere (veya başka tarayıcı) aç.',
+    )
+  }
   if (room.guest && room.guest.uid !== user.uid) throw new Error('Oda dolu.')
   if (!room.guest) {
     await updateDoc(ref, { guest: toPlayer(user), updatedAt: Date.now() })
@@ -224,7 +231,15 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
   return { ...room, guest: room.guest ?? toPlayer(user) }
 }
 
-export type RoomListener = (room: DuelRoom | null) => void
+/** Odadan gelen anlık görüntüyle ilgili ek bilgi: bağlantı/çevrimdışı durumu. */
+export interface RoomMeta {
+  /** Veri yerel önbellekten geldi (sunucuya bağlanılamıyor) */
+  fromCache: boolean
+  /** Abonelik hata verdi (kural/ağ) */
+  error: boolean
+}
+
+export type RoomListener = (room: DuelRoom | null, meta?: RoomMeta) => void
 
 /** Odayı canlı dinle. Dönüş: abonelikten çıkma fonksiyonu. */
 export function watchRoom(code: string, cb: RoomListener): () => void {
@@ -236,10 +251,18 @@ export function watchRoom(code: string, cb: RoomListener): () => void {
     const ref = mod.doc(mod.db, 'rooms', code)
     unsub = mod.onSnapshot(
       ref,
-      (snap: { exists: () => boolean; data: () => unknown }) => {
-        cb(snap.exists() ? parseRoom(snap.data(), code) : null)
+      (snap: {
+        exists: () => boolean
+        data: () => unknown
+        metadata?: { fromCache?: boolean }
+      }) => {
+        const meta: RoomMeta = { fromCache: !!snap.metadata?.fromCache, error: false }
+        cb(snap.exists() ? parseRoom(snap.data(), code) : null, meta)
       },
-      () => cb(null),
+      (err: unknown) => {
+        console.warn('[düello] oda dinlenemedi', err)
+        cb(null, { fromCache: false, error: true })
+      },
     )
   })()
   return () => {
@@ -351,13 +374,29 @@ export async function acceptRematch(code: string): Promise<void> {
     hostFinish: null,
     guestFinish: null,
     startedAt: null,
+    // Yeni turda ilerleme göstergeleri de sıfırlansın.
+    'host.filled': 0,
+    'host.mistakes': 0,
+    'guest.filled': 0,
+    'guest.mistakes': 0,
     updatedAt: Date.now(),
   })
 }
 
 export function isOnline(p: DuelPlayer | null, now = Date.now()): boolean {
-  return !!p && now - p.seen < 30_000
+  return !!p && now - p.seen < 45_000
 }
+
+/**
+ * Oyuncu gerçekten gitmiş mi? Sekme arkada kalınca tarayıcı zamanlayıcıları
+ * yavaşlattığı için varlık kontrolü cömert tutulur (kalp atışı 5 sn'de bir).
+ */
+export function isGone(p: DuelPlayer | null, now = Date.now()): boolean {
+  return !p || now - p.seen > WALKOVER_MS
+}
+
+/** Rakip bu kadar sessiz kalırsa hükmen kaybetmiş sayılır (ms). */
+export const WALKOVER_MS = 90_000
 
 /** Odayı kapat (yalnızca kurucu; bekleyen odalar için). */
 export async function deleteRoom(code: string): Promise<void> {
@@ -423,8 +462,10 @@ export function decideWinner(room: DuelRoom, now = Date.now()): DuelOutcome {
       : { winner: 'host', reason: 'opponent-failed', final: true }
   }
   if (room.status === 'waiting') return { winner: null, reason: null, final: false }
-  if (room.guest && !isOnline(room.guest, now)) return { winner: 'host', reason: 'walkover', final: true }
-  if (!isOnline(room.host, now)) return { winner: 'guest', reason: 'walkover', final: true }
+  // Hiç bitiren yok: ancak rakip gerçekten sessizleştiyse hükmen (sekme arkada
+  // kalınca zamanlayıcılar yavaşladığı için cömert bir eşik kullanıyoruz).
+  if (room.guest && isGone(room.guest, now)) return { winner: 'host', reason: 'walkover', final: true }
+  if (isGone(room.host, now)) return { winner: 'guest', reason: 'walkover', final: true }
   return { winner: null, reason: null, final: false }
 }
 

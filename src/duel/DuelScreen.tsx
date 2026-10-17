@@ -20,6 +20,7 @@ import {
   Swords,
   Trophy,
   UserX,
+  WifiOff,
   X,
 } from 'lucide-react'
 import { formatTime, winBadge, type Difficulty } from '../domain/sudoku'
@@ -76,9 +77,27 @@ export interface DuelStatPayload {
 
 /** İstek/gönderi zaman aşımı (ms) */
 const REQUEST_TTL = 60_000
+/** Geri sayımın toplam süresi (3-2-1) */
+const COUNTDOWN_MS = 2400
+/** Rakibe ilerleme gönderme aralığı (ms) — canlı hissettirir ama yazı fırtınası yapmaz */
+const PROGRESS_MS = 700
+/** Kalp atışı aralığı (ms) */
+const HEARTBEAT_MS = 5000
 
 const SIZES = [6, 9] as const
 const DIFFS: Difficulty[] = ['KOLAY', 'ORTA', 'ZOR']
+
+/** "Rastgele" seçimi: oda kurulurken gerçek değere çevrilir (iki cihaz da odadan okur). */
+const RANDOM = 'R'
+type SizeChoice = (typeof SIZES)[number] | typeof RANDOM
+type DiffChoice = Difficulty | typeof RANDOM
+
+function pickSize(c: SizeChoice): number {
+  return c === RANDOM ? SIZES[Math.floor(Math.random() * SIZES.length)] : c
+}
+function pickDiff(c: DiffChoice): Difficulty {
+  return c === RANDOM ? DIFFS[Math.floor(Math.random() * DIFFS.length)] : c
+}
 
 function celebrate() {
   try {
@@ -153,6 +172,19 @@ function PlayerChip({
   )
 }
 
+/** Sekme arkada kalınca/çevrimdışıyken gerçek nedeni gösteren küçük uyarı. */
+function ConnNote({ conn }: { conn: { fromCache: boolean; error: boolean } }) {
+  if (!conn.error && !conn.fromCache) return null
+  return (
+    <div className="duel-conn">
+      <WifiOff size={13} />
+      {conn.error
+        ? 'Odaya bağlanılamadı — internetini kontrol edip tekrar dene.'
+        : 'Bağlantı bekleniyor… değişiklikler gecikebilir.'}
+    </div>
+  )
+}
+
 export default function DuelScreen({
   user,
   onSignIn,
@@ -176,12 +208,18 @@ export default function DuelScreen({
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
-  const [mySize, setMySize] = useState(9)
-  const [myDiff, setMyDiff] = useState<Difficulty>('ORTA')
+  const [mySize, setMySize] = useState<SizeChoice>(9)
+  const [myDiff, setMyDiff] = useState<DiffChoice>('ORTA')
   const [countdown, setCountdown] = useState<number | null>(null)
   const [now, setNow] = useState(() => Date.now())
+  /** Firestore bağlantısı: önbellekten mi geliyor (çevrimdışı) yoksa abonelik hatalı mı? */
+  const [conn, setConn] = useState({ fromCache: false, error: false })
 
   const countedRoundRef = useRef<number | null>(null)
+  /** Geri sayımın bitiş anı (duvar saati) — zamanlayıcı yavaşlasa da kaymaz. */
+  const countDeadlineRef = useRef(0)
+  /** Bekleyen ilerleme gönderimi (son değeri geciktirip yollar). */
+  const progressTimerRef = useRef<number | null>(null)
   const isHostRef = useRef(false)
   const autoJoinRef = useRef(false)
   const progressRef = useRef({ at: 0, filled: -1, mistakes: -1 })
@@ -246,9 +284,11 @@ export default function DuelScreen({
   useEffect(() => {
     if (!code) return
     setLoaded(false)
-    return watchRoom(code, (r) => {
+    setConn({ fromCache: false, error: false })
+    return watchRoom(code, (r, meta) => {
       setRoom(r)
       setLoaded(true)
+      if (meta) setConn({ fromCache: meta.fromCache, error: meta.error })
     })
   }, [code])
 
@@ -258,13 +298,23 @@ export default function DuelScreen({
     return () => window.clearInterval(id)
   }, [])
 
-  // Kalp atışı: odada olduğumuz sürece "buradayım" de
+  // Kalp atışı: odada olduğumuz sürece "buradayım" de. Sekme öne geldiğinde/çevrimiçi
+  // olunca hemen tazeliyoruz ki arka planda kalan sekme "gitmiş" sayılmasın.
   useEffect(() => {
     if (!code || !room || !user) return
     const host = room.host.uid === user.uid
-    void sendHeartbeat(code, host)
-    const id = window.setInterval(() => void sendHeartbeat(code, host), 10_000)
-    return () => window.clearInterval(id)
+    const beat = () => void sendHeartbeat(code, host)
+    beat()
+    const id = window.setInterval(beat, HEARTBEAT_MS)
+    document.addEventListener('visibilitychange', beat)
+    window.addEventListener('focus', beat)
+    window.addEventListener('online', beat)
+    return () => {
+      window.clearInterval(id)
+      document.removeEventListener('visibilitychange', beat)
+      window.removeEventListener('focus', beat)
+      window.removeEventListener('online', beat)
+    }
   }, [code, room?.host.uid, user])
 
   // İki taraf da hazırsa oyun başlar (geri sayım iki tarafta da aynı anda olur).
@@ -274,7 +324,8 @@ export default function DuelScreen({
     if (room.status !== 'waiting' || !room.guest) return
     if (!isOnline(room.guest, now)) return
     if (!isOnline(room.host, now) && isHost) return
-    const t = window.setTimeout(() => void startRoom(code).catch(() => undefined), 1200)
+    // Kısa gecikme: misafirin katılımı otursun, sonra hemen başlasın.
+    const t = window.setTimeout(() => void startRoom(code).catch(() => undefined), 400)
     return () => window.clearTimeout(t)
   }, [room, code, isHost, now])
 
@@ -282,19 +333,28 @@ export default function DuelScreen({
   useEffect(() => {
     if (room?.status !== 'playing') {
       countedRoundRef.current = null
+      countDeadlineRef.current = 0
       setCountdown(null)
       return
     }
     if (countedRoundRef.current === room.round) return
     countedRoundRef.current = room.round
+    countDeadlineRef.current = Date.now() + COUNTDOWN_MS
     setCountdown(3)
   }, [room?.status, room?.round])
 
+  // Geri sayım duvar saatinden hesaplanır: sekme arka planda kalıp zamanlayıcılar
+  // yavaşlasa bile süre kaymaz, sekmeye dönüldüğü an doğru yere oturur.
   useEffect(() => {
-    if (countdown === null || countdown <= 0) return
-    const t = window.setTimeout(() => setCountdown((c) => (c === null ? null : c - 1)), 800)
-    return () => window.clearTimeout(t)
-  }, [countdown])
+    if (countdown === null) return
+    const tick = () => {
+      const left = countDeadlineRef.current ? Math.ceil((countDeadlineRef.current - Date.now()) / 1000) : 0
+      setCountdown((c) => (c === null ? null : Math.max(0, Math.min(c, left))))
+    }
+    tick()
+    const id = window.setInterval(tick, 200)
+    return () => window.clearInterval(id)
+  }, [countdown === null])
 
   const onFinish = useCallback(
     (p: DuelFinishPayload) => {
@@ -314,12 +374,24 @@ export default function DuelScreen({
       const st = progressRef.current
       const mistakesChanged = p.mistakes !== st.mistakes
       if (!mistakesChanged && p.filled === st.filled) return
-      // Hata değişimi anında gider (nadir ve önemli); dolu hücre sayısı 2 sn'de bir.
-      if (!mistakesChanged && Date.now() - st.at < 2000) return
-      st.at = Date.now()
-      st.filled = p.filled
-      st.mistakes = p.mistakes
-      void sendProgress(c, isHostRef.current, p)
+      const send = () => {
+        progressTimerRef.current = null
+        progressRef.current = { at: Date.now(), filled: p.filled, mistakes: p.mistakes }
+        void sendProgress(c, isHostRef.current, p)
+      }
+      // Hata değişimi anında gider; dolu hücre sayısı en fazla PROGRESS_MS'de bir yollanır.
+      // Trailing send: en son değeri kaybetmeyiz.
+      const wait = mistakesChanged ? 0 : PROGRESS_MS - (Date.now() - st.at)
+      if (wait <= 0) {
+        if (progressTimerRef.current !== null) {
+          window.clearTimeout(progressTimerRef.current)
+          progressTimerRef.current = null
+        }
+        send()
+        return
+      }
+      if (progressTimerRef.current !== null) window.clearTimeout(progressTimerRef.current)
+      progressTimerRef.current = window.setTimeout(send, wait)
     },
     [code],
   )
@@ -440,7 +512,7 @@ export default function DuelScreen({
     setBusy(true)
     setError(null)
     try {
-      const c = await createRoom(user, { gridSize: mySize, difficulty: myDiff })
+      const c = await createRoom(user, { gridSize: pickSize(mySize), difficulty: pickDiff(myDiff) })
       setCode(c)
     } catch (e) {
       setError(errMsg(e))
@@ -569,7 +641,7 @@ export default function DuelScreen({
     return (
       <>
         {header}
-        <div className="page">
+        <div className="page duel">
           <div className="duel-card center">
             <Swords size={42} color="var(--primary)" />
             <h3>Düello</h3>
@@ -593,7 +665,7 @@ export default function DuelScreen({
     return (
       <>
         {header}
-        <div className="page">
+        <div className="page duel">
           <div className="duel-card">
             <h3>
               <Swords size={18} /> Oda kur
@@ -606,6 +678,9 @@ export default function DuelScreen({
                     {s}x{s}
                   </button>
                 ))}
+                <button className={mySize === RANDOM ? 'on' : ''} onClick={() => setMySize(RANDOM)}>
+                  RASTGELE
+                </button>
               </div>
             </div>
             <div className="duel-field">
@@ -616,6 +691,9 @@ export default function DuelScreen({
                     {d}
                   </button>
                 ))}
+                <button className={myDiff === RANDOM ? 'on' : ''} onClick={() => setMyDiff(RANDOM)}>
+                  RASTGELE
+                </button>
               </div>
             </div>
             <button className="btn" disabled={busy} onClick={() => void doCreate()}>
@@ -660,7 +738,7 @@ export default function DuelScreen({
     return (
       <>
         {header}
-        <div className="page">
+        <div className="page duel">
           {!loaded ? (
             <div className="loading">
               <div className="spinner" />
@@ -687,7 +765,7 @@ export default function DuelScreen({
     return (
       <>
         {header}
-        <div className="page">
+        <div className="page duel">
           <div className="duel-card center">
             {newRound ? (
               <>
@@ -741,6 +819,8 @@ export default function DuelScreen({
             />
           </div>
 
+          <ConnNote conn={conn} />
+
           <div className="duel-wait">
             {guest && guestHere ? (
               <>
@@ -791,27 +871,30 @@ export default function DuelScreen({
   return (
     <>
       {header}
-      <div className="page">
-        <div className="meta">
-          <span className="meta-item">
-            <Swords size={13} /> {room?.gridSize}x{room?.gridSize} {room?.difficulty}
-          </span>
-          <span className="sep">|</span>
-          <span className="meta-item err">
-            <AlertTriangle size={13} /> HATA: {gs?.mistakes ?? 0}/{gs?.mistakeLimit ?? 3}
-          </span>
-          <span className="sep">|</span>
-          <span className="meta-item t">
-            <Clock size={13} /> {formatTime(gs?.timeElapsed ?? 0)}
-          </span>
+      <div className="page duel duel-play">
+        <div className="duel-head">
+          <div className="duel-roundbar">
+            <span className="duel-round">TUR {room?.round ?? 1}</span>
+            <span className="duel-scoreline">
+              SEN <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> RAKİP
+            </span>
+          </div>
+          <div className="meta">
+            <span className="meta-item">
+              <Swords size={13} /> {room?.gridSize}x{room?.gridSize} {room?.difficulty}
+            </span>
+            <span className="sep">|</span>
+            <span className="meta-item err">
+              <AlertTriangle size={13} /> HATA: {gs?.mistakes ?? 0}/{gs?.mistakeLimit ?? 3}
+            </span>
+            <span className="sep">|</span>
+            <span className="meta-item t">
+              <Clock size={13} /> {formatTime(gs?.timeElapsed ?? 0)}
+            </span>
+          </div>
         </div>
 
-        <div className="duel-roundbar">
-          <span className="duel-round">TUR {room?.round ?? 1}</span>
-          <span className="duel-scoreline">
-            SEN <b>{myRoundWins}</b> – <b>{oppRoundWins}</b> RAKİP
-          </span>
-        </div>
+        <ConnNote conn={conn} />
 
         <div className="duel-players compact">
           <PlayerChip
@@ -893,16 +976,15 @@ export default function DuelScreen({
               Klavye: <kbd>1</kbd>–<kbd>9</kbd> yaz • <kbd>←↑↓→</kbd> seç • <kbd>⌫</kbd> sil • <kbd>U</kbd> geri al •{' '}
               <kbd>H</kbd> ipucu
             </div>
+            <div className="center duel-exit">
+              <button className="btn ghost" onClick={doLeave}>
+                <LogOut size={16} /> DÜELLODAN ÇIK
+              </button>
+            </div>
           </div>
         </div>
 
         {error && <div className="duel-error">{error}</div>}
-
-        <div className="center" style={{ padding: '0 24px 28px' }}>
-          <button className="btn ghost" onClick={doLeave}>
-            <LogOut size={16} /> DÜELLODAN ÇIK
-          </button>
-        </div>
       </div>
 
       {phase === 'playing' && countdown !== null && countdown > 0 && (
