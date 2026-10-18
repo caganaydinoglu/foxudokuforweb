@@ -865,5 +865,74 @@
       "name": "Turkuaz Atkı",
       "desc": "Boynunu saran yumuşak, serin bir renk."
     }
+  },
+  "legal": {
+    "title": "Yasal Bilgiler",
+    "button": "Yasal bilgiler",
+    "buttonSub": "(gizlilik, şartlar, çerezler)",
+    "tabs": {
+      "privacy": "Gizlilik",
+      "terms": "Kullanım Şartları",
+      "disclaimer": "Sorumluluk Reddi",
+      "cookies": "Çerezler",
+      "contact": "İletişim"
+    },
+    "privacy": {
+      "h1": "1. Toplanan veriler",
+      "p1": "Foxudoku (\"Uygulama\"), oyun deneyimini sunmak için aşağıdaki verileri işler:",
+      "p2": "• Oyun istatistikleri (çözülen bulmacalar, süre, puan, hata sayısı, seri).",
+      "p3": "• Cüzdan bilgisi (tilki parası, satın alınan temalar/aksesuarlar).",
+      "p4": "• Ayarlar (tema rengi, ses seviyesi, titreşim tercihi).",
+      "p5": "• Google hesabınızla giriş yaptıysanız: görünen ad, e-posta adresi ve profil fotoğrafı (yalnızca oturum açma ve bulut senkronu için).",
+      "h2": "2. Verilerin saklanması",
+      "p6": "Verileriniz cihazınızda (localStorage) ve — giriş yaptıysanız — Google Firebase (Firestore) üzerinde, yalnızca size ait belgelerde saklanır. Başka kullanıcılar verilerinize erişemez.",
+      "h3": "3. Üçüncü taraf hizmetler",
+      "p7": "Uygulama Google Firebase (Authentication, Firestore, Hosting) ve Google Sign-In kullanır. Bu hizmetlerin kendi gizlilik politikaları geçerlidir.",
+      "h4": "4. Veri paylaşımı",
+      "p8": "Verileriniz satılmaz, kiralanmaz veya reklam amaçlı üçüncü taraflarla paylaşılmaz. Düello/ortak çözüm odalarında yalnızca oda kodu ve oyun içi hamleler geçici olarak paylaşılır.",
+      "h5": "5. Haklarınız",
+      "p9": "Verilerinizi Ayarlar → \"İlerlemeyi sil\" ile yerel olarak, hesabınızı silmek içinse bizimle iletişime geçerek silebilirsiniz.",
+      "h6": "6. Çocuklar",
+      "p10": "Uygulama 13 yaşın altındaki çocuklara yönelik değildir.",
+      "h7": "7. Değişiklikler",
+      "p11": "Bu politika güncellenebilir; güncel sürüm her zaman bu sayfada yayımlanır."
+    },
+    "terms": {
+      "h1": "1. Kabul",
+      "p1": "Foxudoku'yu kullanarak bu kullanım şartlarını kabul etmiş olursunuz.",
+      "h2": "2. Hesap",
+      "p2": "Google ile giriş yaparak oluşturduğunuz hesap sizin sorumluluğunuzdadır. Hesabınızın güvenliğini korumak sizin görevinizdir.",
+      "h3": "3. Kabul edilebilir kullanım",
+      "p3": "Uygulamayı hile, bot veya otomatik araçlarla manipüle etmek; başkalarının deneyimini bozmak; tersine mühendislik yaparak oyun ekonomisini suistimal etmek yasaktır.",
+      "h4": "4. Oyun içi para birimi",
+      "p4": "Tilki parası yalnızca uygulama içi kozmetik öğeler için kullanılır; gerçek para ile satın alınamaz veya nakde çevrilemez.",
+      "h5": "5. Hizmet kesintisi",
+      "p5": "Uygulama \"olduğu gibi\" sunulur; kesintisiz veya hatasız çalışma garantisi verilmez. Bakım veya güncellemeler nedeniyle geçici erişim kısıtları olabilir.",
+      "h6": "6. Fikri mülkiyet",
+      "p6": "Foxudoku adı, logosu, tasarımı ve kaynak kodu geliştiriciye aittir. İzinsiz kopyalama, dağıtım veya ticari kullanım yasaktır.",
+      "h7": "7. Hesap sonlandırma",
+      "p7": "Kuralları ihlal eden hesaplar önceden bildirim yapılmaksızın askıya alınabilir veya silinebilir."
+    },
+    "disclaimer": {
+      "h1": "Sorumluluk Reddi",
+      "p1": "Foxudoku eğlence amaçlı bir bulmaca uygulamasıdır. Uygulamanın kullanımından doğabilecek doğrudan veya dolaylı zararlardan (veri kaybı, cihaz arızası, vb.) geliştirici sorumlu tutulamaz.",
+      "p2": "Oyun içi puanlar, sıralamalar ve başarılar yalnızca uygulama içi motivasyon amaçlıdır; herhangi bir maddi değer taşımaz.",
+      "p3": "Uygulama üçüncü taraf hizmetlere (Firebase, Google) bağlıdır; bu hizmetlerdeki kesintilerden geliştirici sorumlu değildir."
+    },
+    "cookies": {
+      "h1": "Çerez Politikası",
+      "p1": "Uygulama çerez yerine tarayıcı yerel depolaması (localStorage) kullanır. Saklanan veriler:",
+      "p2": "• Oturum ve tercih bilgileri (dil, tema, ses, titreşim).",
+      "p3": "• Oyun ilerlemesi ve istatistikler (giriş yapılmadıysa yalnızca bu cihazda).",
+      "p4": "• Gizli test girişi için hiçbir çerez kullanılmaz.",
+      "p5": "Tarayıcınızın depolama ayarlarından bu verileri silebilirsiniz; bu durumda ilerlemeniz sıfırlanır."
+    },
+    "contact": {
+      "h1": "İletişim",
+      "p1": "Sorular, hata bildirimleri, veri silme talepleri veya yasal konular için:",
+      "email": "cagandev@icloud.com",
+      "p2": "En kısa sürede dönüş yapılacaktır.",
+      "updated": "Son güncelleme: 2026"
+    }
   }
 }

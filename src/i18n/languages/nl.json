@@ -865,5 +865,74 @@
       "name": "Turquoise sjaal",
       "desc": "Een zachte, koele kleur om de nek."
     }
+  },
+  "legal": {
+    "title": "Juridische informatie",
+    "button": "Juridisch",
+    "buttonSub": "(privacy, voorwaarden, cookies)",
+    "tabs": {
+      "privacy": "Privacy",
+      "terms": "Gebruiksvoorwaarden",
+      "disclaimer": "Disclaimer",
+      "cookies": "Cookies",
+      "contact": "Contact"
+    },
+    "privacy": {
+      "h1": "1. Verzamelde gegevens",
+      "p1": "Foxudoku (\"de App\") verwerkt de volgende gegevens om de spelervaring te bieden:",
+      "p2": "• Spelstatistieken (opgeloste puzzels, tijd, score, fouten, reeks).",
+      "p3": "• Portemonnee (vossenmunten, gekochte thema's/accessoires).",
+      "p4": "• Instellingen (themakleur, volume, trilling).",
+      "p5": "• Bij inloggen met Google: weergavenaam, e-mailadres en profielfoto (alleen voor inloggen en cloudsynchronisatie).",
+      "h2": "2. Gegevensopslag",
+      "p6": "Je gegevens worden opgeslagen op je apparaat (localStorage) en — als je bent ingelogd — op Google Firebase (Firestore), in documenten die alleen van jou zijn. Andere gebruikers hebben geen toegang.",
+      "h3": "3. Diensten van derden",
+      "p7": "De App gebruikt Google Firebase (Authentication, Firestore, Hosting) en Google Sign-In. Hun eigen privacybeleid is van toepassing.",
+      "h4": "4. Gegevensdeling",
+      "p8": "Je gegevens worden niet verkocht, verhuurd of gedeeld met derden voor advertentiedoeleinden. In duel/co-op-ruimtes worden alleen de ruimtecode en zetten tijdelijk gedeeld.",
+      "h5": "5. Jouw rechten",
+      "p9": "Je kunt je lokale gegevens verwijderen via Instellingen → \"Voortgang wissen\", of contact met ons opnemen om je account te verwijderen.",
+      "h6": "6. Kinderen",
+      "p10": "De App is niet bedoeld voor kinderen onder de 13 jaar.",
+      "h7": "7. Wijzigingen",
+      "p11": "Dit beleid kan worden bijgewerkt; de huidige versie wordt altijd op deze pagina gepubliceerd."
+    },
+    "terms": {
+      "h1": "1. Aanvaarding",
+      "p1": "Door Foxudoku te gebruiken accepteer je deze gebruiksvoorwaarden.",
+      "h2": "2. Account",
+      "p2": "Het account dat je via Google aanmaakt is jouw verantwoordelijkheid. Het veilig houden ervan is jouw taak.",
+      "h3": "3. Aanvaardbaar gebruik",
+      "p3": "Het manipuleren van de App met cheats, bots of geautomatiseerde tools; het verstoren van andermans ervaring; of reverse-engineering om de speleconomie te misbruiken is verboden.",
+      "h4": "4. Spelvaluta",
+      "p4": "Vossenmunten worden alleen gebruikt voor cosmetische items in de App; ze kunnen niet met echt geld worden gekocht of naar contant geld worden omgezet.",
+      "h5": "5. Servicebeschikbaarheid",
+      "p5": "De App wordt \"zoals die is\" aangeboden; er is geen garantie voor ononderbroken of foutloze werking. Tijdelijke toegangsbeperkingen kunnen optreden door onderhoud of updates.",
+      "h6": "6. Intellectueel eigendom",
+      "p6": "De naam Foxudoku, logo, ontwerp en broncode behoren toe aan de ontwikkelaar. Ongeautoriseerd kopiëren, verspreiden of commercieel gebruik is verboden.",
+      "h7": "7. Accountbeëindiging",
+      "p7": "Accounts die de regels overtreden, kunnen zonder voorafgaande kennisgeving worden opgeschort of verwijderd."
+    },
+    "disclaimer": {
+      "h1": "Disclaimer",
+      "p1": "Foxudoku is een puzzel-app voor entertainment. De ontwikkelaar is niet aansprakelijk voor directe of indirecte schade (gegevensverlies, apparaatdefect, enz.) die voortvloeit uit het gebruik van de App.",
+      "p2": "Spelscores, ranglijsten en prestaties dienen alleen als motivatie in de App; ze hebben geen geldelijke waarde.",
+      "p3": "De App is afhankelijk van diensten van derden (Firebase, Google); de ontwikkelaar is niet verantwoordelijk voor storingen in deze diensten."
+    },
+    "cookies": {
+      "h1": "Cookiebeleid",
+      "p1": "De App gebruikt de lokale browseropslag (localStorage) in plaats van cookies. Opgeslagen gegevens:",
+      "p2": "• Sessie- en voorkeursinformatie (taal, thema, geluid, trilling).",
+      "p3": "• Spelvoortgang en statistieken (alleen op dit apparaat als niet ingelogd).",
+      "p4": "• Er worden geen cookies gebruikt voor de verborgen testlogin.",
+      "p5": "Je kunt deze gegevens verwijderen via de opslaginstellingen van je browser; je voortgang wordt gereset."
+    },
+    "contact": {
+      "h1": "Contact",
+      "p1": "Voor vragen, bugmeldingen, verzoeken tot gegevensverwijdering of juridische zaken:",
+      "email": "cagandev@icloud.com",
+      "p2": "We nemen zo snel mogelijk contact op.",
+      "updated": "Laatst bijgewerkt: 2026"
+    }
   }
 }

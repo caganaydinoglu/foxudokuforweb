@@ -865,5 +865,74 @@
       "name": "Turkusowy szalik",
       "desc": "Miękki, chłodny kolor okalający szyję."
     }
+  },
+  "legal": {
+    "title": "Informacje prawne",
+    "button": "Informacje prawne",
+    "buttonSub": "(prywatność, warunki, ciasteczka)",
+    "tabs": {
+      "privacy": "Prywatność",
+      "terms": "Warunki użytkowania",
+      "disclaimer": "Zastrzeżenie",
+      "cookies": "Ciasteczka",
+      "contact": "Kontakt"
+    },
+    "privacy": {
+      "h1": "1. Zbierane dane",
+      "p1": "Foxudoku (\"Aplikacja\") przetwarza następujące dane, aby zapewnić doświadczenie gry:",
+      "p2": "• Statystyki gry (rozwiązane łamigłówki, czas, wynik, liczba błędów, seria).",
+      "p3": "• Portfel (monety lisa, kupione motywy/akcesoria).",
+      "p4": "• Ustawienia (kolor motywu, głośność, wibracje).",
+      "p5": "• Jeśli zalogujesz się przez Google: nazwa wyświetlana, e-mail i zdjęcie profilowe (tylko do logowania i synchronizacji z chmurą).",
+      "h2": "2. Przechowywanie danych",
+      "p6": "Twoje dane są przechowywane na Twoim urządzeniu (localStorage) oraz — po zalogowaniu — na Google Firebase (Firestore), w dokumentach należących tylko do Ciebie. Inni użytkownicy nie mają dostępu do Twoich danych.",
+      "h3": "3. Usługi stron trzecich",
+      "p7": "Aplikacja korzysta z Google Firebase (Authentication, Firestore, Hosting) i Google Sign-In. Obowiązują ich własne polityki prywatności.",
+      "h4": "4. Udostępnianie danych",
+      "p8": "Twoje dane nie są sprzedawane, wynajmowane ani udostępniane stronom trzecim w celach reklamowych. W pokojach duel/co-op tymczasowo udostępniane są tylko kod pokoju i ruchy.",
+      "h5": "5. Twoje prawa",
+      "p9": "Możesz usunąć dane lokalne przez Ustawienia → \"Wyczyść postęp\" lub skontaktować się z nami w celu usunięcia konta.",
+      "h6": "6. Dzieci",
+      "p10": "Aplikacja nie jest przeznaczona dla dzieci poniżej 13 roku życia.",
+      "h7": "7. Zmiany",
+      "p11": "Ta polityka może być aktualizowana; aktualna wersja jest zawsze publikowana na tej stronie."
+    },
+    "terms": {
+      "h1": "1. Akceptacja",
+      "p1": "Korzystając z Foxudoku akceptujesz niniejsze warunki użytkowania.",
+      "h2": "2. Konto",
+      "p2": "Konto utworzone przez Google jest Twoją odpowiedzialnością. Zapewnienie jego bezpieczeństwa to Twój obowiązek.",
+      "h3": "3. Dopuszczalne użytkowanie",
+      "p3": "Zabronione jest manipulowanie Aplikacją za pomocą cheatów, botów lub zautomatyzowanych narzędzi; zakłócanie doświadczenia innych; lub inżynieria wsteczna w celu wykorzystania ekonomii gry.",
+      "h4": "4. Waluta w grze",
+      "p4": "Monety lisa służą tylko do przedmiotów kosmetycznych w Aplikacji; nie można ich kupić za prawdziwe pieniądze ani wymienić na gotówkę.",
+      "h5": "5. Dostępność usługi",
+      "p5": "Aplikacja jest dostarczana \"tak jak jest\"; nie gwarantuje się nieprzerwanego lub bezbłędnego działania. Możliwe są tymczasowe ograniczenia dostępu z powodu konserwacji lub aktualizacji.",
+      "h6": "6. Własność intelektualna",
+      "p6": "Nazwa Foxudoku, logo, projekt i kod źródłowy należą do twórcy. Nieautoryzowane kopiowanie, dystrybucja lub użycie komercyjne są zabronione.",
+      "h7": "7. Zamknięcie konta",
+      "p7": "Konta naruszające zasady mogą być zawieszone lub usunięte bez wcześniejszego powiadomienia."
+    },
+    "disclaimer": {
+      "h1": "Zastrzeżenie",
+      "p1": "Foxudoku to aplikacja-puzzle dla rozrywki. Twórca nie ponosi odpowiedzialności za szkody bezpośrednie lub pośrednie (utrata danych, awaria urządzenia itp.) wynikające z użytkowania Aplikacji.",
+      "p2": "Punkty, rankingi i osiągnięcia w grze służą tylko motywacji w Aplikacji; nie mają wartości pieniężnej.",
+      "p3": "Aplikacja zależy od usług stron trzecich (Firebase, Google); twórca nie odpowiada za przerwy w działaniu tych usług."
+    },
+    "cookies": {
+      "h1": "Polityka ciasteczek",
+      "p1": "Aplikacja używa lokalnego magazynu przeglądarki (localStorage) zamiast ciasteczek. Przechowywane dane:",
+      "p2": "• Informacje o sesji i preferencje (język, motyw, dźwięk, wibracje).",
+      "p3": "• Postęp i statystyki gry (tylko na tym urządzeniu, jeśli nie jesteś zalogowany).",
+      "p4": "• Żadne ciasteczka nie są używane dla ukrytego logowania testowego.",
+      "p5": "Możesz usunąć te dane z ustawień magazynu przeglądarki; Twój postęp zostanie zresetowany."
+    },
+    "contact": {
+      "h1": "Kontakt",
+      "p1": "W sprawie pytań, zgłoszeń błędów, żądań usunięcia danych lub kwestii prawnych:",
+      "email": "cagandev@icloud.com",
+      "p2": "Odpowiemy najszybciej jak to możliwe.",
+      "updated": "Ostatnia aktualizacja: 2026"
+    }
   }
 }

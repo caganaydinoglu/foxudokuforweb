@@ -865,5 +865,74 @@
       "name": "Sciarpa turchese",
       "desc": "Un colore morbido e fresco attorno al collo."
     }
+  },
+  "legal": {
+    "title": "Informazioni legali",
+    "button": "Note legali",
+    "buttonSub": "(privacy, termini, cookie)",
+    "tabs": {
+      "privacy": "Privacy",
+      "terms": "Termini di servizio",
+      "disclaimer": "Dichiarazione di non responsabilità",
+      "cookies": "Cookie",
+      "contact": "Contatto"
+    },
+    "privacy": {
+      "h1": "1. Dati raccolti",
+      "p1": "Foxudoku (\"l'App\") elabora i seguenti dati per offrire l'esperienza di gioco:",
+      "p2": "• Statistiche di gioco (puzzle risolti, tempo, punteggio, errori, serie).",
+      "p3": "• Portafoglio (monete volpe, temi/accessori acquistati).",
+      "p4": "• Impostazioni (colore tema, volume, vibrazione).",
+      "p5": "• Se accedi con Google: nome visualizzato, e-mail e foto profilo (solo per accesso e sincronizzazione cloud).",
+      "h2": "2. Conservazione dei dati",
+      "p6": "I tuoi dati sono conservati sul tuo dispositivo (localStorage) e — se hai effettuato l'accesso — su Google Firebase (Firestore), in documenti di tua proprietà. Altri utenti non possono accedere ai tuoi dati.",
+      "h3": "3. Servizi di terze parti",
+      "p7": "L'App usa Google Firebase (Authentication, Firestore, Hosting) e Google Sign-In. Si applicano le loro politiche sulla privacy.",
+      "h4": "4. Condivisione dei dati",
+      "p8": "I tuoi dati non vengono venduti, affittati o condivisi con terze parti a fini pubblicitari. Nelle stanze duello/co-op vengono condivisi temporaneamente solo il codice stanza e le mosse.",
+      "h5": "5. I tuoi diritti",
+      "p9": "Puoi eliminare i dati locali tramite Impostazioni → \"Cancella progressi\", o contattarci per eliminare il tuo account.",
+      "h6": "6. Minori",
+      "p10": "L'App non è destinata a bambini sotto i 13 anni.",
+      "h7": "7. Modifiche",
+      "p11": "Questa policy può essere aggiornata; la versione corrente è sempre pubblicata su questa pagina."
+    },
+    "terms": {
+      "h1": "1. Accettazione",
+      "p1": "Usando Foxudoku accetti questi termini di servizio.",
+      "h2": "2. Account",
+      "p2": "L'account creato tramite Google è tua responsabilità. Mantenerlo sicuro è tuo compito.",
+      "h3": "3. Uso accettabile",
+      "p3": "È vietato manipolare l'App con cheat, bot o strumenti automatici; disturbare l'esperienza altrui; o fare reverse engineering per sfruttare l'economia del gioco.",
+      "h4": "4. Valuta di gioco",
+      "p4": "Le monete volpe sono usate solo per oggetti cosmetici nell'App; non possono essere acquistate con denaro reale né convertite in contanti.",
+      "h5": "5. Disponibilità del servizio",
+      "p5": "L'App è fornita \"così com'è\"; non si garantisce funzionamento ininterrotto o senza errori. Restrizioni temporanee possono verificarsi per manutenzione o aggiornamenti.",
+      "h6": "6. Proprietà intellettuale",
+      "p6": "Il nome Foxudoku, logo, design e codice sorgente appartengono allo sviluppatore. Copia, distribuzione o uso commerciale non autorizzato sono vietati.",
+      "h7": "7. Chiusura account",
+      "p7": "Gli account che violano le regole possono essere sospesi o eliminati senza preavviso."
+    },
+    "disclaimer": {
+      "h1": "Dichiarazione di non responsabilità",
+      "p1": "Foxudoku è un'app di puzzle per intrattenimento. Lo sviluppatore non è responsabile per danni diretti o indiretti (perdita di dati, guasto del dispositivo, ecc.) derivanti dall'uso dell'App.",
+      "p2": "I punteggi, le classifiche e i traguardi di gioco servono solo a motivare all'interno dell'App; non hanno valore monetario.",
+      "p3": "L'App dipende da servizi di terze parti (Firebase, Google); lo sviluppatore non è responsabile delle interruzioni di tali servizi."
+    },
+    "cookies": {
+      "h1": "Politica sui cookie",
+      "p1": "L'App usa la memoria locale del browser (localStorage) invece dei cookie. Dati memorizzati:",
+      "p2": "• Informazioni di sessione e preferenze (lingua, tema, suono, vibrazione).",
+      "p3": "• Progressi e statistiche di gioco (solo su questo dispositivo se non hai effettuato l'accesso).",
+      "p4": "• Nessun cookie è usato per l'accesso di test nascosto.",
+      "p5": "Puoi eliminare questi dati dalle impostazioni di archiviazione del browser; i tuoi progressi verranno reimpostati."
+    },
+    "contact": {
+      "h1": "Contatto",
+      "p1": "Per domande, segnalazioni di bug, richieste di cancellazione dati o questioni legali:",
+      "email": "cagandev@icloud.com",
+      "p2": "Ti risponderemo il prima possibile.",
+      "updated": "Ultimo aggiornamento: 2026"
+    }
   }
 }

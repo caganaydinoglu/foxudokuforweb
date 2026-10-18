@@ -865,5 +865,74 @@
       "name": "Écharpe turquoise",
       "desc": "Une couleur douce et fraîche autour de son cou."
     }
+  },
+  "legal": {
+    "title": "Informations légales",
+    "button": "Mentions légales",
+    "buttonSub": "(confidentialité, conditions, cookies)",
+    "tabs": {
+      "privacy": "Confidentialité",
+      "terms": "Conditions d'utilisation",
+      "disclaimer": "Avertissement",
+      "cookies": "Cookies",
+      "contact": "Contact"
+    },
+    "privacy": {
+      "h1": "1. Données collectées",
+      "p1": "Foxudoku (« l'Application ») traite les données suivantes pour offrir l'expérience de jeu :",
+      "p2": "• Statistiques de jeu (puzzles résolus, temps, score, erreurs, série).",
+      "p3": "• Portefeuille (pièces renard, thèmes/accessoires achetés).",
+      "p4": "• Paramètres (couleur de thème, volume, vibration).",
+      "p5": "• Si vous vous connectez avec Google : nom affiché, adresse e-mail et photo de profil (uniquement pour la connexion et la synchronisation cloud).",
+      "h2": "2. Stockage des données",
+      "p6": "Vos données sont stockées sur votre appareil (localStorage) et — si vous êtes connecté — sur Google Firebase (Firestore), dans des documents qui vous appartiennent. Les autres utilisateurs ne peuvent pas y accéder.",
+      "h3": "3. Services tiers",
+      "p7": "L'Application utilise Google Firebase (Authentication, Firestore, Hosting) et Google Sign-In. Leurs propres politiques de confidentialité s'appliquent.",
+      "h4": "4. Partage des données",
+      "p8": "Vos données ne sont pas vendues, louées ni partagées avec des tiers à des fins publicitaires. Dans les salles de duel/co-op, seul le code de salle et les coups sont partagés temporairement.",
+      "h5": "5. Vos droits",
+      "p9": "Vous pouvez supprimer vos données locales via Paramètres → \"Effacer la progression\", ou nous contacter pour supprimer votre compte.",
+      "h6": "6. Enfants",
+      "p10": "L'Application n'est pas destinée aux enfants de moins de 13 ans.",
+      "h7": "7. Modifications",
+      "p11": "Cette politique peut être mise à jour ; la version actuelle est toujours publiée sur cette page."
+    },
+    "terms": {
+      "h1": "1. Acceptation",
+      "p1": "En utilisant Foxudoku, vous acceptez ces conditions d'utilisation.",
+      "h2": "2. Compte",
+      "p2": "Le compte créé via Google est votre responsabilité. En assurer la sécurité est votre devoir.",
+      "h3": "3. Usage acceptable",
+      "p3": "Il est interdit de manipuler l'Application avec des triches, bots ou outils automatisés ; de perturber l'expérience des autres ; ou de faire de la rétro-ingénierie pour exploiter l'économie du jeu.",
+      "h4": "4. Monnaie du jeu",
+      "p4": "Les pièces renard servent uniquement aux objets cosmétiques dans l'App ; elles ne peuvent pas être achetées avec de l'argent réel ni converties en espèces.",
+      "h5": "5. Disponibilité du service",
+      "p5": "L'Application est fournie \"en l'état\" ; aucune garantie de fonctionnement ininterrompu ou sans erreur. Des restrictions temporaires peuvent survenir pour maintenance ou mise à jour.",
+      "h6": "6. Propriété intellectuelle",
+      "p6": "Le nom Foxudoku, le logo, le design et le code source appartiennent au développeur. La copie, la distribution ou l'usage commercial non autorisés sont interdits.",
+      "h7": "7. Résiliation de compte",
+      "p7": "Les comptes violant les règles peuvent être suspendus ou supprimés sans préavis."
+    },
+    "disclaimer": {
+      "h1": "Avertissement",
+      "p1": "Foxudoku est une application de puzzle à but ludique. Le développeur n'est pas responsable des dommages directs ou indirects (perte de données, panne d'appareil, etc.) résultant de l'utilisation de l'App.",
+      "p2": "Les scores, classements et succès dans le jeu servent uniquement de motivation dans l'App ; ils n'ont aucune valeur monétaire.",
+      "p3": "L'App dépend de services tiers (Firebase, Google) ; le développeur n'est pas responsable des interruptions de ces services."
+    },
+    "cookies": {
+      "h1": "Politique des cookies",
+      "p1": "L'Application utilise le stockage local du navigateur (localStorage) au lieu des cookies. Données stockées :",
+      "p2": "• Informations de session et préférences (langue, thème, son, vibration).",
+      "p3": "• Progression et statistiques du jeu (sur cet appareil uniquement si non connecté).",
+      "p4": "• Aucun cookie n'est utilisé pour la connexion de test cachée.",
+      "p5": "Vous pouvez supprimer ces données dans les paramètres de stockage de votre navigateur ; votre progression sera réinitialisée."
+    },
+    "contact": {
+      "h1": "Contact",
+      "p1": "Pour des questions, rapports de bugs, demandes de suppression de données ou questions juridiques :",
+      "email": "cagandev@icloud.com",
+      "p2": "Nous vous répondrons dans les plus brefs délais.",
+      "updated": "Dernière mise à jour : 2026"
+    }
   }
 }

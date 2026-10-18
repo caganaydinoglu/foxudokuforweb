@@ -1,21 +1,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // YASAL BİLGİLER ekranı — Ayarlar → "Yasal bilgiler" butonundan açılır.
-// Tam ekran sayfa (popup değil): geniş görünümde sekmeler sol sütunda,
-// içerik sağda (gerçek bir sitenin yasal sayfası gibi). Dar ekranda
-// sekmeler üstte (dikey) kalır.
+// Tüm metinler i18n ile çevrilir (legal.* anahtarları, 14 dil).
 // ─────────────────────────────────────────────────────────────────────────────
 import { useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { ArrowLeft } from 'lucide-react'
 
 type Tab = 'privacy' | 'terms' | 'disclaimer' | 'cookies' | 'contact'
 
-const TABS: { id: Tab; label: string }[] = [
-  { id: 'privacy', label: 'Gizlilik' },
-  { id: 'terms', label: 'Kullanım Şartları' },
-  { id: 'disclaimer', label: 'Sorumluluk Reddi' },
-  { id: 'cookies', label: 'Çerezler' },
-  { id: 'contact', label: 'İletişim' },
+const TABS: { id: Tab; key: string }[] = [
+  { id: 'privacy', key: 'legal.tabs.privacy' },
+  { id: 'terms', key: 'legal.tabs.terms' },
+  { id: 'disclaimer', key: 'legal.tabs.disclaimer' },
+  { id: 'cookies', key: 'legal.tabs.cookies' },
+  { id: 'contact', key: 'legal.tabs.contact' },
 ]
 
 export function LegalScreen({ onNav }: { onNav: (n: any) => void }) {
@@ -31,7 +29,7 @@ export function LegalScreen({ onNav }: { onNav: (n: any) => void }) {
           </button>
           <div>
             <div style={{ color: 'var(--primary)', fontWeight: 800, fontSize: 18 }}>FOXUDOKU</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--on-surface-variant)' }}>Yasal Bilgiler</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--on-surface-variant)' }}>{t('legal.title')}</div>
           </div>
         </div>
       </header>
@@ -44,7 +42,7 @@ export function LegalScreen({ onNav }: { onNav: (n: any) => void }) {
               className={tab === tt.id ? 'legal-tab active' : 'legal-tab'}
               onClick={() => setTab(tt.id)}
             >
-              {tt.label}
+              {t(tt.key)}
             </button>
           ))}
         </nav>
@@ -68,83 +66,89 @@ function P({ children, style }: { children: React.ReactNode; style?: React.CSSPr
 }
 
 function Privacy() {
+  const { t } = useTranslation()
   return (
     <>
-      <H>1. Toplanan veriler</H>
-      <P>Foxudoku ("Uygulama"), oyun deneyimini sunmak için aşağıdaki verileri işler:</P>
-      <P>• Oyun istatistikleri (çözülen bulmacalar, süre, puan, hata sayısı, seri).</P>
-      <P>• Cüzdan bilgisi (tilki parası, satın alınan temalar/aksesuarlar).</P>
-      <P>• Ayarlar (tema rengi, ses seviyesi, titreşim tercihi).</P>
-      <P>• Google hesabınızla giriş yaptıysanız: görünen ad, e-posta adresi ve profil fotoğrafı (yalnızca oturum açma ve bulut senkronu için).</P>
-      <H>2. Verilerin saklanması</H>
-      <P>Verileriniz cihazınızda (localStorage) ve — giriş yaptıysanız — Google Firebase (Firestore) üzerinde, yalnızca size ait belgelerde saklanır. Başka kullanıcılar verilerinize erişemez.</P>
-      <H>3. Üçüncü taraf hizmetler</H>
-      <P>Uygulama Google Firebase (Authentication, Firestore, Hosting) ve Google Sign-In kullanır. Bu hizmetlerin kendi gizlilik politikaları geçerlidir.</P>
-      <H>4. Veri paylaşımı</H>
-      <P>Verileriniz satılmaz, kiralanmaz veya reklam amaçlı üçüncü taraflarla paylaşılmaz. Düello/ortak çözüm odalarında yalnızca oda kodu ve oyun içi hamleler geçici olarak paylaşılır.</P>
-      <H>5. Haklarınız</H>
-      <P>Verilerinizi Ayarlar → "İlerlemeyi sil" ile yerel olarak, hesabınızı silmek içinse bizimle iletişime geçerek silebilirsiniz.</P>
-      <H>6. Çocuklar</H>
-      <P>Uygulama 13 yaşın altındaki çocuklara yönelik değildir.</P>
-      <H>7. Değişiklikler</H>
-      <P>Bu politika güncellenebilir; güncel sürüm her zaman bu sayfada yayımlanır.</P>
+      <H>{t('legal.privacy.h1')}</H>
+      <P>{t('legal.privacy.p1')}</P>
+      <P>{t('legal.privacy.p2')}</P>
+      <P>{t('legal.privacy.p3')}</P>
+      <P>{t('legal.privacy.p4')}</P>
+      <P>{t('legal.privacy.p5')}</P>
+      <H>{t('legal.privacy.h2')}</H>
+      <P>{t('legal.privacy.p6')}</P>
+      <H>{t('legal.privacy.h3')}</H>
+      <P>{t('legal.privacy.p7')}</P>
+      <H>{t('legal.privacy.h4')}</H>
+      <P>{t('legal.privacy.p8')}</P>
+      <H>{t('legal.privacy.h5')}</H>
+      <P>{t('legal.privacy.p9')}</P>
+      <H>{t('legal.privacy.h6')}</H>
+      <P>{t('legal.privacy.p10')}</P>
+      <H>{t('legal.privacy.h7')}</H>
+      <P>{t('legal.privacy.p11')}</P>
     </>
   )
 }
 
 function Terms() {
+  const { t } = useTranslation()
   return (
     <>
-      <H>1. Kabul</H>
-      <P>Foxudoku'yu kullanarak bu kullanım şartlarını kabul etmiş olursunuz.</P>
-      <H>2. Hesap</H>
-      <P>Google ile giriş yaparak oluşturduğunuz hesap sizin sorumluluğunuzdadır. Hesabınızın güvenliğini korumak sizin görevinizdir.</P>
-      <H>3. Kabul edilebilir kullanım</H>
-      <P>Uygulamayı hile, bot veya otomatik araçlarla manipüle etmek; başkalarının deneyimini bozmak; tersine mühendislik yaparak oyun ekonomisini suistimal etmek yasaktır.</P>
-      <H>4. Oyun içi para birimi</H>
-      <P>Tilki parası yalnızca uygulama içi kozmetik öğeler için kullanılır; gerçek para ile satın alınamaz veya nakde çevrilemez.</P>
-      <H>5. Hizmet kesintisi</H>
-      <P>Uygulama "olduğu gibi" sunulur; kesintisiz veya hatasız çalışma garantisi verilmez. Bakım veya güncellemeler nedeniyle geçici erişim kısıtları olabilir.</P>
-      <H>6. Fikri mülkiyet</H>
-      <P>Foxudoku adı, logosu, tasarımı ve kaynak kodu geliştiriciye aittir. İzinsiz kopyalama, dağıtım veya ticari kullanım yasaktır.</P>
-      <H>7. Hesap sonlandırma</H>
-      <P>Kuralları ihlal eden hesaplar önceden bildirim yapılmaksızın askıya alınabilir veya silinebilir.</P>
+      <H>{t('legal.terms.h1')}</H>
+      <P>{t('legal.terms.p1')}</P>
+      <H>{t('legal.terms.h2')}</H>
+      <P>{t('legal.terms.p2')}</P>
+      <H>{t('legal.terms.h3')}</H>
+      <P>{t('legal.terms.p3')}</P>
+      <H>{t('legal.terms.h4')}</H>
+      <P>{t('legal.terms.p4')}</P>
+      <H>{t('legal.terms.h5')}</H>
+      <P>{t('legal.terms.p5')}</P>
+      <H>{t('legal.terms.h6')}</H>
+      <P>{t('legal.terms.p6')}</P>
+      <H>{t('legal.terms.h7')}</H>
+      <P>{t('legal.terms.p7')}</P>
     </>
   )
 }
 
 function Disclaimer() {
+  const { t } = useTranslation()
   return (
     <>
-      <H>Sorumluluk Reddi</H>
-      <P>Foxudoku eğlence amaçlı bir bulmaca uygulamasıdır. Uygulamanın kullanımından doğabilecek doğrudan veya dolaylı zararlardan (veri kaybı, cihaz arızası, vb.) geliştirici sorumlu tutulamaz.</P>
-      <P>Oyun içi puanlar, sıralamalar ve başarılar yalnızca uygulama içi motivasyon amaçlıdır; herhangi bir maddi değer taşımaz.</P>
-      <P>Uygulama üçüncü taraf hizmetlere (Firebase, Google) bağlıdır; bu hizmetlerdeki kesintilerden geliştirici sorumlu değildir.</P>
+      <H>{t('legal.disclaimer.h1')}</H>
+      <P>{t('legal.disclaimer.p1')}</P>
+      <P>{t('legal.disclaimer.p2')}</P>
+      <P>{t('legal.disclaimer.p3')}</P>
     </>
   )
 }
 
 function Cookies() {
+  const { t } = useTranslation()
   return (
     <>
-      <H>Çerez Politikası</H>
-      <P>Uygulama çerez yerine tarayıcı yerel depolaması (localStorage) kullanır. Saklanan veriler:</P>
-      <P>• Oturum ve tercih bilgileri (dil, tema, ses, titreşim).</P>
-      <P>• Oyun ilerlemesi ve istatistikler (giriş yapılmadıysa yalnızca bu cihazda).</P>
-      <P>• Gizli test girişi için hiçbir çerez kullanılmaz.</P>
-      <P>Tarayıcınızın depolama ayarlarından bu verileri silebilirsiniz; bu durumda ilerlemeniz sıfırlanır.</P>
+      <H>{t('legal.cookies.h1')}</H>
+      <P>{t('legal.cookies.p1')}</P>
+      <P>{t('legal.cookies.p2')}</P>
+      <P>{t('legal.cookies.p3')}</P>
+      <P>{t('legal.cookies.p4')}</P>
+      <P>{t('legal.cookies.p5')}</P>
     </>
   )
 }
 
 function Contact() {
+  const { t } = useTranslation()
   return (
     <>
-      <H>İletişim</H>
-      <P>Sorular, hata bildirimleri, veri silme talepleri veya yasal konular için:</P>
-      <P style={{ fontWeight: 700 }}>cagandev@icloud.com</P>
+      <H>{t('legal.contact.h1')}</H>
+      <P>{t('legal.contact.p1')}</P>
+      <P style={{ fontWeight: 700 }}>{t('legal.contact.email')}</P>
+      <P>{t('legal.contact.p2')}</P>
       <P style={{ marginTop: 12, fontSize: 11, color: 'var(--on-surface-variant)' }}>
-        Son güncelleme: 2026
+        {t('legal.contact.updated')}
       </P>
     </>
   )

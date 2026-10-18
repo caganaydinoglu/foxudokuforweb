@@ -332,7 +332,7 @@ export function SettingsScreen({
             style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
             onClick={() => onNav('legal')}
           >
-            <Scale size={16} /> Yasal bilgiler (gizlilik, şartlar, çerezler)
+            <Scale size={16} /> {t('legal.button')} {t('legal.buttonSub')}
           </button>
         </div>
           </div>

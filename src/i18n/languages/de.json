@@ -865,5 +865,74 @@
       "name": "Türkiser Schal",
       "desc": "Eine weiche, kühle Farbe um den Hals."
     }
+  },
+  "legal": {
+    "title": "Rechtliche Informationen",
+    "button": "Rechtliches",
+    "buttonSub": "(Datenschutz, Nutzungsbedingungen, Cookies)",
+    "tabs": {
+      "privacy": "Datenschutz",
+      "terms": "Nutzungsbedingungen",
+      "disclaimer": "Haftungsausschluss",
+      "cookies": "Cookies",
+      "contact": "Kontakt"
+    },
+    "privacy": {
+      "h1": "1. Erhobene Daten",
+      "p1": "Foxudoku (\"die App\") verarbeitet folgende Daten, um das Spielerlebnis zu bieten:",
+      "p2": "• Spielstatistiken (gelöste Rätsel, Zeit, Punkte, Fehleranzahl, Serie).",
+      "p3": "• Geldbörse (Fuchs-Münzen, gekaufte Themen/Zubehör).",
+      "p4": "• Einstellungen (Themenfarbe, Lautstärke, Vibrationspräferenz).",
+      "p5": "• Bei Google-Anmeldung: Anzeigename, E-Mail-Adresse und Profilbild (nur für Anmeldung und Cloud-Sync).",
+      "h2": "2. Datenspeicherung",
+      "p6": "Ihre Daten werden auf Ihrem Gerät (localStorage) und — bei Anmeldung — auf Google Firebase (Firestore) in Dokumenten gespeichert, die nur Ihnen gehören. Andere Nutzer können nicht auf Ihre Daten zugreifen.",
+      "h3": "3. Drittanbieter-Dienste",
+      "p7": "Die App nutzt Google Firebase (Authentication, Firestore, Hosting) und Google Sign-In. Die Datenschutzrichtlinien dieser Dienste gelten.",
+      "h4": "4. Datenweitergabe",
+      "p8": "Ihre Daten werden nicht verkauft, vermietet oder zu Werbezwecken an Dritte weitergegeben. In Duell-/Co-op-Räumen werden nur Raumcode und Spielzüge temporär geteilt.",
+      "h5": "5. Ihre Rechte",
+      "p9": "Sie können Ihre lokalen Daten über Einstellungen → \"Fortschritt löschen\" löschen oder uns zur Löschung Ihres Kontos kontaktieren.",
+      "h6": "6. Kinder",
+      "p10": "Die App ist nicht für Kinder unter 13 Jahren bestimmt.",
+      "h7": "7. Änderungen",
+      "p11": "Diese Richtlinie kann aktualisiert werden; die aktuelle Version wird immer auf dieser Seite veröffentlicht."
+    },
+    "terms": {
+      "h1": "1. Annahme",
+      "p1": "Durch die Nutzung von Foxudoku akzeptieren Sie diese Nutzungsbedingungen.",
+      "h2": "2. Konto",
+      "p2": "Das über Google-Anmeldung erstellte Konto liegt in Ihrer Verantwortung. Die Sicherheit Ihres Kontos zu gewährleisten ist Ihre Aufgabe.",
+      "h3": "3. Zulässige Nutzung",
+      "p3": "Das Manipulieren der App mit Cheats, Bots oder automatisierten Werkzeugen, das Stören anderer Nutzer oder Reverse-Engineering zur Ausnutzung der Spielekonomie ist verboten.",
+      "h4": "4. In-Game-Währung",
+      "p4": "Fuchs-Münzen werden nur für kosmetische In-App-Objekte verwendet; sie können nicht mit echtem Geld gekauft oder in Bargeld umgetauscht werden.",
+      "h5": "5. Serviceverfügbarkeit",
+      "p5": "Die App wird \"wie besehen\" bereitgestellt; es gibt keine Garantie für unterbrechungsfreien oder fehlerfreien Betrieb. Vorübergehende Zugriffsbeschränkungen durch Wartung oder Updates sind möglich.",
+      "h6": "6. Geistiges Eigentum",
+      "p6": "Der Name Foxudoku, Logo, Design und Quellcode gehören dem Entwickler. Unbefugtes Kopieren, Verbreiten oder kommerzielle Nutzung ist verboten.",
+      "h7": "7. Kontobeendigung",
+      "p7": "Konten, die gegen die Regeln verstoßen, können ohne Vorwarnung gesperrt oder gelöscht werden."
+    },
+    "disclaimer": {
+      "h1": "Haftungsausschluss",
+      "p1": "Foxudoku ist eine Puzzle-App zur Unterhaltung. Der Entwickler haftet nicht für direkte oder indirekte Schäden (Datenverlust, Geräteschaden usw.), die aus der Nutzung der App entstehen.",
+      "p2": "In-Game-Punkte, Ranglisten und Erfolge dienen nur der In-App-Motivation; sie haben keinen Geldwert.",
+      "p3": "Die App hängt von Drittanbieter-Diensten (Firebase, Google) ab; der Entwickler ist für Ausfälle dieser Dienste nicht verantwortlich."
+    },
+    "cookies": {
+      "h1": "Cookie-Richtlinie",
+      "p1": "Die App verwendet anstelle von Cookies die lokale Browser-Speicherung (localStorage). Gespeicherte Daten:",
+      "p2": "• Sitzungs- und Präferenzinfos (Sprache, Thema, Ton, Vibration).",
+      "p3": "• Spielstand und Statistiken (nur auf diesem Gerät, wenn nicht angemeldet).",
+      "p4": "• Für den versteckten Test-Login werden keine Cookies verwendet.",
+      "p5": "Sie können diese Daten in den Speichereinstellungen Ihres Browsers löschen; Ihr Fortschritt wird zurückgesetzt."
+    },
+    "contact": {
+      "h1": "Kontakt",
+      "p1": "Für Fragen, Fehlermeldungen, Datenlöschungsanfragen oder rechtliche Angelegenheiten:",
+      "email": "cagandev@icloud.com",
+      "p2": "Wir melden uns so schnell wie möglich.",
+      "updated": "Zuletzt aktualisiert: 2026"
+    }
   }
 }

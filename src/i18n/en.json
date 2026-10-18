@@ -865,5 +865,74 @@
       "name": "Teal Scarf",
       "desc": "A soft, cool colour wrapped around the neck."
     }
+  },
+  "legal": {
+    "title": "Legal Information",
+    "button": "Legal info",
+    "buttonSub": "(privacy, terms, cookies)",
+    "tabs": {
+      "privacy": "Privacy",
+      "terms": "Terms of Service",
+      "disclaimer": "Disclaimer",
+      "cookies": "Cookies",
+      "contact": "Contact"
+    },
+    "privacy": {
+      "h1": "1. Data collected",
+      "p1": "Foxudoku (\"the App\") processes the following data to provide the game experience:",
+      "p2": "• Game statistics (solved puzzles, time, score, mistake count, streak).",
+      "p3": "• Wallet (fox coins, purchased themes/accessories).",
+      "p4": "• Settings (theme color, volume, vibration preference).",
+      "p5": "• If you sign in with Google: display name, email address and profile photo (only for sign-in and cloud sync).",
+      "h2": "2. Data storage",
+      "p6": "Your data is stored on your device (localStorage) and — if you are signed in — on Google Firebase (Firestore), in documents owned only by you. Other users cannot access your data.",
+      "h3": "3. Third-party services",
+      "p7": "The App uses Google Firebase (Authentication, Firestore, Hosting) and Google Sign-In. Their own privacy policies apply.",
+      "h4": "4. Data sharing",
+      "p8": "Your data is not sold, rented or shared with third parties for advertising. In duel/co-op rooms only the room code and in-game moves are shared temporarily.",
+      "h5": "5. Your rights",
+      "p9": "You can delete your local data via Settings → \"Clear progress\", or contact us to delete your account.",
+      "h6": "6. Children",
+      "p10": "The App is not intended for children under 13.",
+      "h7": "7. Changes",
+      "p11": "This policy may be updated; the current version is always published on this page."
+    },
+    "terms": {
+      "h1": "1. Acceptance",
+      "p1": "By using Foxudoku you accept these terms of service.",
+      "h2": "2. Account",
+      "p2": "The account you create via Google sign-in is your responsibility. Keeping it secure is your duty.",
+      "h3": "3. Acceptable use",
+      "p3": "Manipulating the App with cheats, bots or automated tools; disrupting others' experience; reverse-engineering to exploit the game economy is prohibited.",
+      "h4": "4. In-game currency",
+      "p4": "Fox coins are used only for in-app cosmetic items; they cannot be purchased with real money or converted to cash.",
+      "h5": "5. Service availability",
+      "p5": "The App is provided \"as is\"; no guarantee of uninterrupted or error-free operation. Temporary access restrictions may occur due to maintenance or updates.",
+      "h6": "6. Intellectual property",
+      "p6": "The Foxudoku name, logo, design and source code belong to the developer. Unauthorized copying, distribution or commercial use is prohibited.",
+      "h7": "7. Account termination",
+      "p7": "Accounts that violate the rules may be suspended or deleted without prior notice."
+    },
+    "disclaimer": {
+      "h1": "Disclaimer",
+      "p1": "Foxudoku is a puzzle app for entertainment. The developer is not liable for direct or indirect damages (data loss, device failure, etc.) arising from use of the App.",
+      "p2": "In-game scores, rankings and achievements serve only in-app motivation; they carry no monetary value.",
+      "p3": "The App depends on third-party services (Firebase, Google); the developer is not responsible for outages in those services."
+    },
+    "cookies": {
+      "h1": "Cookie Policy",
+      "p1": "The App uses browser local storage (localStorage) instead of cookies. Stored data:",
+      "p2": "• Session and preference info (language, theme, sound, vibration).",
+      "p3": "• Game progress and statistics (on this device only if not signed in).",
+      "p4": "• No cookies are used for the hidden test login.",
+      "p5": "You can delete this data from your browser storage settings; your progress will be reset."
+    },
+    "contact": {
+      "h1": "Contact",
+      "p1": "For questions, bug reports, data-deletion requests or legal matters:",
+      "email": "cagandev@icloud.com",
+      "p2": "We will get back to you as soon as possible.",
+      "updated": "Last updated: 2026"
+    }
   }
 }
