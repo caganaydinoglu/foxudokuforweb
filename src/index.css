@@ -935,6 +935,31 @@ kbd {
   max-width: 440px;
   animation: notfound-in .35s ease-out;
 }
+.notfound-fox {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 12px 28px color-mix(in srgb, var(--primary) 30%, transparent));
+  animation: notfound-wobble 2.6s ease-in-out infinite;
+}
+.notfound-qmark {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--primary);
+  text-shadow: 0 0 18px color-mix(in srgb, var(--primary) 50%, transparent);
+  animation: notfound-bob 1.6s ease-in-out infinite;
+}
+@keyframes notfound-wobble {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes notfound-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
 @keyframes notfound-in {
   from { opacity: 0; transform: translateY(12px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
@@ -963,6 +988,8 @@ kbd {
 }
 @media (prefers-reduced-motion: reduce) {
   .notfound-card { animation: none; }
+  .notfound-fox { animation: none; }
+  .notfound-qmark { animation: none; }
 }
 
 /* ── Yasal bilgiler sayfası (tam ekran, gerçek site gibi) ─────────────────── */
