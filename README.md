@@ -10,9 +10,15 @@ Android uygulaması `foxudokuforandroid`'in React + Vite web portu.
 - 🏅 Rozetler: Hızlı Zekâ, Kusursuz Seçim, Sudoku Ustası, Tamamlandı, 3/7/30 günlük seri, Başarısız
 - 🔥 Günlük seri + en yüksek seri, son 7 gün grafik, oyun geçmişi (localStorage)
 - 🎨 Tema renkleri: Turuncu / Camgöbeği / Zümrüt / Mor + Açık / Karanlık / Sistem (varsayılan AMOLED siyah + tilki turuncusu)
-- ⚙️ Rahatlama modu (süreyi gizle), Hardcore (hatayı gizle), Titreşim (`navigator.vibrate`), bildirim tercihi
+- ⚙️ Rahatlama modu (süreyi gizle), Hardcore (hatayı gizle), Titreşim (`navigator.vibrate`)
 - ⌨️ Klavye: `1-9` yaz, `oklar` seç, `⌫` sil, `U` geri al, `H` ipucu
 - ⚔️ **Düello** (oda kodu/link, aynı bulmaca, erken bitiren kazanır, çok turlu rövanş) — izole modül, bkz. aşağısı
+- 🤝 **Ortak çözüm (co-op)** (oda kodu/link, aynı bulmacayı iki kişi birlikte çözer; ortak hata/ipucu/süre/puan, her oyuncunun kendi rengi, çatışma çözümü) — izole modül, bkz. `src/coop/`
+- 🌍 **14 dil + RTL** (tr, en, de, es, fr, it, pt, ru, ar, zh, ja, ko, nl, pl) — i18next, Arapça RTL destekli
+- 🦊 **Tilki giydirme** (şapka, gözlük, atkı aksesuarları) — orijinal çizim korunur, aksesuarlar katman
+- 🛠 **Yönetim paneli** (PIN kapılı, admin e-posta ile yetkilendirme)
+- ⚖️ **Yasal bilgiler sayfası** (gizlilik, kullanım şartları, sorumluluk reddi, çerezler, iletişim)
+- 🧪 **`npm test`** (vitest, 187 test)
 
 ## Yeni oyun
 
@@ -39,7 +45,7 @@ Kurulum — **zaten yapıldı** ✅
 - Firestore kuralları deploy edildi (`firestore.rules`): herkes yalnızca `users/{kendi-uid}/game_stats` ve
   `users/{kendi-uid}/meta/*` altına yazıp okuyabilir. Android uygulaması aynı koleksiyonu kullandığı için
   telefonundaki verilerle çakışmaz.
-- `firebase.json` + `.firebaserc` hazır: ileride `npm run build && firebase deploy --only hosting` ile yayınlayabilirsin.
+- `firebase.json` hazır (`.firebaserc` repoda yok; deploy'da `--project foxudoku` bayrağı kullan veya `firebase use --add` ile oluştur). İleride `npm run build && firebase deploy --only hosting --project foxudoku` ile yayınlayabilirsin.
 
 Deploy edip gerçek domainde giriş yapacaksan tek kalan adım:
 **Authentication → Settings → Authorized domains** listesine sitenin domainini ekle (`localhost` zaten yetkilidir).
@@ -78,7 +84,7 @@ ilerleme yalnızca bu tarayıcıda saklanır.
 ## Çalıştırma
 
 ```bash
-cd foxudoku-web
+cd foxudokuforweb
 npm install
 npm run dev
 ```
