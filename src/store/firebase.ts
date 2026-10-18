@@ -160,6 +160,7 @@ type StatFields = {
   timestamp: number
   mode?: string
   opponent?: string | null
+  partner?: string | null
   duelResult?: string | null
   duelRound?: number | null
 }
@@ -184,6 +185,9 @@ function statData(stat: StatFields): Record<string, unknown> {
     data.opponent = stat.opponent ?? null
     data.duelResult = stat.duelResult ?? null
     data.duelRound = stat.duelRound ?? null
+  } else if (stat.mode === 'coop') {
+    data.mode = 'coop'
+    data.partner = stat.partner ?? null
   }
   return data
 }
@@ -234,6 +238,9 @@ export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<
         stat.duelResult = kind
       }
       if (typeof v.duelRound === 'number') stat.duelRound = v.duelRound
+    } else if (v.mode === 'coop') {
+      stat.mode = 'coop'
+      stat.partner = typeof v.partner === 'string' ? v.partner : null
     }
     return stat
   })
