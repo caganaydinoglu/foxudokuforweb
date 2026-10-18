@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "正在与云端同步…",
-    "done": "同步完成（上传 {{uploaded}} 项，下载 {{downloaded}} 项）。",
-    "walletMerged": "钱包已与云端合并",
-    "settingsAdopted": "设置已从云端获取",
-    "backedUp": "钱包和设置已备份到云端。",
+    "done": "同步完成。",
+    "settingsAdopted": "设置已从云端获取。",
+    "backedUp": "进度已备份到云端。",
     "error": "同步错误。",
     "notConfigured": "Firebase 未配置。请把网页配置添加到 `.env` 文件（详见 README）。",
     "signingIn": "正在使用 Google 登录…",
     "signInSuccess": "Google 登录成功！",
     "signInFailed": "登录失败。",
-    "signedOut": "已退出登录。"
+    "signedOut": "已退出登录。",
+    "walletSynced": "狐狸币已与云端一致。",
+    "upToDate": "与云端已是最新状态。"
   },
   "difficulty": {
     "KOLAY": "简单",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "使用 Google 登录需要先配置 Firebase。请在项目根目录创建 `.env` 文件并写入 `VITE_FIREBASE_*` 的值（详情见 README）。",
     "cloudOffHint": "即使不配置也可以游玩 — 进度会保存在本设备上。",
     "cloudActive": "Firebase 云端同步已启用",
-    "cloudDesc": "分数、连续天数、狐狸币、商店购买的内容（冻结卡、强化道具、主题）以及你的设置都与账号绑定。在另一台设备上用 Google 登录，所有内容都会恢复。",
+    "cloudDesc": "分数、狐狸币、商店购买和设置都绑定在账号上。换个设备登录，全部都会回来。",
     "syncBtn": "同步",
     "signingIn": "登录中…",
-    "signInBtn": "使用 Google 登录",
+    "signInBtn": "登录",
     "backupTitle": "将进度备份到云端",
-    "backupDesc": "使用 Google 账号登录后，你可以把对局历史、分数、连续天数、徽章、狐狸币、商店购买的内容和设置保存在 Firebase 云端。即使更换设备，数据也不会丢失。",
+    "backupDesc": "你的分数、连胜、徽章和狐狸币都绑定在账号上，换了设备也能全部找回。",
     "themeColorTitle": "主题颜色",
     "themeLocked": "在商店解锁（{{price}} 金币）",
     "themeLockedNote": "金色和玫瑰主题可在商店解锁。",
@@ -130,7 +131,8 @@
     "adminEnter": "进入",
     "adminDefault": "默认密码：foxu（可在代码中修改）。",
     "adminErrAccount": "你必须使用管理员 Google 账号登录。",
-    "adminErrPw": "密码错误。"
+    "adminErrPw": "密码错误。",
+    "signInTitle": "使用 GOOGLE 登录"
   },
   "game": {
     "title": "FOXUDOKU",

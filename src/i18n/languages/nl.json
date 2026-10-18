@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Synchroniseren met de cloud…",
-    "done": "Synchronisatie voltooid ({{uploaded}} geüpload, {{downloaded}} gedownload).",
-    "walletMerged": "portemonnee samengevoegd met de cloud",
-    "settingsAdopted": "instellingen overgenomen uit de cloud",
-    "backedUp": "Portemonnee en instellingen geback-upt naar de cloud.",
+    "done": "Synchronisatie voltooid.",
+    "settingsAdopted": "Je instellingen zijn uit de cloud overgenomen.",
+    "backedUp": "Je voortgang staat in de cloud.",
     "error": "Synchronisatiefout.",
     "notConfigured": "Firebase is niet geconfigureerd. Voeg je webconfiguratie toe aan het `.env`-bestand (zie de README).",
     "signingIn": "Inloggen met Google…",
     "signInSuccess": "Succesvol ingelogd met Google!",
     "signInFailed": "Inloggen mislukt.",
-    "signedOut": "Uitgelogd."
+    "signedOut": "Uitgelogd.",
+    "walletSynced": "Je vosmuntjes zijn nu gelijk met de cloud.",
+    "upToDate": "Alles is bij met de cloud."
   },
   "difficulty": {
     "KOLAY": "Makkelijk",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Voor inloggen met Google is een Firebase-configuratie nodig. Maak een `.env`-bestand in de projectmap en vul je `VITE_FIREBASE_*`-waarden in (details in de README).",
     "cloudOffHint": "Je kunt ook zonder configuratie spelen — je voortgang wordt op dit apparaat opgeslagen.",
     "cloudActive": "Firebase-cloudsynchronisatie actief",
-    "cloudDesc": "Je scores, reeks, vosmunten, winkelitems (bevriezingen, power-ups, thema's) en instellingen zijn aan je account gekoppeld. Log op een ander apparaat in met Google en alles komt terug.",
+    "cloudDesc": "Je scores, vosmuntjes, shopaankopen en instellingen hangen aan je account. Log in op een ander apparaat en alles staat er weer.",
     "syncBtn": "Synchroniseren",
     "signingIn": "Inloggen…",
-    "signInBtn": "Inloggen met Google",
+    "signInBtn": "Inloggen",
     "backupTitle": "Back-up je voortgang naar de cloud",
-    "backupDesc": "Door in te loggen met je Google-account kun je je spelgeschiedenis, scores, reeksen, badges, vosmunten, winkelaankopen en instellingen opslaan in de Firebase-cloud. Zelfs als je van apparaat wisselt, raak je niets kwijt.",
+    "backupDesc": "Je scores, reeksen, badges en vosmuntjes hangen aan je account, dus ook op een nieuw apparaat staan ze er weer.",
     "themeColorTitle": "THEMAKLEUR",
     "themeLocked": "Vrij te spelen in de winkel ({{price}} munten)",
     "themeLockedNote": "De thema's Goud en Roos komen vrij in de winkel.",
@@ -130,7 +131,8 @@
     "adminEnter": "INVOEREN",
     "adminDefault": "Standaardwachtwoord: foxu (aanpasbaar in de code).",
     "adminErrAccount": "Je moet inloggen met het beheerders-Google-account.",
-    "adminErrPw": "Onjuist wachtwoord."
+    "adminErrPw": "Onjuist wachtwoord.",
+    "signInTitle": "INLOGGEN MET GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

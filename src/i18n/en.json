@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Syncing with the cloud…",
-    "done": "Sync complete ({{uploaded}} uploaded, {{downloaded}} downloaded).",
-    "walletMerged": "wallet merged with cloud",
-    "settingsAdopted": "settings taken from cloud",
-    "backedUp": "Wallet and settings backed up to the cloud.",
+    "done": "Sync complete.",
+    "settingsAdopted": "Your settings were taken from the cloud.",
+    "backedUp": "Your progress is backed up to the cloud.",
     "error": "Sync error.",
     "notConfigured": "Firebase is not configured. Add your web configuration to the `.env` file (see the README).",
     "signingIn": "Signing in with Google…",
     "signInSuccess": "Signed in with Google!",
     "signInFailed": "Sign-in failed.",
-    "signedOut": "Signed out."
+    "signedOut": "Signed out.",
+    "walletSynced": "Your fox coins are now in sync with the cloud.",
+    "upToDate": "Everything is up to date with the cloud."
   },
   "difficulty": {
     "KOLAY": "Easy",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Signing in with Google requires Firebase configuration. Create a `.env` file at the project root and add your `VITE_FIREBASE_*` values (details in the README).",
     "cloudOffHint": "You can still play without configuration — your progress is saved on this device.",
     "cloudActive": "Firebase Cloud Sync Active",
-    "cloudDesc": "Your scores, streak, fox coins, shop purchases (freezes, power-ups, themes) and settings are tied to your account. Sign in with Google on another device and everything comes back.",
+    "cloudDesc": "Your scores, fox coins, shop purchases and settings are tied to your account. Sign in on another device and they all come back.",
     "syncBtn": "Sync now",
     "signingIn": "Signing in…",
-    "signInBtn": "Sign in with Google",
+    "signInBtn": "Sign in",
     "backupTitle": "Back Up Your Progress to the Cloud",
-    "backupDesc": "By signing in with your Google account you can store your game history, scores, streaks, badges, fox coins, shop purchases and settings in the Firebase cloud. Even if you change devices, nothing is lost.",
+    "backupDesc": "Your scores, streaks, badges and fox coins are tied to your account, so they all come back even if you switch devices.",
     "themeColorTitle": "THEME COLOR",
     "themeLocked": "Unlocks in the shop ({{price}} coins)",
     "themeLockedNote": "The Gold and Rose themes unlock in the shop.",
@@ -130,7 +131,8 @@
     "adminEnter": "ENTER",
     "adminDefault": "Default password: foxu (changeable in the code).",
     "adminErrAccount": "You must sign in with the admin Google account.",
-    "adminErrPw": "Incorrect password."
+    "adminErrPw": "Incorrect password.",
+    "signInTitle": "SIGN IN WITH GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

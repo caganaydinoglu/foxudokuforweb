@@ -24,6 +24,7 @@ import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
+import { buildSyncMessage } from './domain/syncMessage'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 
@@ -166,11 +167,19 @@ export default function App() {
           setSettings(meta.settings)
         }
 
-        const bits: string[] = []
-        if (meta.walletAdopted) bits.push(i18n.t('sync.walletMerged'))
-        if (meta.settingsAdopted) bits.push(i18n.t('sync.settingsAdopted'))
-        const extra = bits.length > 0 ? ` ${bits.join(', ')}.` : ` ${i18n.t('sync.backedUp')}`
-        setSyncMessage(i18n.t('sync.done', { uploaded: res.uploaded, downloaded: res.downloaded }) + extra)
+        // Kısa, dürüst mesaj: sayaç gürültüsü ve jargon yok (bkz. domain/syncMessage.ts).
+        setSyncMessage(
+          buildSyncMessage(
+            (key, options) => i18n.t(key, options),
+            {
+              uploaded: res.uploaded,
+              downloaded: res.downloaded,
+              walletChanged: meta.walletChanged,
+              settingsAdopted: meta.settingsAdopted,
+              walletAdopted: meta.walletAdopted,
+            },
+          ),
+        )
       } catch (e) {
         setSyncMessage(e instanceof Error ? e.message : i18n.t('sync.error'))
       } finally {

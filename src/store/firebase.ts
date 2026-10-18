@@ -250,6 +250,8 @@ export interface MetaSyncResult {
   settings: AppSettings
   settingsAdopted: boolean
   walletAdopted: boolean
+  /** Buluttaki cüzdan ile birleşim sonucu birbirinden farklıysa true (kullanıcıya "eşitlendi" demek için). */
+  walletChanged: boolean
 }
 
 // Cüzdan + ayarları bulutla senkronlar. Skorlardan farkı: bunlar tek bir belgede tutulur.
@@ -272,7 +274,8 @@ export async function syncMeta(
   const remoteWallet = rawRemoteWallet ? parseWallet(rawRemoteWallet) : null
   const wallet = mergeWallets(local.wallet, remoteWallet ?? local.wallet)
   const walletAdopted = remoteWallet !== null
-  if (!remoteWallet || JSON.stringify(remoteWallet) !== JSON.stringify(wallet)) {
+  const walletChanged = remoteWallet !== null && JSON.stringify(remoteWallet) !== JSON.stringify(wallet)
+  if (!remoteWallet || walletChanged) {
     await setDoc(walletRef, { ...wallet, updatedAt: Date.now() })
   }
 
@@ -288,5 +291,5 @@ export async function syncMeta(
     await setDoc(settingsRef, { ...settings, updatedAt: localStamp > 0 ? localStamp : Date.now() })
   }
 
-  return { wallet, settings, settingsAdopted, walletAdopted }
+  return { wallet, settings, settingsAdopted, walletAdopted, walletChanged }
 }

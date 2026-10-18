@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Synchronizowanie z chmurą…",
-    "done": "Synchronizacja zakończona (wysłano: {{uploaded}}, pobrano: {{downloaded}}).",
-    "walletMerged": "portfel scalony z chmurą",
-    "settingsAdopted": "ustawienia pobrane z chmury",
-    "backedUp": "Portfel i ustawienia zapisane w chmurze.",
+    "done": "Synchronizacja zakończona.",
+    "settingsAdopted": "Ustawienia pobrano z chmury.",
+    "backedUp": "Twój postęp zapisano w chmurze.",
     "error": "Błąd synchronizacji.",
     "notConfigured": "Firebase nie jest skonfigurowany. Dodaj konfigurację webową do pliku `.env` (zobacz README).",
     "signingIn": "Logowanie przez Google…",
     "signInSuccess": "Zalogowano przez Google!",
     "signInFailed": "Logowanie nie powiodło się.",
-    "signedOut": "Wylogowano."
+    "signedOut": "Wylogowano.",
+    "walletSynced": "Twoje lisiowe monety są już zgodne z chmurą.",
+    "upToDate": "Wszystko jest zgodne z chmurą."
   },
   "difficulty": {
     "KOLAY": "Łatwy",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Logowanie przez Google wymaga konfiguracji Firebase. Utwórz plik `.env` w katalogu głównym projektu i dodaj wartości `VITE_FIREBASE_*` (szczegóły w README).",
     "cloudOffHint": "Możesz grać także bez konfiguracji — postęp zapisuje się na tym urządzeniu.",
     "cloudActive": "Synchronizacja z Firebase Cloud aktywna",
-    "cloudDesc": "Twoje wyniki, seria, lisie monety, zakupy w sklepie (zamrożenia, ulepszenia, motywy) i ustawienia są powiązane z kontem. Zaloguj się przez Google na innym urządzeniu, a wszystko wróci.",
+    "cloudDesc": "Wyniki, lisiowe monety, zakupy w sklepie i ustawienia są przypisane do konta. Zaloguj się na innym urządzeniu, a wszystko wróci.",
     "syncBtn": "Synchronizuj",
     "signingIn": "Logowanie…",
-    "signInBtn": "Zaloguj się przez Google",
+    "signInBtn": "Zaloguj się",
     "backupTitle": "Zapisz postęp w chmurze",
-    "backupDesc": "Logując się na konto Google, możesz przechowywać historię gier, wyniki, serie, odznaki, lisie monety, zakupy w sklepie i ustawienia w chmurze Firebase. Nawet po zmianie urządzenia nic nie przepadnie.",
+    "backupDesc": "Twoje wyniki, serie, odznaki i lisiowe monety są przypisane do konta, więc wrócą nawet na nowym urządzeniu.",
     "themeColorTitle": "KOLOR MOTYWU",
     "themeLocked": "Odblokowuje się w sklepie ({{price}} monet)",
     "themeLockedNote": "Motywy Złoty i Różany odblokowują się w sklepie.",
@@ -130,7 +131,8 @@
     "adminEnter": "WEJDŹ",
     "adminDefault": "Domyślne hasło: foxu (można zmienić w kodzie).",
     "adminErrAccount": "Musisz zalogować się na konto Google administratora.",
-    "adminErrPw": "Nieprawidłowe hasło."
+    "adminErrPw": "Nieprawidłowe hasło.",
+    "signInTitle": "ZALOGUJ SIĘ PRZEZ GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

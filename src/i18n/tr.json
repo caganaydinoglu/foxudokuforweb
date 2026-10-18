@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Bulut ile senkronize ediliyor…",
-    "done": "Senkronizasyon tamamlandı ({{uploaded}} yüklendi, {{downloaded}} indirildi).",
-    "walletMerged": "cüzdan bulutla birleştirildi",
-    "settingsAdopted": "ayarlar buluttan alındı",
-    "backedUp": "Cüzdan ve ayarlar buluta yedeklendi.",
+    "done": "Senkronizasyon tamamlandı.",
+    "settingsAdopted": "Ayarların buluttan alındı.",
+    "backedUp": "İlerlemen buluta yedeklendi.",
     "error": "Senkronizasyon hatası.",
     "notConfigured": "Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).",
     "signingIn": "Google ile giriş yapılıyor…",
     "signInSuccess": "Google ile giriş başarılı!",
     "signInFailed": "Giriş başarısız oldu.",
-    "signedOut": "Oturum kapatıldı."
+    "signedOut": "Oturum kapatıldı.",
+    "walletSynced": "Tilki paran bulutla eşitlendi.",
+    "upToDate": "Bulutla her şey güncel."
   },
   "difficulty": {
     "KOLAY": "Kolay",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Google ile giriş için Firebase yapılandırması gerekli. Proje köküne `.env` dosyası oluşturup `VITE_FIREBASE_*` değerlerini yaz (ayrıntı README’de).",
     "cloudOffHint": "Yapılandırma olmadan da oynayabilirsin — ilerleme bu cihazda saklanır.",
     "cloudActive": "Firebase Bulut Senkronizasyonu Aktif",
-    "cloudDesc": "Skorlar, seri, tilki parası, mağazadan aldıkların (dondurma, güçlendirmeler, temalar) ve ayarların hesabına bağlı. Başka bir cihazda Google ile girince hepsi geri gelir.",
+    "cloudDesc": "Skorların, tilki paran, mağazadan aldıkların ve ayarların hesabına bağlı. Başka bir cihazda girince hepsi geri gelir.",
     "syncBtn": "Senkronize Et",
     "signingIn": "Giriş yapılıyor…",
-    "signInBtn": "Google ile Oturum Aç",
+    "signInBtn": "Oturum Aç",
     "backupTitle": "İlerlemeni Buluta Yedekle",
-    "backupDesc": "Google hesabınla oturum açarak geçmiş oyunlarını, skorlarını, serilerini, rozetlerini, tilki paranı, mağazadan aldıklarını ve ayarlarını Firebase bulutunda saklayabilirsin. Cihaz değiştirsen bile hiçbir verin kaybolmaz.",
+    "backupDesc": "Skorların, serilerin, rozetlerin ve tilki paran hesabına bağlanır; cihaz değiştirsen bile hepsi geri gelir.",
     "themeColorTitle": "TEMA RENGİ",
     "themeLocked": "Mağazada açılır ({{price}} para)",
     "themeLockedNote": "Altın ve Gül temaları mağazada açılır.",
@@ -130,7 +131,8 @@
     "adminEnter": "GİR",
     "adminDefault": "Varsayılan şifre: foxu (kodda değiştirilebilir).",
     "adminErrAccount": "Yönetici Google hesabıyla giriş yapmalısınız.",
-    "adminErrPw": "Şifre hatalı."
+    "adminErrPw": "Şifre hatalı.",
+    "signInTitle": "GOOGLE İLE OTURUM AÇ"
   },
   "game": {
     "title": "FOXUDOKU",

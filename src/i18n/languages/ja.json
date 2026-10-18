@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "クラウドと同期中…",
-    "done": "同期が完了しました（アップロード {{uploaded}} 件、ダウンロード {{downloaded}} 件）。",
-    "walletMerged": "ウォレットをクラウドと統合しました",
-    "settingsAdopted": "設定をクラウドから取得しました",
-    "backedUp": "ウォレットと設定をクラウドにバックアップしました。",
+    "done": "同期が完了しました。",
+    "settingsAdopted": "設定をクラウドから取得しました。",
+    "backedUp": "進行状況をクラウドに保存しました。",
     "error": "同期エラー。",
     "notConfigured": "Firebase が設定されていません。`.env` ファイルにウェブ設定を追加してください（README 参照）。",
     "signingIn": "Google でログイン中…",
     "signInSuccess": "Google でログインしました！",
     "signInFailed": "ログインに失敗しました。",
-    "signedOut": "ログアウトしました。"
+    "signedOut": "ログアウトしました。",
+    "walletSynced": "きつねコインをクラウドとそろえました。",
+    "upToDate": "クラウドとすべて最新です。"
   },
   "difficulty": {
     "KOLAY": "やさしい",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Google でのログインには Firebase の設定が必要です。プロジェクトのルートに `.env` ファイルを作成し、`VITE_FIREBASE_*` の値を記入してください（詳細は README）。",
     "cloudOffHint": "設定がなくても遊べます — 進行状況はこの端末に保存されます。",
     "cloudActive": "Firebase クラウド同期が有効",
-    "cloudDesc": "スコア、連続日数、フォックスコイン、ショップで購入したもの（フリーズ、強化アイテム、テーマ）、設定はアカウントに紐づきます。別の端末で Google ログインすればすべて復元されます。",
+    "cloudDesc": "スコア・きつねコイン・ショップでの購入・設定はアカウントにひもづきます。別の端末でログインすればすべて戻ります。",
     "syncBtn": "同期する",
     "signingIn": "ログイン中…",
-    "signInBtn": "Google でログイン",
+    "signInBtn": "ログイン",
     "backupTitle": "進行状況をクラウドにバックアップ",
-    "backupDesc": "Google アカウントでログインすると、対局履歴、スコア、連続日数、バッジ、フォックスコイン、ショップで購入したもの、設定を Firebase クラウドに保存できます。端末を変えてもデータは失われません。",
+    "backupDesc": "スコア・連続記録・バッジ・きつねコインはアカウントにひもづき、機種を変えても戻ってきます。",
     "themeColorTitle": "テーマカラー",
     "themeLocked": "ショップで解放（{{price}} コイン）",
     "themeLockedNote": "ゴールドとローズのテーマはショップで解放されます。",
@@ -130,7 +131,8 @@
     "adminEnter": "入る",
     "adminDefault": "既定のパスワード：foxu（コード内で変更できます）。",
     "adminErrAccount": "管理者の Google アカウントでログインしてください。",
-    "adminErrPw": "パスワードが違います。"
+    "adminErrPw": "パスワードが違います。",
+    "signInTitle": "GOOGLE でログイン"
   },
   "game": {
     "title": "FOXUDOKU",

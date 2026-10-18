@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Sincronizando con la nube…",
-    "done": "Sincronización completada ({{uploaded}} subidos, {{downloaded}} descargados).",
-    "walletMerged": "cartera combinada con la nube",
-    "settingsAdopted": "ajustes tomados de la nube",
-    "backedUp": "Cartera y ajustes guardados en la nube.",
+    "done": "Sincronización completada.",
+    "settingsAdopted": "Tus ajustes se han tomado de la nube.",
+    "backedUp": "Tu progreso está guardado en la nube.",
     "error": "Error de sincronización.",
     "notConfigured": "Firebase no está configurado. Añade tu configuración web al archivo `.env` (consulta el README).",
     "signingIn": "Iniciando sesión con Google…",
     "signInSuccess": "¡Sesión iniciada con Google!",
     "signInFailed": "No se pudo iniciar sesión.",
-    "signedOut": "Sesión cerrada."
+    "signedOut": "Sesión cerrada.",
+    "walletSynced": "Tus monedas del zorro ya están igualadas con la nube.",
+    "upToDate": "Todo está al día con la nube."
   },
   "difficulty": {
     "KOLAY": "Fácil",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Iniciar sesión con Google requiere configurar Firebase. Crea un archivo `.env` en la raíz del proyecto y añade tus valores `VITE_FIREBASE_*` (detalles en el README).",
     "cloudOffHint": "Puedes jugar sin configurar nada: tu progreso se guarda en este dispositivo.",
     "cloudActive": "Sincronización con Firebase Cloud activa",
-    "cloudDesc": "Tus puntuaciones, tu racha, las monedas de zorro, tus compras de la tienda (congeladores, potenciadores, temas) y tus ajustes están vinculados a tu cuenta. Si inicias sesión con Google en otro dispositivo, todo volverá.",
+    "cloudDesc": "Tus puntuaciones, monedas del zorro, compras de la tienda y ajustes están ligados a tu cuenta. Inicia sesión en otro dispositivo y vuelven.",
     "syncBtn": "Sincronizar",
     "signingIn": "Iniciando sesión…",
-    "signInBtn": "Iniciar sesión con Google",
+    "signInBtn": "Iniciar sesión",
     "backupTitle": "Guarda tu progreso en la nube",
-    "backupDesc": "Si inicias sesión con tu cuenta de Google, puedes guardar tu historial de partidas, puntuaciones, rachas, insignias, monedas de zorro, compras de la tienda y ajustes en la nube de Firebase. Aunque cambies de dispositivo, no perderás nada.",
+    "backupDesc": "Tus puntuaciones, rachas, insignias y monedas del zorro quedan ligadas a tu cuenta, así que vuelven aunque cambies de dispositivo.",
     "themeColorTitle": "COLOR DEL TEMA",
     "themeLocked": "Se desbloquea en la tienda ({{price}} monedas)",
     "themeLockedNote": "Los temas Dorado y Rosa se desbloquean en la tienda.",
@@ -130,7 +131,8 @@
     "adminEnter": "ENTRAR",
     "adminDefault": "Contraseña predeterminada: foxu (se puede cambiar en el código).",
     "adminErrAccount": "Debes iniciar sesión con la cuenta de Google de administrador.",
-    "adminErrPw": "Contraseña incorrecta."
+    "adminErrPw": "Contraseña incorrecta.",
+    "signInTitle": "INICIAR SESIÓN CON GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

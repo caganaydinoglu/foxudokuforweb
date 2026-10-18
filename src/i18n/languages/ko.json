@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "클라우드와 동기화 중…",
-    "done": "동기화 완료 (업로드 {{uploaded}}개, 다운로드 {{downloaded}}개).",
-    "walletMerged": "지갑을 클라우드와 병합했어요",
-    "settingsAdopted": "설정을 클라우드에서 가져왔어요",
-    "backedUp": "지갑과 설정을 클라우드에 백업했어요.",
+    "done": "동기화가 완료되었습니다.",
+    "settingsAdopted": "설정을 클라우드에서 가져왔습니다.",
+    "backedUp": "진행 상황을 클라우드에 저장했습니다.",
     "error": "동기화 오류.",
     "notConfigured": "Firebase가 설정되지 않았어요. `.env` 파일에 웹 설정을 추가해 주세요 (README 참고).",
     "signingIn": "Google로 로그인 중…",
     "signInSuccess": "Google 로그인에 성공했어요!",
     "signInFailed": "로그인에 실패했어요.",
-    "signedOut": "로그아웃했어요."
+    "signedOut": "로그아웃했어요.",
+    "walletSynced": "여우 코인을 클라우드와 맞췄습니다.",
+    "upToDate": "클라우드와 모두 최신 상태입니다."
   },
   "difficulty": {
     "KOLAY": "쉬움",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Google 로그인에는 Firebase 설정이 필요해요. 프로젝트 루트에 `.env` 파일을 만들고 `VITE_FIREBASE_*` 값을 입력하세요 (자세한 내용은 README).",
     "cloudOffHint": "설정이 없어도 플레이할 수 있어요 — 진행 상황은 이 기기에 저장돼요.",
     "cloudActive": "Firebase 클라우드 동기화 활성화",
-    "cloudDesc": "점수, 연속 일수, 여우 코인, 상점 구매 내역(프리즈, 강화 아이템, 테마), 설정이 계정에 연결돼요. 다른 기기에서 Google로 로그인하면 모든 것이 복원돼요.",
+    "cloudDesc": "점수, 여우 코인, 상점 구매, 설정이 계정에 연결됩니다. 다른 기기에서 로그인하면 모두 되돌아옵니다.",
     "syncBtn": "동기화",
     "signingIn": "로그인 중…",
-    "signInBtn": "Google로 로그인",
+    "signInBtn": "로그인",
     "backupTitle": "진행 상황을 클라우드에 백업",
-    "backupDesc": "Google 계정으로 로그인하면 게임 기록, 점수, 연속 일수, 배지, 여우 코인, 상점 구매 내역, 설정을 Firebase 클라우드에 저장할 수 있어요. 기기를 바꿔도 데이터가 사라지지 않아요.",
+    "backupDesc": "점수, 연속 기록, 배지, 여우 코인은 계정에 연결되어 기기를 바꿔도 그대로 돌아옵니다.",
     "themeColorTitle": "테마 색상",
     "themeLocked": "상점에서 해금 ({{price}} 코인)",
     "themeLockedNote": "골드와 로즈 테마는 상점에서 해금돼요.",
@@ -130,7 +131,8 @@
     "adminEnter": "입장",
     "adminDefault": "기본 비밀번호: foxu (코드에서 변경 가능).",
     "adminErrAccount": "관리자 Google 계정으로 로그인해야 해요.",
-    "adminErrPw": "비밀번호가 틀렸어요."
+    "adminErrPw": "비밀번호가 틀렸어요.",
+    "signInTitle": "GOOGLE로 로그인"
   },
   "game": {
     "title": "FOXUDOKU",

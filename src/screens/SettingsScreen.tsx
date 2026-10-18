@@ -6,6 +6,7 @@ import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
+import { GoogleLogo } from '../components/GoogleLogo'
 import { clearStats } from '../store/stats'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
@@ -126,7 +127,9 @@ export function SettingsScreen({
           </div>
         </div>
         <div className="center">
-          <h3 style={{ margin: '8px 0' }}>{t('settings.cloudAccount')}</h3>
+          <h3 style={{ margin: '8px 0' }}>
+            {user ? t('settings.cloudAccount') : t('settings.signInTitle')}
+          </h3>
           <div className="card" style={{ textAlign: 'left' }}>
             {!isFirebaseConfigured ? (
               <>
@@ -180,7 +183,7 @@ export function SettingsScreen({
                 </p>
                 {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <button className="btn" disabled={isSyncing} onClick={onSignIn}>
-                  {isSyncing ? t('settings.signingIn') : t('settings.signInBtn')}
+                  {!isSyncing && <GoogleLogo size={17} />} {isSyncing ? t('settings.signingIn') : t('settings.signInBtn')}
                 </button>
               </>
             )}

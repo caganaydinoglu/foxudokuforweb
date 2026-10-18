@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Synchronisation avec le cloud…",
-    "done": "Synchronisation terminée ({{uploaded}} envoyés, {{downloaded}} reçus).",
-    "walletMerged": "portefeuille fusionné avec le cloud",
-    "settingsAdopted": "paramètres récupérés depuis le cloud",
-    "backedUp": "Portefeuille et paramètres sauvegardés dans le cloud.",
+    "done": "Synchronisation terminée.",
+    "settingsAdopted": "Tes réglages ont été repris depuis le cloud.",
+    "backedUp": "Ta progression est sauvegardée dans le cloud.",
     "error": "Erreur de synchronisation.",
     "notConfigured": "Firebase n'est pas configuré. Ajoute ta configuration web dans le fichier `.env` (voir le README).",
     "signingIn": "Connexion avec Google…",
     "signInSuccess": "Connexion avec Google réussie !",
     "signInFailed": "Échec de la connexion.",
-    "signedOut": "Déconnecté."
+    "signedOut": "Déconnecté.",
+    "walletSynced": "Tes pièces de renard sont maintenant à jour avec le cloud.",
+    "upToDate": "Tout est à jour avec le cloud."
   },
   "difficulty": {
     "KOLAY": "Facile",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "La connexion avec Google nécessite une configuration Firebase. Crée un fichier `.env` à la racine du projet et ajoute tes valeurs `VITE_FIREBASE_*` (détails dans le README).",
     "cloudOffHint": "Tu peux jouer même sans configuration — ta progression est enregistrée sur cet appareil.",
     "cloudActive": "Synchronisation cloud Firebase active",
-    "cloudDesc": "Tes scores, ta série, tes pièces de renard, tes achats en boutique (gels, bonus, thèmes) et tes paramètres sont liés à ton compte. Connecte-toi avec Google sur un autre appareil et tout revient.",
+    "cloudDesc": "Tes scores, pièces de renard, achats en boutique et réglages sont liés à ton compte. Connecte-toi sur un autre appareil : tout revient.",
     "syncBtn": "Synchroniser",
     "signingIn": "Connexion…",
-    "signInBtn": "Se connecter avec Google",
+    "signInBtn": "Se connecter",
     "backupTitle": "Sauvegarde ta progression dans le cloud",
-    "backupDesc": "En te connectant avec ton compte Google, tu peux stocker ton historique de parties, tes scores, tes séries, tes badges, tes pièces de renard, tes achats en boutique et tes paramètres dans le cloud Firebase. Même si tu changes d'appareil, rien n'est perdu.",
+    "backupDesc": "Tes scores, séries, badges et pièces de renard sont liés à ton compte : ils reviennent même si tu changes d’appareil.",
     "themeColorTitle": "COULEUR DU THÈME",
     "themeLocked": "Débloqué en boutique ({{price}} pièces)",
     "themeLockedNote": "Les thèmes Or et Rose se débloquent en boutique.",
@@ -130,7 +131,8 @@
     "adminEnter": "ENTRER",
     "adminDefault": "Mot de passe par défaut : foxu (modifiable dans le code).",
     "adminErrAccount": "Tu dois te connecter avec le compte Google administrateur.",
-    "adminErrPw": "Mot de passe incorrect."
+    "adminErrPw": "Mot de passe incorrect.",
+    "signInTitle": "SE CONNECTER AVEC GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

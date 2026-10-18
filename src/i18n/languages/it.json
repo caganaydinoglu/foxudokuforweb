@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Sincronizzazione con il cloud…",
-    "done": "Sincronizzazione completata ({{uploaded}} caricati, {{downloaded}} scaricati).",
-    "walletMerged": "portafoglio unito al cloud",
-    "settingsAdopted": "impostazioni prese dal cloud",
-    "backedUp": "Portafoglio e impostazioni salvati nel cloud.",
+    "done": "Sincronizzazione completata.",
+    "settingsAdopted": "Le impostazioni sono state prese dal cloud.",
+    "backedUp": "I tuoi progressi sono salvati nel cloud.",
     "error": "Errore di sincronizzazione.",
     "notConfigured": "Firebase non è configurato. Aggiungi la configurazione web nel file `.env` (vedi il README).",
     "signingIn": "Accesso con Google…",
     "signInSuccess": "Accesso con Google riuscito!",
     "signInFailed": "Accesso non riuscito.",
-    "signedOut": "Disconnesso."
+    "signedOut": "Disconnesso.",
+    "walletSynced": "Le tue monete della volpe ora sono allineate al cloud.",
+    "upToDate": "È tutto aggiornato con il cloud."
   },
   "difficulty": {
     "KOLAY": "Facile",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Per accedere con Google serve la configurazione di Firebase. Crea un file `.env` nella radice del progetto e aggiungi i valori `VITE_FIREBASE_*` (dettagli nel README).",
     "cloudOffHint": "Puoi giocare anche senza configurazione — i progressi vengono salvati su questo dispositivo.",
     "cloudActive": "Sincronizzazione cloud Firebase attiva",
-    "cloudDesc": "Punteggi, serie, monete Fox, acquisti nel negozio (gel, potenziamenti, temi) e impostazioni sono legati al tuo account. Accedi con Google su un altro dispositivo e torna tutto.",
+    "cloudDesc": "Punteggi, monete della volpe, acquisti nel negozio e impostazioni sono legati al tuo account. Accedi da un altro dispositivo e tornano tutti.",
     "syncBtn": "Sincronizza",
     "signingIn": "Accesso in corso…",
-    "signInBtn": "Accedi con Google",
+    "signInBtn": "Accedi",
     "backupTitle": "Salva i tuoi progressi nel cloud",
-    "backupDesc": "Accedendo con il tuo account Google puoi conservare la cronologia delle partite, i punteggi, le serie, i badge, le monete Fox, gli acquisti nel negozio e le impostazioni nel cloud Firebase. Anche se cambi dispositivo, non perdi nulla.",
+    "backupDesc": "Punteggi, serie, badge e monete della volpe restano legati al tuo account: tornano anche cambiando dispositivo.",
     "themeColorTitle": "COLORE DEL TEMA",
     "themeLocked": "Si sblocca nel negozio ({{price}} monete)",
     "themeLockedNote": "I temi Oro e Rosa si sbloccano nel negozio.",
@@ -130,7 +131,8 @@
     "adminEnter": "ENTRA",
     "adminDefault": "Password predefinita: foxu (modificabile nel codice).",
     "adminErrAccount": "Devi accedere con l'account Google amministratore.",
-    "adminErrPw": "Password errata."
+    "adminErrPw": "Password errata.",
+    "signInTitle": "ACCEDI CON GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",

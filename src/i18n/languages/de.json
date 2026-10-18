@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Wird mit der Cloud synchronisiert…",
-    "done": "Synchronisierung abgeschlossen ({{uploaded}} hochgeladen, {{downloaded}} heruntergeladen).",
-    "walletMerged": "Guthaben mit der Cloud zusammengeführt",
-    "settingsAdopted": "Einstellungen aus der Cloud übernommen",
-    "backedUp": "Guthaben und Einstellungen in der Cloud gesichert.",
+    "done": "Synchronisierung abgeschlossen.",
+    "settingsAdopted": "Deine Einstellungen wurden aus der Cloud übernommen.",
+    "backedUp": "Dein Fortschritt ist in der Cloud gesichert.",
     "error": "Synchronisierungsfehler.",
     "notConfigured": "Firebase ist nicht konfiguriert. Füge deine Web-Konfiguration in die `.env`-Datei ein (siehe README).",
     "signingIn": "Anmeldung mit Google läuft…",
     "signInSuccess": "Anmeldung mit Google erfolgreich!",
     "signInFailed": "Anmeldung fehlgeschlagen.",
-    "signedOut": "Abgemeldet."
+    "signedOut": "Abgemeldet.",
+    "walletSynced": "Deine Fuchs-Münzen sind jetzt mit der Cloud abgeglichen.",
+    "upToDate": "Alles ist mit der Cloud auf dem neuesten Stand."
   },
   "difficulty": {
     "KOLAY": "Leicht",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Für die Anmeldung mit Google ist eine Firebase-Konfiguration nötig. Erstelle eine `.env`-Datei im Projektstamm und trage deine `VITE_FIREBASE_*`-Werte ein (Details im README).",
     "cloudOffHint": "Du kannst auch ohne Konfiguration spielen — dein Fortschritt wird auf diesem Gerät gespeichert.",
     "cloudActive": "Firebase-Cloud-Sync aktiv",
-    "cloudDesc": "Deine Punkte, Serie, Fuchs-Münzen, Shop-Käufe (Einfrieren, Power-ups, Themen) und Einstellungen sind mit deinem Konto verknüpft. Melde dich auf einem anderen Gerät mit Google an, und alles kommt zurück.",
+    "cloudDesc": "Ergebnisse, Fuchs-Münzen, Shop-Käufe und Einstellungen hängen an deinem Konto. Melde dich auf einem anderen Gerät an – alles ist wieder da.",
     "syncBtn": "Synchronisieren",
     "signingIn": "Anmeldung läuft…",
-    "signInBtn": "Mit Google anmelden",
+    "signInBtn": "Anmelden",
     "backupTitle": "Sichere deinen Fortschritt in der Cloud",
-    "backupDesc": "Wenn du dich mit deinem Google-Konto anmeldest, kannst du deine Spielhistorie, Punkte, Serien, Abzeichen, Fuchs-Münzen, Shop-Käufe und Einstellungen in der Firebase-Cloud speichern. Selbst wenn du das Gerät wechselst, geht nichts verloren.",
+    "backupDesc": "Deine Ergebnisse, Serien, Abzeichen und Fuchs-Münzen hängen an deinem Konto – auch auf einem neuen Gerät sind sie wieder da.",
     "themeColorTitle": "THEMENFARBE",
     "themeLocked": "Im Shop freischalten ({{price}} Münzen)",
     "themeLockedNote": "Die Themen Gold und Rose werden im Shop freigeschaltet.",
@@ -130,7 +131,8 @@
     "adminEnter": "EINGEBEN",
     "adminDefault": "Standardpasswort: foxu (im Code änderbar).",
     "adminErrAccount": "Du musst dich mit dem Admin-Google-Konto anmelden.",
-    "adminErrPw": "Falsches Passwort."
+    "adminErrPw": "Falsches Passwort.",
+    "signInTitle": "MIT GOOGLE ANMELDEN"
   },
   "game": {
     "title": "FOXUDOKU",

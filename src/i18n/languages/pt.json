@@ -17,16 +17,17 @@
   },
   "sync": {
     "syncing": "Sincronizando com a nuvem…",
-    "done": "Sincronização concluída ({{uploaded}} enviados, {{downloaded}} baixados).",
-    "walletMerged": "carteira combinada com a nuvem",
-    "settingsAdopted": "configurações obtidas da nuvem",
-    "backedUp": "Carteira e configurações salvas na nuvem.",
+    "done": "Sincronização concluída.",
+    "settingsAdopted": "As tuas definições foram obtidas da nuvem.",
+    "backedUp": "O teu progresso ficou guardado na nuvem.",
     "error": "Erro de sincronização.",
     "notConfigured": "O Firebase não está configurado. Adicione sua configuração web ao arquivo `.env` (veja o README).",
     "signingIn": "Entrando com o Google…",
     "signInSuccess": "Login com o Google concluído!",
     "signInFailed": "Falha no login.",
-    "signedOut": "Sessão encerrada."
+    "signedOut": "Sessão encerrada.",
+    "walletSynced": "As tuas moedas da raposa ficaram iguais às da nuvem.",
+    "upToDate": "Está tudo em dia com a nuvem."
   },
   "difficulty": {
     "KOLAY": "Fácil",
@@ -73,12 +74,12 @@
     "cloudOffDesc": "Para entrar com o Google é preciso configurar o Firebase. Crie um arquivo `.env` na raiz do projeto e adicione seus valores `VITE_FIREBASE_*` (detalhes no README).",
     "cloudOffHint": "Você pode jogar sem configuração — seu progresso fica salvo neste dispositivo.",
     "cloudActive": "Sincronização com o Firebase Cloud ativa",
-    "cloudDesc": "Suas pontuações, sua sequência, as moedas da raposa, suas compras da loja (congelamentos, turbos, temas) e suas configurações ficam vinculadas à sua conta. Se você entrar com o Google em outro dispositivo, tudo volta.",
+    "cloudDesc": "As pontuações, moedas da raposa, compras na loja e definições estão ligadas à tua conta. Inicia sessão noutro dispositivo e voltam todas.",
     "syncBtn": "Sincronizar",
     "signingIn": "Entrando…",
-    "signInBtn": "Entrar com Google",
+    "signInBtn": "Iniciar sessão",
     "backupTitle": "Faça backup do seu progresso na nuvem",
-    "backupDesc": "Ao entrar com sua conta do Google, você pode guardar seu histórico de jogos, pontuações, sequências, conquistas, moedas da raposa, compras da loja e configurações na nuvem do Firebase. Mesmo trocando de dispositivo, nada se perde.",
+    "backupDesc": "As tuas pontuações, sequências, selos e moedas da raposa ficam ligados à conta, por isso voltam mesmo que mudes de dispositivo.",
     "themeColorTitle": "COR DO TEMA",
     "themeLocked": "Desbloqueia na loja ({{price}} moedas)",
     "themeLockedNote": "Os temas Dourado e Rosa são desbloqueados na loja.",
@@ -130,7 +131,8 @@
     "adminEnter": "ENTRAR",
     "adminDefault": "Senha padrão: foxu (pode ser alterada no código).",
     "adminErrAccount": "Você precisa entrar com a conta Google de administrador.",
-    "adminErrPw": "Senha incorreta."
+    "adminErrPw": "Senha incorreta.",
+    "signInTitle": "INICIAR SESSÃO COM O GOOGLE"
   },
   "game": {
     "title": "FOXUDOKU",
