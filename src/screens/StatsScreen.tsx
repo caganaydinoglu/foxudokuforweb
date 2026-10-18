@@ -85,7 +85,7 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
                       </span>
                     )}
                     {s.mode === 'coop' && (
-                      <span className="duel-tag coop-tag">
+                      <span className="duel-tag">
                         <Users size={11} /> {t('stats.coopTag')}
                       </span>
                     )}

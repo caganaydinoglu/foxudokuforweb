@@ -324,7 +324,7 @@ export function GameScreen({
 
               {/* ORTAK ÇÖZÜM girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
               <button
-                className="duel-entry coop-entry"
+                className="duel-entry"
                 onClick={() => {
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('coop')
