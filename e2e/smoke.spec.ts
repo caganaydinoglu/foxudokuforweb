@@ -32,7 +32,7 @@ test('404 sayfası bilinmeyen URL için gösterilir', async ({ page }) => {
   test.skip(!process.env.E2E_BASE_URL, 'Sadece production (E2E_BASE_URL) ortamında çalışır; dev sunucu SPA fallback yapmaz')
   await page.goto('/bu-sayfa-kesinlikle-yok')
   await expect(page.getByText('404')).toBeVisible()
-  await expect(page.getByText('Sayfa bulunamadı')).toBeVisible()
+  await expect(page.getByText('Yolunu kaybetmiş')).toBeVisible()
   await page.getByRole('button', { name: /ana sayfaya dön/i }).click()
   await expect(page).toHaveURL('/')
 })
