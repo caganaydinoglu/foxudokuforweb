@@ -37,6 +37,7 @@ const DuelScreen = lazy(() => import('./duel/DuelScreen'))
 // ORTAK ÇÖZÜM: ayrı paket (kaldırmak için bu satırı + aşağıdaki 'coop' rotasını sil).
 const CoopScreen = lazy(() => import('./coop/CoopScreen'))
 const LegalScreen = lazy(() => import('./screens/LegalScreen').then((m) => ({ default: m.LegalScreen })))
+const NotFoundScreen = lazy(() => import('./screens/NotFoundScreen').then((m) => ({ default: m.NotFoundScreen })))
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal'
 
@@ -266,6 +267,16 @@ export default function App() {
     updateSettings(s)
     setSettings(s)
   }, [])
+
+  // Bilinmeyen bir yol (örn. /foo) ile girildiyse özel 404 sayfası göster.
+  const notFound = window.location.pathname !== '/'
+  if (notFound) {
+    return (
+      <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+        <NotFoundScreen />
+      </Suspense>
+    )
+  }
 
   return (
     <main className="app">

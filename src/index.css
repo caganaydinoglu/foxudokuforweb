@@ -906,6 +906,46 @@ kbd {
 @keyframes coop-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .coop-toast { animation: none; } }
 
+/* ── 404 sayfası ──────────────────────────────────────────────────────────── */
+.notfound-page {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.notfound-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  max-width: 420px;
+}
+.notfound-code {
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -4px;
+  color: var(--primary);
+  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 35%, transparent);
+}
+.notfound-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--on-bg);
+}
+.notfound-desc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--on-surface-variant);
+}
+
 /* ── Yasal bilgiler sayfası (tam ekran, gerçek site gibi) ─────────────────── */
 .legal-page {
   position: fixed;
