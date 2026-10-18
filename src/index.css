@@ -1074,6 +1074,13 @@ kbd {
   }
 }
 
+/* ── Anasayfa (oyun) ekranında tahtayı dikeyde ortala ──────────────────────
+   Yalnızca yeterince yüksek görünümde (≥700px) devreye girer; mobil/tablet
+   portrait ve kısa ekranlarda hiçbir fark yoktur. */
+@media (min-height: 700px) {
+  .game-layout { margin-top: auto; margin-bottom: auto; }
+}
+
 /* ── Tablet yatay (kısa görünüm) için sıkıştırma ────────────────────────────
    MacBook/masaüstü etkilenmez: yalnızca max-height: 820px + landscape
    görünümde devreye girer. İçerik görünüm içine sığsın diye boşluklar
