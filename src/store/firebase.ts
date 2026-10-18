@@ -123,6 +123,21 @@ export async function signInWithGoogle(): Promise<AuthUser> {
   }
 }
 
+/**
+ * ⚠️ SADECE TEST: e-posta + parola ile giriş (gizli test girişi).
+ * Google oturumu headless tarayıcıda açılamadığı için eklendi; canlı
+ * Firestore/oda davranışını gerçek hesaplarla test edebilmek için.
+ * Hesap AÇMAZ (createUser yok) ve yetki yükseltmez — normal bir oturumdur.
+ * Arayüzü: src/components/TestLoginDialog.tsx (yalnızca gizli dokunuşla açılır).
+ */
+export async function signInWithEmailPassword(email: string, password: string): Promise<AuthUser> {
+  const fb = await getFirebase()
+  if (!fb) throw new Error(i18n.t('errors.notConfigured'))
+  const { signInWithEmailAndPassword } = await import('firebase/auth')
+  const cred = await signInWithEmailAndPassword(fb.auth, email.trim(), password)
+  return toAuthUser(cred.user)
+}
+
 export async function signOutUser(): Promise<void> {
   const fb = await getFirebase()
   if (!fb) return

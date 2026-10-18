@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Shield } from 'lucide-react'
 import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
@@ -7,6 +7,7 @@ import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
+import { TestLoginDialog } from '../components/TestLoginDialog'
 import { clearStats } from '../store/stats'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
@@ -50,6 +51,20 @@ export function SettingsScreen({
   const [showAdminGate, setShowAdminGate] = useState(false)
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
+  const [showTestLogin, setShowTestLogin] = useState(false)
+  // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
+  // dokunulunca açılır. Ekranda hiçbir ipucu yoktur (kullanıcıya görünmez).
+  const testTaps = useRef({ n: 0, t: 0 })
+  const onCopyrightTap = () => {
+    const now = Date.now()
+    if (now - testTaps.current.t > 2000) testTaps.current.n = 0
+    testTaps.current.n += 1
+    testTaps.current.t = now
+    if (testTaps.current.n >= 5) {
+      testTaps.current.n = 0
+      setShowTestLogin(true)
+    }
+  }
   const ADMIN_PW = 'foxu' // dekoratif kapı; asıl güvenlik sunucu tarafında (isAdmin e-posta kontrolü)
 
   const { t } = useTranslation()
@@ -328,7 +343,9 @@ export function SettingsScreen({
             {t('settings.credits')}
           </b>
           <div>cagandev@icloud.com</div>
-          <div style={{ color: 'var(--on-surface-variant)', marginTop: 8 }}>{t('settings.copyright')}</div>
+          <div onClick={onCopyrightTap} style={{ color: 'var(--on-surface-variant)', marginTop: 8, userSelect: 'none' }}>
+            {t('settings.copyright')}
+          </div>
           <div style={{ color: 'var(--on-surface-variant)', fontSize: 12 }}>
             {user ? `${user.email ?? ''} • ${t('settings.footerCloud')}` : t('settings.footerLocal')}
           </div>
@@ -360,6 +377,7 @@ export function SettingsScreen({
           </div>
         </div>
       )}
+      {showTestLogin && <TestLoginDialog onClose={() => setShowTestLogin(false)} />}
       {showAdminGate && (
         <div className="overlay">
           <div className="dialog">
