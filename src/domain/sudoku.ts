@@ -139,7 +139,7 @@ function toValues(grid: SudokuCell[][], size: number): number[][] {
   )
 }
 
-function countSolutions(grid: SudokuCell[][], size: number, limit: number): number {
+export function countSolutions(grid: SudokuCell[][], size: number, limit: number): number {
   const g = toValues(grid, size)
   const { boxWidth, boxHeight } = boxDims(size)
   let count = 0
