@@ -906,7 +906,7 @@ kbd {
 @keyframes coop-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .coop-toast { animation: none; } }
 
-/* ── 404 sayfası ──────────────────────────────────────────────────────────── */
+/* ── 404 sayfası (yolunu kaybetmiş tilki) ────────────────────────────────── */
 .notfound-page {
   position: fixed;
   inset: 0;
@@ -916,34 +916,53 @@ kbd {
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overflow: hidden;
+}
+.notfound-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(520px 360px at 50% 40%, color-mix(in srgb, var(--primary) 14%, transparent), transparent 70%);
 }
 .notfound-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 12px;
-  max-width: 420px;
+  gap: 10px;
+  max-width: 440px;
+  animation: notfound-in .35s ease-out;
+}
+@keyframes notfound-in {
+  from { opacity: 0; transform: translateY(12px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 .notfound-code {
-  font-size: 96px;
+  font-size: 104px;
   font-weight: 900;
-  line-height: 1;
-  letter-spacing: -4px;
+  line-height: 0.9;
+  letter-spacing: -6px;
   color: var(--primary);
-  text-shadow: 0 0 40px color-mix(in srgb, var(--primary) 35%, transparent);
+  text-shadow: 0 0 48px color-mix(in srgb, var(--primary) 40%, transparent);
+  margin-top: -8px;
 }
 .notfound-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 900;
   color: var(--on-bg);
 }
 .notfound-desc {
-  margin: 0;
+  margin: 0 0 6px;
   font-size: 14px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--on-surface-variant);
+  max-width: 360px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .notfound-card { animation: none; }
 }
 
 /* ── Yasal bilgiler sayfası (tam ekran, gerçek site gibi) ─────────────────── */
