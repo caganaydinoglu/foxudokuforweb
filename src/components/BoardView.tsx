@@ -10,13 +10,24 @@ interface Props {
   hideError: boolean
   won: boolean
   onCell: (r: number, c: number) => void
+  /**
+   * Ortak çözüm: hücreyi dolduran oyuncunun rengi (kim neyi yazdı görünsün).
+   * Verilmezse klasik görünüm (tek renk) korunur.
+   */
+  ownerColor?: (r: number, c: number) => string | null
+  /** Ortak çözüm: arkadaşın seçili hücresi (halka ile işaretlenir) */
+  peerRow?: number
+  peerCol?: number
+  /** Ortak çözüm: arkadaşın rengi */
+  peerColor?: string
 }
 
-export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell }: Props) {
+export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell, ownerColor, peerRow, peerCol, peerColor }: Props) {
   const { t } = useTranslation()
   const size = board.length
   const { boxWidth, boxHeight } = boxDims(size)
   const showError = !hideError && errorRow >= 0
+  const showPeer = peerColor !== undefined && peerRow !== undefined && peerCol !== undefined
 
   return (
     <div className={won ? 'board won' : 'board'}>
@@ -30,6 +41,8 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
                 const alt = (boxR + boxC) % 2 !== 0
                 const isSel = r === selectedRow && c === selectedCol
                 const isErr = showError && r === errorRow && c === errorCol
+                const isPeer = showPeer && r === peerRow && c === peerCol
+                const owner = ownerColor ? ownerColor(r, c) : null
                 const corner =
                   r === 0 && c === 0
                     ? ' corner-tl'
@@ -45,13 +58,18 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
                 return (
                   <div key={c} style={{ display: 'contents' }}>
                     <button
-                      className={`cell deal${corner}${alt ? ' alt' : ''}${isSel ? ' selected' : ''}${isErr ? ' error-cell' : ''}`}
-                      style={{ animationDelay: `${(r * size + c) * 10}ms` }}
+                      className={`cell deal${corner}${alt ? ' alt' : ''}${isSel ? ' selected' : ''}${isErr ? ' error-cell' : ''}${isPeer ? ' peer' : ''}`}
+                      style={{
+                        animationDelay: `${(r * size + c) * 10}ms`,
+                        ...(isPeer && peerColor ? { boxShadow: `inset 0 0 0 2px ${peerColor}` } : {}),
+                      }}
                       onClick={() => onCell(r, c)}
                       aria-label={t('game.cellAria', { row: r + 1, col: c + 1 })}
                     >
                       {cell.value !== 0 && (
-                        <span className={cell.isFixed ? 'v-fixed' : 'v-user'}>{cell.value}</span>
+                        <span className={cell.isFixed ? 'v-fixed' : 'v-user'} style={owner ? { color: owner } : undefined}>
+                          {cell.value}
+                        </span>
                       )}
                     </button>
                     {!lastCol && <div className={lastInBoxH ? 'vline box' : 'vline soft'} />}

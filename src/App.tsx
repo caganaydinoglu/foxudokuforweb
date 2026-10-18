@@ -28,19 +28,26 @@ import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet
 import { buildSyncMessage } from './domain/syncMessage'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
+// Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
+import type { CoopStatPayload } from './coop/CoopScreen'
 
 // DÜELLO: ayrı paket olarak (anasayfayı yavaşlatmasın, kaldırması kolay olsun).
 // Modu kaldırmak için bu satırı + aşağıdaki 'duel' rotasını sil.
 const DuelScreen = lazy(() => import('./duel/DuelScreen'))
+// ORTAK ÇÖZÜM: ayrı paket (kaldırmak için bu satırı + aşağıdaki 'coop' rotasını sil).
+const CoopScreen = lazy(() => import('./coop/CoopScreen'))
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'admin'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin'
 
 export default function App() {
   const { t } = useTranslation()
-  // ?oda=KOD bağlantısıyla gelindiyse doğrudan düelloya gir.
-  const [nav, setNav] = useState<Nav>(() =>
-    new URLSearchParams(window.location.search).has('oda') ? 'duel' : 'game',
-  )
+  // ?oda=KOD bağlantısıyla gelindiyse düelloya, ?ortak=KOD ile ortak çözüme gir.
+  const [nav, setNav] = useState<Nav>(() => {
+    const params = new URLSearchParams(window.location.search)
+    if (params.has('ortak')) return 'coop'
+    if (params.has('oda')) return 'duel'
+    return 'game'
+  })
   const [settings, setSettings] = useState<AppSettings>(() => loadSettings())
   const [sysDark, setSysDark] = useState(() => window.matchMedia('(prefers-color-scheme: dark)').matches)
   const [user, setUser] = useState<AuthUser | null>(null)
@@ -117,6 +124,30 @@ export default function App() {
         opponent: p.opponent,
         duelResult: p.resultKind,
         duelRound: p.round,
+      }
+      const updated = insertStat({ ...payload, timestamp })
+      gameSetStats(updated)
+      const u = userRef.current
+      if (u) void uploadStat(u, { ...payload, timestamp })
+      if (p.solved) setWallet(earnForGame(true, p.score))
+    },
+    [gameSetStats],
+  )
+
+  // Ortak çözüm bitince: aynı kayıt akışı, ama "coop" etiketiyle ve arkadaş adıyla.
+  // Skor iki oyuncuda da aynıdır (ortak bulmaca) — çözüldüyse iki taraf da kazanır.
+  const handleCoopStat = useCallback(
+    (p: CoopStatPayload) => {
+      const timestamp = Date.now()
+      const payload: Omit<GameStat, 'id' | 'timestamp'> = {
+        gridSize: p.gridSize,
+        difficulty: p.difficulty,
+        timeTakenSeconds: p.timeTakenSeconds,
+        hintsUsed: p.hintsUsed,
+        score: p.score,
+        badge: p.badge,
+        mode: 'coop',
+        partner: p.partner,
       }
       const updated = insertStat({ ...payload, timestamp })
       gameSetStats(updated)
@@ -269,6 +300,18 @@ export default function App() {
           </Suspense>
         )}
         {nav === 'stats' && <StatsScreen stats={game.stats} streak={game.streak} onNav={setNav} />}
+        {/* ORTAK ÇÖZÜM (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}
+        {nav === 'coop' && (
+          <Suspense
+            fallback={
+              <div className="loading">
+                <div className="spinner" />
+              </div>
+            }
+          >
+            <CoopScreen user={user} onSignIn={handleSignIn} onNav={setNav} onCoopStat={handleCoopStat} />
+          </Suspense>
+        )}
       {nav === 'badges' && <BadgesScreen stats={game.stats} onNav={setNav} />}
       {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}
         {nav === 'admin' && (

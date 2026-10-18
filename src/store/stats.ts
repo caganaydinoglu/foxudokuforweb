@@ -1,7 +1,7 @@
 import type { Difficulty } from '../domain/sudoku'
 
-/** Oyun türü: tek kişilik (klasik) veya düello. Eski kayıtlarda alan yok = solo. */
-export type GameMode = 'solo' | 'duel'
+/** Oyun türü: tek kişilik (klasik), düello veya ortak çözüm. Eski kayıtlarda alan yok = solo. */
+export type GameMode = 'solo' | 'duel' | 'coop'
 
 /** Düello turunun bitiş biçimi. */
 export type DuelResultKind = 'solved' | 'opponent-failed' | 'walkover' | 'lost' | 'draw'
@@ -23,6 +23,8 @@ export interface GameStat {
   duelResult?: DuelResultKind | null
   /** Düelloda kaçıncı tur olduğu. */
   duelRound?: number | null
+  /** Ortak çözümde arkadaşın görünen adı. */
+  partner?: string | null
 }
 
 const KEY = 'foxudoku-stats-v1'

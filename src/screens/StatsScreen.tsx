@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Medal, Swords, Trophy, X } from 'lucide-react'
+import { ArrowLeft, Medal, Swords, Trophy, Users, X } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import {
   calcCurrentStreak,
@@ -84,6 +84,11 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
                         <Swords size={11} /> {t('stats.duelTag')}{s.duelRound ? ` • ${t('stats.duelRound', { round: s.duelRound })}` : ''}
                       </span>
                     )}
+                    {s.mode === 'coop' && (
+                      <span className="duel-tag coop-tag">
+                        <Users size={11} /> {t('stats.coopTag')}
+                      </span>
+                    )}
                   </b>
                   <span className="pts">{t('stats.points', { score: s.score })}</span>
                 </div>
@@ -91,6 +96,11 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
                   <div className="duel-history-sub">
                     {s.opponent ? `${t('stats.opponent')}: ${s.opponent}` : `${t('stats.opponent')}: —`}
                     {s.duelResult ? ` • ${duelKindLabel(s.duelResult, t)}` : ''}
+                  </div>
+                )}
+                {s.mode === 'coop' && (
+                  <div className="duel-history-sub">
+                    {s.partner ? `${t('stats.partner')}: ${s.partner}` : `${t('stats.partner')}: —`}
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>

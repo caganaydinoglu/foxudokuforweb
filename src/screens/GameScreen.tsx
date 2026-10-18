@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, Handshake, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings } from '../store/settings'
@@ -19,8 +19,8 @@ import { GoogleLogo } from '../components/GoogleLogo'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
 import i18n from '../i18n'
 
-// DÜELLO modülü izole: bu rota App.tsx'te ayrı paket olarak yüklenir.
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
+// DÜELLO ve ORTAK ÇÖZÜM modülleri izole: bu rotalar App.tsx'te ayrı paket olarak yüklenir.
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop'
 
 const THEME_HEX = {
   ORANGE: '#FF8C00',
@@ -320,6 +320,18 @@ export function GameScreen({
                 title={t('game.duelTitle')}
               >
                 <Swords size={17} /> {t('game.duelButton')}
+              </button>
+
+              {/* ORTAK ÇÖZÜM girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
+              <button
+                className="duel-entry coop-entry"
+                onClick={() => {
+                  tactileFeedback(settings.vibrationEnabled, 'tap')
+                  onNav('coop')
+                }}
+                title={t('game.coopTitle')}
+              >
+                <Handshake size={17} /> {t('game.coopButton')}
               </button>
             </div>
           </div>

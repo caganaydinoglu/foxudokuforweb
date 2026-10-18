@@ -6,31 +6,29 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import confetti from 'canvas-confetti'
 import {
   AlertTriangle,
   ArrowLeft,
   Check,
   Clock,
-  Copy,
-  Crown,
   Loader2,
   LogOut,
   Send,
-  Share2,
   Swords,
   Trophy,
   UserX,
-  WifiOff,
   X,
 } from 'lucide-react'
 import { formatTime, winBadge, type Difficulty } from '../domain/sudoku'
+import { DIFFS, RANDOM, SIZES, pickDiff, pickSize, type DiffChoice, type SizeChoice } from '../domain/roomSetup'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
 import type { DuelResultKind } from '../store/stats'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
+import { celebrate } from '../components/celebrate'
 import { GoogleLogo } from '../components/GoogleLogo'
+import { ConnNote, JoinRoomCard, PlayerChip, RoomShareCard, SetupCard } from '../components/RoomUi'
 import type { AuthUser } from '../store/firebase'
 import { useDuelGame, type DuelFinishPayload } from './useDuelGame'
 import {
@@ -85,106 +83,12 @@ const PROGRESS_MS = 700
 /** Kalp atışı aralığı (ms) */
 const HEARTBEAT_MS = 5000
 
-const SIZES = [6, 9] as const
-const DIFFS: Difficulty[] = ['KOLAY', 'ORTA', 'ZOR']
-
-/** "Rastgele" seçimi: oda kurulurken gerçek değere çevrilir (iki cihaz da odadan okur). */
-const RANDOM = 'R'
-type SizeChoice = (typeof SIZES)[number] | typeof RANDOM
-type DiffChoice = Difficulty | typeof RANDOM
-
-function pickSize(c: SizeChoice): number {
-  return c === RANDOM ? SIZES[Math.floor(Math.random() * SIZES.length)] : c
-}
-function pickDiff(c: DiffChoice): Difficulty {
-  return c === RANDOM ? DIFFS[Math.floor(Math.random() * DIFFS.length)] : c
-}
-
-function celebrate() {
-  try {
-    const primary = getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() || '#ff8c00'
-    const colors = [primary, '#ffffff']
-    void confetti({ particleCount: 140, spread: 85, origin: { y: 0.55 }, colors })
-    window.setTimeout(() => void confetti({ particleCount: 70, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors }), 220)
-    window.setTimeout(() => void confetti({ particleCount: 70, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors }), 380)
-  } catch {
-    /* yoksay */
-  }
-}
-
 function errMsg(e: unknown, fallback: string): string {
   return e instanceof Error ? e.message : fallback
 }
 
-function PlayerChip({
-  player,
-  me,
-  label,
-  online,
-  finish,
-  progress,
-  showCount,
-}: {
-  player: DuelPlayer | null
-  me: boolean
-  label: string
-  online: boolean
-  finish: { won: boolean; timeSeconds: number } | null
-  progress: number
-  /** Rakip kartında doldurulan hücre + hata sayısını göster */
-  showCount?: boolean
-}) {
-  const { t } = useTranslation()
-  const pct = Math.max(0, Math.min(100, Math.round(progress * 100)))
-  return (
-    <div className={me ? 'duel-chip me' : 'duel-chip'}>
-      <div className="duel-avatar" style={player?.photo ? { backgroundImage: `url(${player.photo})` } : undefined}>
-        {!player?.photo && (player?.name.slice(0, 1).toUpperCase() ?? '?')}
-        {me && <span className="duel-me-dot" />}
-      </div>
-      <div className="duel-chip-body">
-        <div className="duel-chip-name">
-          {label}
-          {online && <span className="duel-online" title={t('duel.online')} />}
-        </div>
-        {finish ? (
-          <div className="duel-chip-sub">
-            {finish.won ? <Trophy size={12} /> : <AlertTriangle size={12} />}
-            {finish.won ? t('duel.chipDone', { time: formatTime(finish.timeSeconds) }) : t('duel.threeMistakes')}
-          </div>
-        ) : (
-          <>
-            <div className="duel-prog">
-              <span style={{ width: `${pct}%` }} />
-            </div>
-            {showCount && player && player.total > 0 && (
-              <div className="duel-chip-count">
-                <b>{player.filled}</b>/{player.total} {t('duel.cells')}
-                {player.mistakes > 0 && (
-                  <span className="duel-chip-err">
-                    <AlertTriangle size={11} /> {player.mistakes} {t('duel.mistakesUnit')}
-                  </span>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </div>
-    </div>
-  )
-}
-
-/** Sekme arkada kalınca/çevrimdışıyken gerçek nedeni gösteren küçük uyarı. */
-function ConnNote({ conn }: { conn: { fromCache: boolean; error: boolean } }) {
-  const { t } = useTranslation()
-  if (!conn.error && !conn.fromCache) return null
-  return (
-    <div className="duel-conn">
-      <WifiOff size={13} />
-      {conn.error ? t('duel.connectionError') : t('duel.connectionPending')}
-    </div>
-  )
-}
+// Oyuncu kartı ve bağlantı notu ortak dosyada: src/components/RoomUi.tsx
+// (ortak çözüm ekranı da aynı parçaları kullanır).
 
 export default function DuelScreen({
   user,
@@ -664,63 +568,23 @@ export default function DuelScreen({
       <>
         {header}
         <div className="page duel">
-          <div className="duel-card">
-            <h3>
-              <Swords size={18} /> {t('duel.createRoom')}
-            </h3>
-            <div className="duel-field">
-              <span className="duel-label">{t('duel.boardLabel')}</span>
-              <div className="duel-seg">
-                {SIZES.map((s) => (
-                  <button key={s} className={mySize === s ? 'on' : ''} onClick={() => setMySize(s)}>
-                    {s}x{s}
-                  </button>
-                ))}
-                <button className={mySize === RANDOM ? 'on' : ''} onClick={() => setMySize(RANDOM)}>
-                  {t('duel.random')}
-                </button>
-              </div>
-            </div>
-            <div className="duel-field">
-              <span className="duel-label">{t('settings.difficulty').toUpperCase()}</span>
-              <div className="duel-seg">
-                {DIFFS.map((d) => (
-                  <button key={d} className={myDiff === d ? 'on' : ''} onClick={() => setMyDiff(d)}>
-                    {t(`difficulty.${d}`)}
-                  </button>
-                ))}
-                <button className={myDiff === RANDOM ? 'on' : ''} onClick={() => setMyDiff(RANDOM)}>
-                  {t('duel.random')}
-                </button>
-              </div>
-            </div>
-            <button className="btn" disabled={busy} onClick={() => void doCreate()}>
-              {busy ? <Loader2 size={16} className="spin" /> : <Swords size={16} />} {t('duel.createRoom').toUpperCase()}
-            </button>
-            <p className="duel-note">{t('duel.noteSetup')}</p>
-          </div>
+          <SetupCard
+            variant="duel"
+            mySize={mySize}
+            myDiff={myDiff}
+            onSize={setMySize}
+            onDiff={setMyDiff}
+            busy={busy}
+            onCreate={() => void doCreate()}
+          />
 
-          <div className="duel-card">
-            <h3>
-              <Crown size={18} /> {t('duel.joinRoom')}
-            </h3>
-            <input
-              className="duel-input"
-              value={joinCode}
-              placeholder={t('duel.roomCode').toUpperCase()}
-              maxLength={6}
-              autoCapitalize="characters"
-              autoComplete="off"
-              spellCheck={false}
-              onChange={(e) => setJoinCode(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter') void doJoin()
-              }}
-            />
-            <button className="btn ghost" disabled={busy || joinCode.length < 3} onClick={() => void doJoin()}>
-              {busy ? <Loader2 size={16} className="spin" /> : <Check size={16} />} {t('duel.join')}
-            </button>
-          </div>
+          <JoinRoomCard
+            variant="duel"
+            value={joinCode}
+            onChange={setJoinCode}
+            onJoin={() => void doJoin()}
+            busy={busy}
+          />
 
           {error && <div className="duel-error">{error}</div>}
           <div className="duel-note center" style={{ padding: '0 24px 24px' }}>
@@ -778,37 +642,21 @@ export default function DuelScreen({
                 </div>
               </>
             ) : (
-              <>
-                <div className="duel-label">{t('duel.roomCode').toUpperCase()}</div>
-                <div className="duel-code">{room.code}</div>
-                <div className="duel-qr">
-                  <img
-                    src={`https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=${encodeURIComponent(shareLink(room.code))}`}
-                    alt={t('duel.qrAlt')}
-                    width={160}
-                    height={160}
-                    loading="lazy"
-                  />
-                  <div className="duel-meta-mini">{t('duel.notePayShare')}</div>
-                </div>
-                <div className="duel-meta-mini">
-                  {room.gridSize}x{room.gridSize} • {t(`difficulty.${room.difficulty}`)}
-                </div>
-                <div className="btn-row" style={{ width: '100%' }}>
-                  <button className="btn ghost" onClick={() => void copyCode()}>
-                    {copied ? <Check size={16} /> : <Copy size={16} />} {t('common.copy').toUpperCase()}
-                  </button>
-                  <button className="btn" onClick={() => void shareRoom()}>
-                    <Share2 size={16} /> {t('common.share').toUpperCase()}
-                  </button>
-                </div>
-                <div className="duel-link">{shareLink(room.code)}</div>
-              </>
+              <RoomShareCard
+                variant="duel"
+                code={room.code}
+                meta={`${room.gridSize}x${room.gridSize} • ${t(`difficulty.${room.difficulty}`)}`}
+                shareUrl={shareLink(room.code)}
+                copied={copied}
+                onCopy={() => void copyCode()}
+                onShare={() => void shareRoom()}
+              />
             )}
           </div>
 
           <div className="duel-players">
             <PlayerChip
+              variant="duel"
               player={room.host}
               me={mySide === 'host'}
               label={room.host.name + (room.host.uid === user?.uid ? ` ${t('duel.youSuffix')}` : '')}
@@ -817,6 +665,7 @@ export default function DuelScreen({
               progress={0}
             />
             <PlayerChip
+              variant="duel"
               player={guest}
               me={mySide === 'guest'}
               label={guest ? guest.name + (guest.uid === user?.uid ? ` ${t('duel.youSuffix')}` : '') : t('duel.waiting')}
@@ -826,7 +675,7 @@ export default function DuelScreen({
             />
           </div>
 
-          <ConnNote conn={conn} />
+          <ConnNote variant="duel" conn={conn} />
 
           <div className="duel-wait">
             {guest && guestHere ? (
@@ -904,10 +753,11 @@ export default function DuelScreen({
           </div>
         </div>
 
-        <ConnNote conn={conn} />
+        <ConnNote variant="duel" conn={conn} />
 
         <div className="duel-players compact">
           <PlayerChip
+            variant="duel"
             player={mySide === 'host' ? room?.host ?? null : room?.guest ?? null}
             me
             label={t('duel.you')}
@@ -920,13 +770,14 @@ export default function DuelScreen({
             <span>{oppOnline ? t('duel.opponentPlaying') : t('duel.opponentOffline')}</span>
           </div>
           <PlayerChip
+            variant="duel"
             player={opponent}
             me={false}
             label={t('duel.opponent')}
             online={oppOnline}
             finish={oppFinish}
             progress={opponent && opponent.total > 0 ? opponent.filled / opponent.total : 0}
-            showCount
+            count={opponent ? { filled: opponent.filled, total: opponent.total, mistakes: opponent.mistakes } : null}
           />
         </div>
 

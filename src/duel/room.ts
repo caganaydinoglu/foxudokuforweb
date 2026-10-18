@@ -8,7 +8,22 @@
 import type { AuthUser } from '../store/firebase'
 import { getFirestoreDb } from '../store/firebase'
 import type { Difficulty } from '../domain/sudoku'
+import {
+  isGone,
+  isOnline,
+  makeShareLink,
+  randomCode,
+  randomSeed,
+  readCodeFromUrl as readCodeFromUrlParam,
+  WALKOVER_MS,
+  type RoomMeta,
+} from '../domain/roomCode'
 import i18n from '../i18n'
+
+// Oda kodu / varlık / paylaşım yardımcıları ortak dosyada (src/domain/roomCode.ts);
+// ortak çözüm modülü de aynılarını kullanır. Buradan yeniden dışa verilir.
+export { isGone, isOnline, WALKOVER_MS }
+export type { RoomMeta }
 
 export type DuelStatus = 'waiting' | 'playing' | 'finished'
 
@@ -59,19 +74,7 @@ export interface DuelRoom {
   guestFinish: DuelFinish | null
 }
 
-// Karıştırılmasın diye I, O, 0, 1 kullanılmıyor.
-const ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
-
-export function randomCode(len = 4): string {
-  let out = ''
-  for (let i = 0; i < len; i++) out += ALPHABET[Math.floor(Math.random() * ALPHABET.length)]
-  return out
-}
-
-export function randomSeed(): number {
-  // 0 kullanmıyoruz: 0 "tohum yok" anlamına geliyor.
-  return 1 + Math.floor(Math.random() * (2 ** 31 - 1))
-}
+// Karıştırılmasın diye I, O, 0, 1 kullanılmıyor — üretim/normalizasyon ortak dosyada.
 
 function toPlayer(u: AuthUser, filled = 0, total = 0): DuelPlayer {
   return { uid: u.uid, name: u.displayName ?? 'Oyuncu', photo: u.photoUrl, seen: Date.now(), filled, total, mistakes: 0 }
@@ -125,6 +128,8 @@ function fromFinish(raw: unknown): DuelFinish | null {
 export function parseRoom(data: unknown, code: string): DuelRoom | null {
   if (!data || typeof data !== 'object') return null
   const v = data as Record<string, unknown>
+  // Aynı koleksiyonu paylaşan ortak çözüm odaları düello odası sayılmaz.
+  if (v.mode === 'coop') return null
   const host = fromPlayer(v.host)
   if (!host) return null
   const size = v.gridSize === 6 ? 6 : 9
@@ -215,6 +220,8 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
   const ref = doc(db, 'rooms', code)
   const snap = await getDoc(ref)
   if (!snap.exists()) throw new Error(i18n.t('errors.duelRoomNotFound'))
+  const raw = snap.data() as { mode?: unknown } | undefined
+  if (raw?.mode === 'coop') throw new Error(i18n.t('errors.notDuelRoom'))
   const room = parseRoom(snap.data(), code)
   if (!room) throw new Error(i18n.t('errors.duelRoomUnreadable'))
   if (room.host.uid === user.uid) {
@@ -228,14 +235,6 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
     await updateDoc(ref, { guest: toPlayer(user), updatedAt: Date.now() })
   }
   return { ...room, guest: room.guest ?? toPlayer(user) }
-}
-
-/** Odadan gelen anlık görüntüyle ilgili ek bilgi: bağlantı/çevrimdışı durumu. */
-export interface RoomMeta {
-  /** Veri yerel önbellekten geldi (sunucuya bağlanılamıyor) */
-  fromCache: boolean
-  /** Abonelik hata verdi (kural/ağ) */
-  error: boolean
 }
 
 export type RoomListener = (room: DuelRoom | null, meta?: RoomMeta) => void
@@ -382,20 +381,11 @@ export async function acceptRematch(code: string): Promise<void> {
   })
 }
 
-export function isOnline(p: DuelPlayer | null, now = Date.now()): boolean {
-  return !!p && now - p.seen < 45_000
-}
-
 /**
  * Oyuncu gerçekten gitmiş mi? Sekme arkada kalınca tarayıcı zamanlayıcıları
  * yavaşlattığı için varlık kontrolü cömert tutulur (kalp atışı 5 sn'de bir).
+ * (Uygulama: src/domain/roomCode.ts — ortak çözüm modülü de aynısını kullanır.)
  */
-export function isGone(p: DuelPlayer | null, now = Date.now()): boolean {
-  return !p || now - p.seen > WALKOVER_MS
-}
-
-/** Rakip bu kadar sessiz kalırsa hükmen kaybetmiş sayılır (ms). */
-export const WALKOVER_MS = 90_000
 
 /** Odayı kapat (yalnızca kurucu; bekleyen odalar için). */
 export async function deleteRoom(code: string): Promise<void> {
@@ -468,17 +458,12 @@ export function decideWinner(room: DuelRoom, now = Date.now()): DuelOutcome {
   return { winner: null, reason: null, final: false }
 }
 
+/** Düello paylaşım bağlantısı: `?oda=KOD` */
 export function shareLink(code: string): string {
-  return `${location.origin}/?oda=${code}`
+  return makeShareLink('oda', code)
 }
 
+/** URL'deki düello oda kodunu oku (`?oda=`). */
 export function readCodeFromUrl(): string | null {
-  try {
-    const code = new URLSearchParams(location.search).get('oda')
-    if (!code) return null
-    const clean = code.trim().toUpperCase().replace(/[^A-Z0-9]/g, '')
-    return clean.length >= 3 && clean.length <= 6 ? clean : null
-  } catch {
-    return null
-  }
+  return readCodeFromUrlParam('oda')
 }

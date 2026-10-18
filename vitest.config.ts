@@ -6,7 +6,8 @@ import { defineConfig } from 'vitest/config'
 export default defineConfig({
   test: {
     environment: 'jsdom',
-    include: ['src/**/*.test.ts'],
+    // .tsx de dahil: ekranların gerçek render'ı da test edilir (bkz. coop/CoopScreen.test.tsx).
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
     globals: true,
   },
 })
