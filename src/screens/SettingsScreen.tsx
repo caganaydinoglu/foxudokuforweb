@@ -57,11 +57,11 @@ export function SettingsScreen({
 
   const tryAdmin = () => {
     if (!isAdminAccount) {
-      setAdminErr('Yönetici Google hesabıyla giriş yapmalısınız.')
+      setAdminErr(t('settings.adminErrAccount'))
       return
     }
     if (adminPw !== ADMIN_PW) {
-      setAdminErr('Şifre hatalı.')
+      setAdminErr(t('settings.adminErrPw'))
       return
     }
     setShowAdminGate(false)
@@ -70,6 +70,9 @@ export function SettingsScreen({
     onNav('admin')
   }
   const set = <K extends keyof AppSettings>(k: K, v: AppSettings[K]) => onChange({ ...settings, [k]: v })
+
+  const themeModeLabel = (m: ThemeMode) =>
+    m === 'SYSTEM' ? t('settings.themeSystem') : m === 'LIGHT' ? t('settings.themeLight') : t('settings.themeDark')
 
   return (
     <>
@@ -85,9 +88,9 @@ export function SettingsScreen({
         <div className="set-grid">
           <div className="set-col">
         <div className="center">
-          <h3 style={{ margin: '8px 0' }}>DİL</h3>
+          <h3 style={{ margin: '8px 0' }}>{t('settings.languageTitle')}</h3>
           <div className="card" style={{ textAlign: 'left' }}>
-            <div className="hl">Arayüz dili</div>
+            <div className="hl">{t('settings.interfaceLanguage')}</div>
             <select
               value={lang}
               onChange={(e) => {
@@ -118,22 +121,21 @@ export function SettingsScreen({
               ))}
             </select>
             <p style={{ margin: '8px 0 0', fontSize: 12, color: 'var(--on-surface-variant)' }}>
-              Seçiminiz bu cihazda saklanır. Varsayılan dil Türkçe'dir.
+              {t('settings.languageNote')}
             </p>
           </div>
         </div>
         <div className="center">
-          <h3 style={{ margin: '8px 0' }}>BULUT &amp; GOOGLE HESABI</h3>
+          <h3 style={{ margin: '8px 0' }}>{t('settings.cloudAccount')}</h3>
           <div className="card" style={{ textAlign: 'left' }}>
             {!isFirebaseConfigured ? (
               <>
-                <div className="hl">Bulut yedekleme kapalı</div>
+                <div className="hl">{t('settings.cloudOff')}</div>
                 <p style={{ margin: '8px 0' }}>
-                  Google ile giriş için Firebase yapılandırması gerekli. Proje köküne <kbd>.env</kbd> dosyası
-                  oluşturup <kbd>VITE_FIREBASE_*</kbd> değerlerini yaz (ayrıntı README’de).
+                  {t('settings.cloudOffDesc')}
                 </p>
                 <p style={{ margin: 0, fontSize: 13 }}>
-                  Yapılandırma olmadan da oynayabilirsin — ilerleme bu cihazda saklanır.
+                  {t('settings.cloudOffHint')}
                 </p>
               </>
             ) : user ? (
@@ -147,41 +149,38 @@ export function SettingsScreen({
                     )}
                   </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <b style={{ color: 'var(--on-bg)', display: 'block' }}>{user.displayName ?? 'Google Kullanıcısı'}</b>
+                    <b style={{ color: 'var(--on-bg)', display: 'block' }}>{user.displayName ?? t('auth.googleUser')}</b>
                     {user.email && (
                       <span style={{ fontSize: 12, wordBreak: 'break-all' }}>{user.email}</span>
                     )}
                   </div>
                 </div>
                 <div className="cloud-ok">
-                  <Cloud size={15} style={{ verticalAlign: -2 }} /> Firebase Bulut Senkronizasyonu Aktif
+                  <Cloud size={15} style={{ verticalAlign: -2 }} /> {t('settings.cloudActive')}
                 </div>
                 <p style={{ margin: '8px 0 0', fontSize: 13 }}>
-                  Skorlar, seri, <b>tilki parası</b>, mağazadan aldıkların (dondurma, güçlendirmeler, temalar) ve
-                  ayarların hesabına bağlı. Başka bir cihazda Google ile girince hepsi geri gelir.
+                  {t('settings.cloudDesc')}
                 </p>
                 {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <div className="btn-row">
                   <button className="btn" style={{ marginTop: 12 }} disabled={isSyncing} onClick={onSyncNow}>
                     <RefreshCw size={16} className={isSyncing ? 'spin' : undefined} />
-                    {isSyncing ? 'Senkronize ediliyor…' : 'Senkronize Et'}
+                    {isSyncing ? t('settings.syncing') : t('settings.syncBtn')}
                   </button>
                   <button className="btn ghost" style={{ marginTop: 12 }} onClick={onSignOut}>
-                    <LogOut size={16} /> Çıkış
+                    <LogOut size={16} /> {t('settings.signOut')}
                   </button>
                 </div>
               </>
             ) : (
               <>
-                <div className="hl">İlerlemeni Buluta Yedekle</div>
+                <div className="hl">{t('settings.backupTitle')}</div>
                 <p style={{ margin: '8px 0' }}>
-                  Google hesabınla oturum açarak geçmiş oyunlarını, skorlarını, serilerini, rozetlerini,{' '}
-                  <b>tilki paranı</b>, mağazadan aldıklarını ve ayarlarını Firebase bulutunda saklayabilirsin. Cihaz
-                  değiştirsen bile hiçbir verin kaybolmaz.
+                  {t('settings.backupDesc')}
                 </p>
                 {syncMessage && <div className="sync-msg">{syncMessage}</div>}
                 <button className="btn" disabled={isSyncing} onClick={onSignIn}>
-                  {isSyncing ? 'Giriş yapılıyor…' : 'Google ile Oturum Aç'}
+                  {isSyncing ? t('settings.signingIn') : t('settings.signInBtn')}
                 </button>
               </>
             )}
@@ -189,7 +188,7 @@ export function SettingsScreen({
         </div>
 
         <div className="center">
-          <h3>GÖRÜNÜM</h3>
+          <h3>{t('settings.appearance')}</h3>
           <div className="seg">
             {(['SYSTEM', 'LIGHT', 'DARK'] as ThemeMode[]).map((m) => (
               <button
@@ -197,14 +196,14 @@ export function SettingsScreen({
                 className={settings.themeMode === m ? 'sel' : ''}
                 onClick={() => set('themeMode', m)}
               >
-                {m === 'SYSTEM' ? 'Sistem' : m === 'LIGHT' ? 'Açık' : 'Karanlık'}
+                {themeModeLabel(m)}
               </button>
             ))}
           </div>
         </div>
 
         <div className="center">
-          <h3>TEMA RENGİ</h3>
+          <h3>{t('settings.themeColorTitle')}</h3>
           <div className="color-row">
             {COLORS.map((c) => {
               const locked = c.key ? !unlockedThemes[c.key] : false
@@ -217,7 +216,7 @@ export function SettingsScreen({
                     if (locked) onNav('shop')
                     else set('themeColor', c.id)
                   }}
-                  title={locked ? `Mağazada açılır (${c.price} para)` : c.id}
+                  title={locked ? t('settings.themeLocked', { price: c.price }) : c.id}
                   aria-label={c.id}
                 >
                   {locked && <Lock size={18} color="var(--on-surface-variant)" />}
@@ -226,83 +225,97 @@ export function SettingsScreen({
             })}
           </div>
           <div style={{ fontSize: 12, color: 'var(--on-surface-variant)', marginTop: 8 }}>
-            Altın ve Gül temaları mağazada açılır.
+            {t('settings.themeLockedNote')}
           </div>
         </div>
 
         <Toggle
-          title="Rahatlama Modu"
-          sub="Süreyi gizle, arka planda saymaya devam eder."
+          title={t('settings.relaxationTitle')}
+          sub={t('settings.relaxationSub')}
           checked={settings.relaxationMode}
           onChange={(v) => set('relaxationMode', v)}
         />
         <Toggle
-          title="Dokunsal Geri Bildirim"
-          sub="Mobilde titreşim, Mac'te hafif tıklama sesi verir."
+          title={t('settings.ambientTitle')}
+          sub={t('settings.ambientSub')}
+          checked={settings.ambientEnabled}
+          onChange={(v) => set('ambientEnabled', v)}
+        />
+        {settings.ambientEnabled && (
+          <div style={{ padding: '4px 0 8px 28px' }}>
+            <label style={{ fontSize: 13, color: 'var(--on-surface-variant)' }}>{t('settings.ambientVolume', { percent: Math.round(settings.ambientVolume * 100) })}</label>
+            <input type="range" min={0.02} max={0.35} step={0.01} value={settings.ambientVolume}
+              onChange={(e) => set('ambientVolume', parseFloat(e.target.value))}
+              style={{ width: '100%', marginTop: 4 }} />
+          </div>
+        )}
+        <Toggle
+          title={t('settings.hapticTitle')}
+          sub={t('settings.hapticSub')}
           checked={settings.vibrationEnabled}
           onChange={(v) => set('vibrationEnabled', v)}
         />
         <Toggle
-          title="Hardcore Mod"
-          sub="Hata sayısını ve hatalı hücre rengini gizler. 3 hata kuralı geçerlidir."
+          title={t('settings.hardcoreTitle')}
+          sub={t('settings.hardcoreSub')}
           checked={settings.hardcoreMode}
           onChange={(v) => set('hardcoreMode', v)}
         />
         <Toggle
-          title="Bildirimler"
-          sub="Web sürümünde günlük hatırlatıcı yakında. Tercih saklanır."
+          title={t('settings.notificationsTitle')}
+          sub={t('settings.notificationsSub')}
           checked={settings.notificationsEnabled}
           onChange={(v) => set('notificationsEnabled', v)}
         />
 
         <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => onNav('stats')}>
-          <BarChart3 size={18} /> İSTATİSTİKLERİ GÖRÜNTÜLE
+          <BarChart3 size={18} /> {t('settings.viewStats')}
         </button>
         <button
           className="btn"
           style={{ background: 'color-mix(in srgb, var(--error) 18%, transparent)', color: 'var(--error)' }}
           onClick={() => setShowDelete(true)}
         >
-          İLERLEMEYİ SİL
+          {t('settings.deleteProgress')}
         </button>
           </div>
           <div className="set-col">
         <InstallSection />
 
         <div className="center">
-          <h3>TELEFONUNDAN TARAT!</h3>
+          <h3>{t('settings.scanFromPhone')}</h3>
           <div className="card qr-card">
-            <img src="/qr-site.png" alt="FOXUDOKU QR kodu" width={180} height={180} className="qr-img" />
+            <img src="/qr-site.png" alt={t('settings.qrAlt')} width={180} height={180} className="qr-img" />
             <div style={{ textAlign: 'left' }}>
-              <div className="hl">“Aa ne oynuyorsun?” anı için.</div>
+              <div className="hl">{t('settings.qrHeading')}</div>
               <p style={{ margin: '6px 0 0', fontSize: 13 }}>
-                Yanındaki merak ederse kamerayı açtır, tilki 2 saniyede onun telefonunda.
+                {t('settings.qrDesc')}
               </p>
             </div>
           </div>
         </div>
 
         <div className="center">
-          <h3 style={{ margin: '8px 0' }}>NASIL OYNANIR?</h3>
+          <h3 style={{ margin: '8px 0' }}>{t('settings.howToPlay')}</h3>
           <div className="card" style={{ textAlign: 'left' }}>
-            <div>• Her satır, sütun ve 3x3 veya 2x3 kutularda rakamlar tekrarlanmamalıdır.</div>
-            <div>• Oyun esnasında maksimum 3 hata yapabilirsiniz, 3. hatada oyunu kaybedersiniz.</div>
-            <div>• Takıldığınız yerde ipucu kullanabilirsiniz. Bir oyunda 3 ipucu hakkınız vardır.</div>
-            <div>• Serinizi kaybetmemek için her gün bir bulmaca tamamlayın!</div>
+            <div>• {t('settings.htp1')}</div>
+            <div>• {t('settings.htp2')}</div>
+            <div>• {t('settings.htp3')}</div>
+            <div>• {t('settings.htp4')}</div>
           </div>
 
-          <h3 style={{ margin: '18px 0 8px' }}>PUANLAMA SİSTEMİ</h3>
+          <h3 style={{ margin: '18px 0 8px' }}>{t('settings.scoring')}</h3>
           <div className="card" style={{ textAlign: 'left' }}>
-            <div className="hl">Kazanma Puanı (Formül: Taban - Zaman - İpucu)</div>
-            <div>• Taban Puan: 6x6: Kolay (500), Orta (1000), Zor (1500)</div>
-            <div>• 9x9: Kolay (1000), Orta (2000), Zor (3000)</div>
-            <div>• Zaman Kesintisi: Her 1 saniye için -2 puan</div>
-            <div>• İpucu Kesintisi: Her ipucu için -15 puan, en düşük 100</div>
+            <div className="hl">{t('settings.scoringWin')}</div>
+            <div>• {t('settings.scoringBase1')}</div>
+            <div>• {t('settings.scoringBase2')}</div>
+            <div>• {t('settings.scoringTime')}</div>
+            <div>• {t('settings.scoringHint')}</div>
             <div style={{ marginTop: 6 }} className="bad-t">
-              Kaybetme Cezası
+              {t('settings.scoringLose')}
             </div>
-            <div>• 6x6: Kolay (-300), Orta (-150), Zor (-50)</div>
-            <div>• 9x9: Kolay (-200), Orta (-100), Zor (-25)</div>
+            <div>• {t('settings.scoringLose1')}</div>
+            <div>• {t('settings.scoringLose2')}</div>
           </div>
         </div>
           </div>
@@ -316,14 +329,14 @@ export function SettingsScreen({
               setAdminPw('')
               setShowAdminGate(true)
             }}
-            title="Yönetim paneli"
+            title={t('settings.adminPanel')}
           >
             {t('settings.credits')}
           </b>
           <div>cagandev@icloud.com</div>
-          <div style={{ color: 'var(--on-surface-variant)', marginTop: 8 }}>© 2026 FOXUDOKU • Tüm hakları saklıdır</div>
+          <div style={{ color: 'var(--on-surface-variant)', marginTop: 8 }}>{t('settings.copyright')}</div>
           <div style={{ color: 'var(--on-surface-variant)', fontSize: 12 }}>
-            {user ? `${user.email ?? ''} • bulut senkronu açık` : 'Web sürümü • giriş yapılmadıysa veriler bu tarayıcıda saklanır'}
+            {user ? `${user.email ?? ''} • ${t('settings.footerCloud')}` : t('settings.footerLocal')}
           </div>
         </div>
       </div>
@@ -331,10 +344,10 @@ export function SettingsScreen({
       {showDelete && (
         <div className="overlay">
           <div className="dialog">
-            <h2>Emin misiniz?</h2>
+            <h2>{t('settings.deleteTitle')}</h2>
             <p style={{ color: 'var(--on-surface-variant)' }}>
-              Bu cihazdaki tüm istatistikleriniz (oyunlar, skorlar, seriler, rozetler) kalıcı olarak silinecek.
-              {user && ' Buluttaki kopya etkilenmez.'}
+              {t('settings.deleteBody')}
+              {user && ` ${t('settings.deleteBodyCloud')}`}
             </p>
             <button
               className="btn"
@@ -345,10 +358,10 @@ export function SettingsScreen({
                 setShowDelete(false)
               }}
             >
-              SİL
+              {t('settings.deleteBtn')}
             </button>
             <button className="btn ghost" onClick={() => setShowDelete(false)}>
-              İPTAL
+              {t('settings.cancelBtn')}
             </button>
           </div>
         </div>
@@ -357,16 +370,16 @@ export function SettingsScreen({
         <div className="overlay">
           <div className="dialog">
             <h2>
-              <Shield size={20} color="var(--primary)" /> Yönetici Kapısı
+              <Shield size={20} color="var(--primary)" /> {t('settings.adminGateTitle')}
             </h2>
             <p style={{ color: 'var(--on-surface-variant)', fontSize: 13 }}>
-              Bu alan yalnızca yöneticiye aittir. Devam etmek için yönetici şifresini girin.
+              {t('settings.adminGateDesc')}
             </p>
             <input
               type="password"
               className="duel-input"
               style={{ fontSize: 16, letterSpacing: 2, padding: '10px 12px' }}
-              placeholder="Şifre"
+              placeholder={t('settings.adminPwPlaceholder')}
               value={adminPw}
               autoFocus
               onChange={(e) => setAdminPw(e.target.value)}
@@ -379,14 +392,14 @@ export function SettingsScreen({
             )}
             <div className="btn-row" style={{ width: '100%', marginTop: 12 }}>
               <button className="btn ghost" onClick={() => setShowAdminGate(false)}>
-                İPTAL
+                {t('settings.cancelBtn')}
               </button>
               <button className="btn" onClick={tryAdmin}>
-                GİR
+                {t('settings.adminEnter')}
               </button>
             </div>
             <p style={{ color: 'var(--on-surface-variant)', fontSize: 11, marginTop: 10 }}>
-              Varsayılan şifre: <code>foxu</code> (kodda değiştirilebilir).
+              {t('settings.adminDefault')}
             </p>
           </div>
         </div>
@@ -401,6 +414,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 function InstallSection() {
+  const { t } = useTranslation()
   const [promptEvt, setPromptEvt] = useState<BeforeInstallPromptEvent | null>(null)
   const [installed, setInstalled] = useState(
     () =>
@@ -429,24 +443,24 @@ function InstallSection() {
 
   return (
     <div className="center">
-      <h3>UYGULAMA OLARAK YÜKLE</h3>
+      <h3>{t('settings.installTitle')}</h3>
       <div className="card" style={{ textAlign: 'left' }}>
         {installed ? (
-          <div className="hl">FOXUDOKU yüklü. İyi oyunlar!</div>
+          <div className="hl">{t('settings.installed')}</div>
         ) : promptEvt ? (
           <>
             <p style={{ margin: '0 0 12px' }}>
-              FOXUDOKU'yu ana ekranına ekle: çevrimdışı oyna, tek dokunuşla aç.
+              {t('settings.installDesc')}
             </p>
             <button className="btn" style={{ marginTop: 0 }} onClick={install}>
-              <Download size={18} /> YÜKLE
+              <Download size={18} /> {t('settings.installBtn')}
             </button>
           </>
         ) : (
           <p style={{ margin: 0, fontSize: 13 }}>
-            iPhone / iPad (Safari): Paylaş → <b>Ana Ekrana Ekle</b>.<br />
-            Android (Chrome): menü → <b>Uygulamayı yükle</b>.<br />
-            Mac (Chrome/Edge): adres çubuğundaki yükleme simgesi.
+            {t('settings.installIos')}<br />
+            {t('settings.installAndroid')}<br />
+            {t('settings.installMac')}
           </p>
         )}
       </div>

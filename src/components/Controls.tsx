@@ -1,4 +1,5 @@
 import { Eraser, Undo2 } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 export function NumberPad({ size, onNumber }: { size: number; onNumber: (n: number) => void }) {
   if (size === 9) {
@@ -52,15 +53,16 @@ export function ActionBar({
   onErase: () => void
   onHint: () => void
 }) {
+  const { t } = useTranslation()
   return (
     <div className="action-row">
       <button className="action-btn" disabled={!canUndo} onClick={onUndo}>
         <Undo2 size={22} />
-        GERİ AL
+        {t('controls.undo')}
       </button>
       <button className="action-btn" disabled={!canErase} onClick={onErase}>
         <Eraser size={22} />
-        SİL
+        {t('controls.erase')}
       </button>
       <button className="action-btn primary" disabled={hints <= 0} onClick={onHint}>
         <span className="dots">
@@ -68,7 +70,7 @@ export function ActionBar({
             <span key={i} className={i < hints ? 'dot on' : 'dot'} />
           ))}
         </span>
-        İPUCU
+        {t('controls.hint')}
       </button>
     </div>
   )

@@ -8,6 +8,7 @@ import type { Firestore } from 'firebase/firestore'
 import { replaceStats, type GameStat } from './stats'
 import { mergeWallets, parseWallet, type Wallet } from './wallet'
 import { parseSettings, settingsUpdatedAt, type AppSettings } from './settings'
+import i18n from '../i18n'
 
 export interface AuthUser {
   uid: string
@@ -72,7 +73,7 @@ export async function getFirestoreDb(): Promise<Firestore | null> {
 
 export function toAuthUser(u: User): AuthUser {  return {
     uid: u.uid,
-    displayName: u.displayName ?? u.email?.split('@')[0] ?? 'Kullanıcı',
+    displayName: u.displayName ?? u.email?.split('@')[0] ?? i18n.t('auth.defaultUser'),
     email: u.email,
     photoUrl: u.photoURL,
   }
@@ -97,7 +98,7 @@ export function subscribeAuth(cb: (u: AuthUser | null) => void): () => void {
 
 export async function signInWithGoogle(): Promise<AuthUser> {
   const fb = await getFirebase()
-  if (!fb) throw new Error('Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).')
+  if (!fb) throw new Error(i18n.t('errors.notConfigured'))
   const { GoogleAuthProvider, signInWithPopup } = await import('firebase/auth')
   const provider = new GoogleAuthProvider()
   provider.setCustomParameters({ prompt: 'select_account' })
@@ -107,18 +108,18 @@ export async function signInWithGoogle(): Promise<AuthUser> {
   } catch (e: unknown) {
     const code = (e as { code?: string })?.code ?? ''
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      throw new Error('Giriş işlemi iptal edildi.')
+      throw new Error(i18n.t('errors.signInCancelled'))
     }
     if (code === 'auth/popup-blocked') {
-      throw new Error('Açılır pencere engellendi. Tarayıcıda izin verip tekrar dene.')
+      throw new Error(i18n.t('errors.popupBlocked'))
     }
     if (code === 'auth/unauthorized-domain') {
-      throw new Error('Bu adres Firebase’de yetkili değil. Console → Authentication → Authorized domains’e ekle.')
+      throw new Error(i18n.t('errors.domainNotAuthorized'))
     }
     if (code === 'auth/network-request-failed' || !navigator.onLine) {
-      throw new Error('İnternet bağlantısı yok. Çevrimdışıyken giriş yapılamaz; oyun oynayabilirsin.')
+      throw new Error(i18n.t('errors.offlineSignIn'))
     }
-    throw new Error('Google ile giriş başarısız oldu.')
+    throw new Error(i18n.t('errors.signInFailed'))
   }
 }
 
@@ -193,7 +194,7 @@ export interface SyncResult {
 // Android syncWithCloud ile aynı iki yönlü birleştirme
 export async function syncWithCloud(user: AuthUser, local: GameStat[]): Promise<SyncResult> {
   const fb = await getFirebase()
-  if (!fb) throw new Error('Firebase yapılandırılmadı.')
+  if (!fb) throw new Error(i18n.t('errors.firebaseInit'))
   const { collection, getDocs, doc, setDoc } = await import('firebase/firestore')
   const col = collection(fb.db, 'users', user.uid, 'game_stats')
   const snap = await getDocs(col)
@@ -259,7 +260,7 @@ export async function syncMeta(
   local: { wallet: Wallet; settings: AppSettings },
 ): Promise<MetaSyncResult> {
   const fb = await getFirebase()
-  if (!fb) throw new Error('Firebase yapılandırılmadı.')
+  if (!fb) throw new Error(i18n.t('errors.firebaseInit'))
   const { doc, getDoc, setDoc } = await import('firebase/firestore')
 
   const walletRef = doc(fb.db, 'users', user.uid, 'meta', 'wallet')

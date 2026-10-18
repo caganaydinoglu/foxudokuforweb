@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
-    "offline": "オフライン中 — スコアはこの端末に保存され、ネットに繋がったら同期します。"
+    "offline": "オフラインです — スコアはこの端末に保存され、オンラインに戻ると同期されます。"
   },
-  "nav": {
-    "game": "ゲーム",
-    "streak": "連勝",
-    "stats": "統計",
-    "settings": "設定",
-    "badges": "バッジ",
-    "shop": "ショップ",
-    "duel": "デュエル"
-  },
+  "nav": {},
   "common": {
     "back": "戻る",
-    "cancel": "キャンセル",
-    "save": "保存",
-    "delete": "削除",
     "loading": "読み込み中…",
-    "error": "エラー",
-    "retry": "再試行",
-    "close": "閉じる",
     "copy": "コピー",
-    "copied": "コピーしました",
     "share": "共有",
-    "yes": "はい",
-    "no": "いいえ",
-    "ok": "OK"
+    "load": "読み込む"
+  },
+  "auth": {
+    "signIn": "Google でログイン",
+    "googleUser": "Google ユーザー",
+    "defaultUser": "ユーザー"
+  },
+  "sync": {
+    "syncing": "クラウドと同期中…",
+    "done": "同期が完了しました（アップロード {{uploaded}} 件、ダウンロード {{downloaded}} 件）。",
+    "walletMerged": "ウォレットをクラウドと統合しました",
+    "settingsAdopted": "設定をクラウドから取得しました",
+    "backedUp": "ウォレットと設定をクラウドにバックアップしました。",
+    "error": "同期エラー。",
+    "notConfigured": "Firebase が設定されていません。`.env` ファイルにウェブ設定を追加してください（README 参照）。",
+    "signingIn": "Google でログイン中…",
+    "signInSuccess": "Google でログインしました！",
+    "signInFailed": "ログインに失敗しました。",
+    "signedOut": "ログアウトしました。"
+  },
+  "difficulty": {
+    "KOLAY": "やさしい",
+    "ORTA": "ふつう",
+    "ZOR": "むずかしい"
+  },
+  "rating": {
+    "fast": "ひらめき力",
+    "perfect": "完璧な選択",
+    "master": "数独マスター",
+    "completed": "達成",
+    "failed": "失敗",
+    "streak3": "3日連続：意志の力",
+    "streak7": "7日連続：粘り強さ",
+    "streak30": "30日連続：数独の伝説"
   },
   "settings": {
     "title": "設定",
     "theme": "テーマ",
     "themeMode": "テーマモード",
     "themeColor": "テーマカラー",
-    "sound": "サウンド",
+    "themeSystem": "システム",
+    "themeLight": "ライト",
+    "themeDark": "ダーク",
     "vibration": "バイブレーション",
     "language": "言語",
+    "languageTitle": "言語",
+    "interfaceLanguage": "表示言語",
+    "languageNote": "選択内容はこの端末に保存されます。既定の言語はトルコ語です。",
     "difficulty": "難易度",
     "hardcore": "ハードコアモード",
     "relaxation": "リラックスモード",
     "sync": "同期",
-    "signIn": "Googleでログイン",
+    "signIn": "Google でログイン",
     "signOut": "ログアウト",
-    "syncNow": "今すぐ同期",
     "syncing": "同期中…",
-    "deleteData": "データを削除",
-    "deleteConfirm": "この端末の統計データがすべて完全に削除されます。",
-    "stats": "統計を見る",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "クラウドと GOOGLE アカウント",
+    "appearance": "外観",
+    "scanFromPhone": "スマホでスキャン！",
+    "howToPlay": "遊び方は？",
+    "scoring": "スコアの仕組み",
+    "cloudOff": "クラウドバックアップはオフ",
+    "cloudOffDesc": "Google でのログインには Firebase の設定が必要です。プロジェクトのルートに `.env` ファイルを作成し、`VITE_FIREBASE_*` の値を記入してください（詳細は README）。",
+    "cloudOffHint": "設定がなくても遊べます — 進行状況はこの端末に保存されます。",
+    "cloudActive": "Firebase クラウド同期が有効",
+    "cloudDesc": "スコア、連続日数、フォックスコイン、ショップで購入したもの（フリーズ、強化アイテム、テーマ）、設定はアカウントに紐づきます。別の端末で Google ログインすればすべて復元されます。",
+    "syncBtn": "同期する",
+    "signingIn": "ログイン中…",
+    "signInBtn": "Google でログイン",
+    "backupTitle": "進行状況をクラウドにバックアップ",
+    "backupDesc": "Google アカウントでログインすると、対局履歴、スコア、連続日数、バッジ、フォックスコイン、ショップで購入したもの、設定を Firebase クラウドに保存できます。端末を変えてもデータは失われません。",
+    "themeColorTitle": "テーマカラー",
+    "themeLocked": "ショップで解放（{{price}} コイン）",
+    "themeLockedNote": "ゴールドとローズのテーマはショップで解放されます。",
+    "relaxationTitle": "リラックスモード",
+    "relaxationSub": "タイマーを隠しますが、裏で計測は続きます。",
+    "ambientTitle": "環境音",
+    "ambientSub": "プレイ中に雨／暖炉／カフェの音を小さく再生します（リラックスモードと併用）。",
+    "ambientVolume": "音量：{{percent}}%",
+    "hapticTitle": "触覚フィードバック",
+    "hapticSub": "モバイルでは振動、Mac では軽いクリック音。",
+    "hardcoreTitle": "ハードコアモード",
+    "hardcoreSub": "ミス数と間違えたマスの色を隠します。3ミスのルールは有効です。",
+    "notificationsTitle": "通知",
+    "notificationsSub": "ウェブ版の毎日のリマインダーは近日公開予定です。設定は保存されます。",
+    "viewStats": "統計を見る",
+    "deleteProgress": "進行状況を削除",
+    "installTitle": "アプリとしてインストール",
+    "installed": "FOXUDOKU をインストールしました。楽しんでください！",
+    "installDesc": "FOXUDOKU をホーム画面に追加：オフラインで遊べて、ワンタップで起動。",
+    "installBtn": "インストール",
+    "installIos": "iPhone / iPad（Safari）：共有 → ホーム画面に追加。",
+    "installAndroid": "Android（Chrome）：メニュー → アプリをインストール。",
+    "installMac": "Mac（Chrome/Edge）：アドレスバーにあるインストールアイコン。",
+    "qrAlt": "FOXUDOKU の QR コード",
+    "qrHeading": "「それ何のゲーム？」と言われたときのために。",
+    "qrDesc": "近くの人が興味を持ったらカメラを開いてもらいましょう — 2秒でキツネがその人のスマホに届きます。",
+    "htp1": "どの行・列・3x3（2x3）のボックスでも、数字は重複してはいけません。",
+    "htp2": "1ゲームでミスは最大3回まで。3回目のミスで負けになります。",
+    "htp3": "詰まったらヒントを使えます。1ゲームにつきヒントは3回分あります。",
+    "htp4": "連続日数を保つには、毎日パズルを1問クリアしましょう！",
+    "scoringWin": "勝利スコア（計算式：基本 - 時間 - ヒント）",
+    "scoringBase1": "基本スコア：6x6：やさしい（500）、ふつう（1000）、むずかしい（1500）",
+    "scoringBase2": "9x9：やさしい（1000）、ふつう（2000）、むずかしい（3000）",
+    "scoringTime": "時間ペナルティ：1秒ごとに -2 点",
+    "scoringHint": "ヒントペナルティ：ヒント1回につき -15 点、最低 100",
+    "scoringLose": "敗北ペナルティ",
+    "scoringLose1": "6x6：やさしい（-300）、ふつう（-150）、むずかしい（-50）",
+    "scoringLose2": "9x9：やさしい（-200）、ふつう（-100）、むずかしい（-25）",
+    "adminPanel": "管理パネル",
+    "copyright": "© 2026 FOXUDOKU • 無断転載を禁じます",
+    "footerCloud": "クラウド同期オン",
+    "footerLocal": "ウェブ版 • ログインしていない場合、データはこのブラウザに保存されます",
+    "deleteTitle": "本当に削除しますか？",
+    "deleteBody": "この端末のすべての統計（ゲーム、スコア、連続日数、バッジ）が完全に削除されます。",
+    "deleteBodyCloud": "クラウド上のコピーは影響を受けません。",
+    "deleteBtn": "削除",
+    "cancelBtn": "キャンセル",
+    "adminGateTitle": "管理者ゲート",
+    "adminGateDesc": "このエリアは管理者専用です。続けるには管理者パスワードを入力してください。",
+    "adminPwPlaceholder": "パスワード",
+    "adminEnter": "入る",
+    "adminDefault": "既定のパスワード：foxu（コード内で変更できます）。",
+    "adminErrAccount": "管理者の Google アカウントでログインしてください。",
+    "adminErrPw": "パスワードが違います。"
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "タップで豆知識",
+    "foxInfo": "キツネの豆知識",
+    "foxSays": "キツネのひとこと",
+    "streaksTitle": "連続日数",
+    "shopTitle": "ショップ",
+    "myAccount": "マイアカウント",
+    "googleSignIn": "Google でログイン",
+    "newGameTitle": "新しいゲームを始める",
+    "settingsTitle": "設定",
+    "mistakesProgress": "ミス：{{mistakes}}/{{limit}}",
+    "armorActive": "アーマー有効",
+    "goldenDice": "黄金のサイコロ",
+    "freeHint": "無料ヒント",
+    "cellAria": "マス {{row}}-{{col}}",
+    "kbKeyboard": "キーボード：",
+    "kbType": "入力",
+    "kbSelect": "選択",
+    "kbErase": "消去",
+    "kbUndo": "元に戻す",
+    "kbHint": "ヒント",
+    "duelButton": "デュエル",
+    "duelTitle": "デュエル",
+    "wonTitle": "おめでとう、勝利です！",
+    "lostTitle": "ゲームオーバー。敗北です。",
+    "timeLabel": "タイム",
+    "scoreLabel": "スコア",
     "newGame": "新しいゲーム",
-    "mistakes": "ミス",
-    "time": "時間",
-    "hints": "ヒント",
+    "stats": "統計",
+    "streak": "連続日数",
+    "newBadgeTitle": "新しいバッジを獲得！",
+    "unlockSuccess": "すごい！",
+    "allBadges": "すべてのバッジ",
+    "copyDone": "コピーしました！",
+    "shareScore": "スコアを共有",
+    "shareTitle": "FOXUDOKU のスコア",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} 点、タイム {{time}}、ヒント {{hints}}。あなたも遊んでみて：https://foxudoku.web.app",
+    "shareBadge": "、バッジ：{{badge}}"
+  },
+  "controls": {
     "undo": "元に戻す",
-    "erase": "消す",
-    "hint": "ヒント",
-    "won": "勝った!",
-    "lost": "負けた",
-    "score": "スコア",
-    "duel": "デュエル"
+    "erase": "消去",
+    "hint": "ヒント"
+  },
+  "onboarding": {
+    "step1Title": "盤面をタップして数字を入力",
+    "step1Text": "空きマスをタップし、下から数字を選びます。各行・列・ボックスに同じ数字は1回だけ入ります。キーボードがあれば 1-9 キーも使えます。",
+    "step2Title": "ミス3回、ヒント3回",
+    "step2Text": "3回ミスするとゲーム終了ですが、元に戻すは無制限です。詰まったらヒントを使いましょう。1問クリアするごとにコインとバッジがもらえます。",
+    "step3Title": "毎日遊んで連続日数を伸ばそう",
+    "step3Text": "1日1勝で連続日数が続きます。逃した日があってもフリーズが救ってくれます — ショップで忘れずに買いましょう。楽しんで、キツネはあなたと一緒です！",
+    "back": "戻る",
+    "next": "次へ",
+    "skip": "スキップ",
+    "done": "プレイ開始"
+  },
+  "stats": {
+    "title": "統計",
+    "historyTitle": "過去の統計",
+    "games": "ゲーム",
+    "totalScore": "合計スコア",
+    "duelRecord": "デュエル戦績",
+    "noGames": "まだゲームをプレイしていません。",
+    "gamesPlayed": "{{count}} ゲームプレイ",
+    "currentStreak": "現在の連続日数",
+    "maxStreak": "最長の連続日数",
+    "days": "{{count}} 日",
+    "history": "ゲーム履歴",
+    "duelTag": "デュエル",
+    "duelRound": "ラウンド {{round}}",
+    "points": "{{score}} 点",
+    "opponent": "対戦相手",
+    "durationLabel": "タイム：{{time}}",
+    "hintsLabel": "ヒント：{{hints}}",
+    "win": "勝利",
+    "loss": "敗北",
+    "draw": "引き分け",
+    "roundsPlayed": "{{count}} ラウンドプレイ",
+    "solvedWalkover": "{{solved}} 回は解いて • {{walkover}} 回は不戦勝",
+    "fastestSolve": "最速クリア：{{time}}",
+    "bestScore": "最高スコア：{{score}}",
+    "chartTitle": "直近7日間のスコア",
+    "today": "今日",
+    "activity": "アクティビティ",
+    "last6months": "直近6か月：{{games}} ゲーム • {{score}} 点",
+    "less": "少",
+    "more": "多",
+    "heatNoGames": "プレイなし",
+    "heatGames": "{{games}} ゲーム、{{score}} 点",
+    "badgesMine": "マイバッジ",
+    "badgesUnlocked": "{{unlocked}}/{{total}} 獲得",
+    "kindSolved": "解いて勝利",
+    "kindOppFailed": "相手が3回ミス",
+    "kindWalkover": "不戦勝",
+    "kindLost": "敗北",
+    "kindDraw": "引き分け",
+    "resWin": "勝",
+    "resLoss": "敗",
+    "resDraw": "分"
+  },
+  "streak": {
+    "title": "連続日数",
+    "currentStreak": "現在の連続日数",
+    "howItWorks": "連続日数の仕組み",
+    "howItWorksDetail": "その日に数独パズルをクリアしたときだけ連続日数が伸びます。現在の連続日数を保つために、毎日プレイするのを忘れないようにしましょう！",
+    "days": "{{count}} 日",
+    "coinsFreezes": "{{coins}} コイン • フリーズ {{freezes}} 個",
+    "viewStats": "統計を見る"
+  },
+  "badges": {
+    "title": "バッジ",
+    "unlocked": "獲得済み",
+    "all": "すべて",
+    "back": "戻る",
+    "categories": {
+      "oyun": "プレイ",
+      "seri": "連続日数",
+      "skor": "スコア",
+      "hiz": "スピード",
+      "ustalik": "熟練",
+      "zorluk": "難易度",
+      "tahta": "盤面",
+      "rozet": "バッジ",
+      "ozel": "特別"
+    },
+    "defs": {
+      "first-win": {
+        "name": "ウォームアップ",
+        "desc": "最初のパズルをクリアする"
+      },
+      "wins-5": {
+        "name": "常連プレイヤー",
+        "desc": "パズルを5問クリアする"
+      },
+      "wins-10": {
+        "name": "意思の強い人",
+        "desc": "パズルを10問クリアする"
+      },
+      "wins-25": {
+        "name": "マラソン選手",
+        "desc": "パズルを25問クリアする"
+      },
+      "wins-50": {
+        "name": "レーサー",
+        "desc": "パズルを50問クリアする"
+      },
+      "wins-100": {
+        "name": "数独の伝説",
+        "desc": "パズルを100問クリアする"
+      },
+      "streak-2": {
+        "name": "火種",
+        "desc": "2日連続を達成する"
+      },
+      "streak-3": {
+        "name": "燃え上がる",
+        "desc": "3日連続を達成する"
+      },
+      "streak-7": {
+        "name": "一週間",
+        "desc": "7日連続を達成する"
+      },
+      "streak-14": {
+        "name": "二週間",
+        "desc": "14日連続を達成する"
+      },
+      "streak-30": {
+        "name": "一か月",
+        "desc": "30日連続を達成する"
+      },
+      "streak-100": {
+        "name": "百日",
+        "desc": "100日連続を達成する"
+      },
+      "total-1k": {
+        "name": "一千点",
+        "desc": "累計1,000点を獲得する"
+      },
+      "total-10k": {
+        "name": "一万点",
+        "desc": "累計10,000点を獲得する"
+      },
+      "total-50k": {
+        "name": "五万点",
+        "desc": "累計50,000点を獲得する"
+      },
+      "total-100k": {
+        "name": "十万点",
+        "desc": "累計100,000点を獲得する"
+      },
+      "single-2500": {
+        "name": "高く飛ぶ",
+        "desc": "1ゲームで2,500点以上を取る"
+      },
+      "single-2900": {
+        "name": "ほぼ完璧",
+        "desc": "1ゲームで2,900点以上を取る"
+      },
+      "fast-5": {
+        "name": "せっかち",
+        "desc": "5分以内にクリアする"
+      },
+      "fast-3": {
+        "name": "風",
+        "desc": "3分以内にクリアする"
+      },
+      "fast-2": {
+        "name": "稲妻",
+        "desc": "2分以内にクリアする"
+      },
+      "mini-90": {
+        "name": "小さなロケット",
+        "desc": "6x6を90秒以内にクリアする"
+      },
+      "nohint-1": {
+        "name": "ひとりで",
+        "desc": "ヒントなしでパズルを1問クリアする"
+      },
+      "nohint-10": {
+        "name": "自立",
+        "desc": "ヒントなしで10問クリアする"
+      },
+      "nohint-25": {
+        "name": "純粋な知性",
+        "desc": "ヒントなしで25問クリアする"
+      },
+      "all-hints": {
+        "name": "あらゆる手を",
+        "desc": "ヒント3回をすべて使って勝利する"
+      },
+      "easy-first": {
+        "name": "やさしいハンター",
+        "desc": "やさしい難易度で勝利する"
+      },
+      "medium-first": {
+        "name": "中堅",
+        "desc": "ふつう難易度で勝利する"
+      },
+      "hard-first": {
+        "name": "難問好き",
+        "desc": "むずかしい難易度で勝利する"
+      },
+      "medium-10": {
+        "name": "ふつうの達人",
+        "desc": "ふつう難易度で10勝する"
+      },
+      "hard-10": {
+        "name": "難問の達人",
+        "desc": "むずかしい難易度で10勝する"
+      },
+      "hard-25": {
+        "name": "マスター",
+        "desc": "むずかしい難易度で25勝する"
+      },
+      "all-diff": {
+        "name": "コレクター",
+        "desc": "3つの難易度すべてで勝利する"
+      },
+      "board6": {
+        "name": "シックス",
+        "desc": "6x6の盤面で勝利する"
+      },
+      "board9": {
+        "name": "ナイナー",
+        "desc": "9x9の盤面で勝利する"
+      },
+      "board6-25": {
+        "name": "ミニエキスパート",
+        "desc": "6x6で25回勝利する"
+      },
+      "board9-25": {
+        "name": "クラシックエキスパート",
+        "desc": "9x9で25回勝利する"
+      },
+      "b-hizli": {
+        "name": "スピードバッジ",
+        "desc": "「ひらめき力」バッジを獲得する"
+      },
+      "b-kusursuz": {
+        "name": "完璧バッジ",
+        "desc": "「完璧な選択」バッジを獲得する"
+      },
+      "b-usta": {
+        "name": "マスターバッジ",
+        "desc": "「数独マスター」バッジを獲得する"
+      },
+      "b-tamam": {
+        "name": "フィニッシャー",
+        "desc": "「達成」バッジを獲得する"
+      },
+      "b-3": {
+        "name": "連続バッジ：意志",
+        "desc": "3日連続のバッジを獲得する"
+      },
+      "b-7": {
+        "name": "連続バッジ：粘り",
+        "desc": "7日連続のバッジを獲得する"
+      },
+      "b-30": {
+        "name": "連続バッジ：伝説",
+        "desc": "30日連続のバッジを獲得する"
+      },
+      "b-seven": {
+        "name": "七つのコレクション",
+        "desc": "7種類のゲームバッジを集める"
+      },
+      "first-loss": {
+        "name": "最初の教訓",
+        "desc": "初めてのゲームで負ける（誰でも通る道！）"
+      },
+      "loss-10": {
+        "name": "不屈",
+        "desc": "10回負けても諦めない"
+      },
+      "comeback": {
+        "name": "カムバック",
+        "desc": "負けた直後のゲームで勝つ"
+      },
+      "exact-100": {
+        "name": "ぎりぎり",
+        "desc": "ちょうど100点で勝利する"
+      },
+      "night": {
+        "name": "夜ふかし",
+        "desc": "00:00〜05:00 の間に勝利する"
+      },
+      "early": {
+        "name": "早起き",
+        "desc": "05:00〜08:00 の間に勝利する"
+      },
+      "weekend-5": {
+        "name": "週末の戦士",
+        "desc": "週末に5勝する"
+      },
+      "monday": {
+        "name": "月曜のやる気",
+        "desc": "月曜日に勝利する"
+      },
+      "hints-100": {
+        "name": "ガイド付きツアー",
+        "desc": "累計100回ヒントを使う"
+      }
+    }
+  },
+  "shop": {
+    "title": "ショップ",
+    "buy": "購入",
+    "intro1Prefix": "ラウンド終了時に 10 + スコア/100 の報酬も獲得できます。",
+    "intro1Suffix": "",
+    "intro2": "ショップのアイテムはギフトまたはコインで購入できます。",
+    "bought": "{{name}} を購入しました。",
+    "insufficient": "残高が足りません！",
+    "useNext": "次に使う",
+    "locked": "未解放",
+    "unlocked": "解放済み",
+    "buyNames": {
+      "freeze": "フリーズ",
+      "shield": "シールド",
+      "hint": "ヒント",
+      "mult": "黄金のサイコロ",
+      "freehint": "無料ヒント",
+      "opener": "自動オープン",
+      "gold": "ゴールドテーマ",
+      "rose": "ローズテーマ",
+      "ambientRain": "雨",
+      "ambientFire": "暖炉",
+      "ambientCafe": "カフェ",
+      "ambientStorm": "嵐",
+      "ambientOcean": "海",
+      "ambientForest": "森",
+      "ambientLibrary": "図書館",
+      "ambientSnow": "雪"
+    },
+    "items": {
+      "freeze": {
+        "name": "フリーズ（150 コイン）",
+        "desc": "連続日数を守るフリーズ2個。1日逃しても連続日数を救います。"
+      },
+      "shield": {
+        "name": "シールド（60 コイン）",
+        "desc": "シールド3個。1ラウンドでミスを+1回まで許容します（アーマー）。"
+      },
+      "hint": {
+        "name": "ヒント（40 コイン）",
+        "desc": "ヒントは何度でも購入できます。1ラウンドにヒント3回分があります。"
+      },
+      "mult": {
+        "name": "黄金のサイコロ（100 コイン）",
+        "desc": "サイコロ3個。1ラウンドのスコアが1.5倍になります。"
+      },
+      "freehint": {
+        "name": "無料ヒント（80 コイン）",
+        "desc": "無料ヒントが使い放題。スコアを失わずにヒントを使えます。"
+      },
+      "opener": {
+        "name": "自動オープン（50 コイン）",
+        "desc": "3回分。新しいゲームでマスを1つ自動で開きます。"
+      },
+      "gold": {
+        "name": "ゴールドテーマ（300 コイン）",
+        "desc": "ゴールド色のテーマが解放されます。"
+      },
+      "rose": {
+        "name": "ローズテーマ（300 コイン）",
+        "desc": "ローズ色のテーマが解放されます。"
+      },
+      "ambientRain": {
+        "name": "雨（150 コイン）",
+        "desc": "プレイ中に小さく雨の音が流れます。"
+      },
+      "ambientFire": {
+        "name": "暖炉（150 コイン）",
+        "desc": "プレイ中に小さく暖炉の音が流れます。"
+      },
+      "ambientCafe": {
+        "name": "カフェ（200 コイン）",
+        "desc": "プレイ中に小さくカフェの音が流れます。"
+      },
+      "ambientStorm": {
+        "name": "嵐（150 コイン）",
+        "desc": "プレイ中に小さく嵐の音が流れます。"
+      },
+      "ambientOcean": {
+        "name": "海（150 コイン）",
+        "desc": "プレイ中に小さく波の音が流れます。"
+      },
+      "ambientForest": {
+        "name": "森（150 コイン）",
+        "desc": "プレイ中に小さく森の音が流れます。"
+      },
+      "ambientLibrary": {
+        "name": "図書館（100 コイン）",
+        "desc": "プレイ中に小さく静かな環境音が流れます。"
+      },
+      "ambientSnow": {
+        "name": "雪（150 コイン）",
+        "desc": "プレイ中に小さく雪の音が流れます。"
+      }
+    }
+  },
+  "errors": {
+    "generic": "問題が発生しました。",
+    "notConfigured": "Firebase が設定されていません。`.env` ファイルにウェブ設定を追加してください（README 参照）。",
+    "firebaseInit": "Firebase が設定されていません。",
+    "signInCancelled": "ログインがキャンセルされました。",
+    "popupBlocked": "ポップアップがブロックされました。ブラウザで許可してから再試行してください。",
+    "domainNotAuthorized": "このアドレスは Firebase で承認されていません。Console → Authentication → Authorized domains に追加してください。",
+    "offlineSignIn": "インターネット接続がありません。オフラインではログインできませんが、プレイは可能です。",
+    "signInFailed": "Google でのログインに失敗しました。",
+    "duelNoCloud": "クラウド接続がありません。デュエルにはインターネットと Google ログインが必要です。",
+    "duelEmptyCode": "空いているルームコードが見つかりません。もう一度お試しください。",
+    "duelRoomNotFound": "ルームが見つかりません。コードを確認してください。",
+    "duelRoomUnreadable": "ルームを読み込めませんでした。",
+    "duelRoomFull": "ルームが満員です。"
   },
   "duel": {
-    "title": "デュエル",
     "createRoom": "ルームを作る",
     "joinRoom": "ルームに参加",
     "roomCode": "ルームコード",
     "waiting": "対戦相手を待っています…",
-    "startIn": "まもなく開始…",
     "round": "ラウンド",
     "you": "あなた",
     "opponent": "対戦相手",
@@ -80,45 +606,159 @@
     "leave": "ルームを退出",
     "newRoom": "新しいルーム",
     "home": "ホーム",
-    "opponentOffline": "対戦相手がオフライン",
-    "opponentPlaying": "対戦相手がプレイ中",
-    "connectionPending": "接続を待っています…",
-    "connectionError": "ルームに接続できませんでした — ネットを確認してください。",
-    "sameAccount": "このアカウントはすでにルームを作成しています。同じブラウザで2つのアカウントは使えません: 2台目の端末にはシークレットウィンドウ(または別ブラウザ)を使ってください。",
-    "random": "ランダム"
+    "opponentOffline": "対戦相手はオフライン",
+    "opponentPlaying": "対戦相手はプレイ中",
+    "connectionPending": "接続中…",
+    "connectionError": "ルームに接続できません — インターネットを確認してください。",
+    "sameAccount": "このアカウントはすでにルームを作成しています。同じブラウザで2つのアカウントは使えません。2台目の端末にはシークレットウィンドウ（または別のブラウザ）を開いてください。",
+    "random": "ランダム",
+    "noteSetup": "ルームを作ると4文字のコードが発行されます。コードを共有して、相手に入力してもらいましょう。",
+    "notePayShare": "相手にこのコードを読み取ってもらいましょう",
+    "notePremature": "相手が3回ミスしました — このラウンドはあなたのものです。",
+    "noteWalkoverYou": "相手の接続が切れました — 不戦勝です。",
+    "noteWalkoverOpp": "接続が切れました — このラウンドは相手のものになります。",
+    "note3Hata": "3回ミスしました。",
+    "noteOppFaster": "相手の方が速かったです（{{time}}）。",
+    "noteDraw": "どちらもラウンドを終えられませんでした。",
+    "noteResultYou": "パズルを解きました。このラウンドはあなたのものです。",
+    "noteResultOpp": "相手がパズルを解きました。",
+    "noteResultDraw": "引き分け",
+    "online": "オンライン",
+    "chipDone": "完了 • {{time}}",
+    "threeMistakes": "ミス3回",
+    "cells": "マス",
+    "mistakesUnit": "ミス",
+    "finishSaveError": "結果を保存できませんでした — インターネット接続を確認してください。",
+    "enterRoomCode": "ルームコードを入力してください（4文字）。",
+    "rematchSendError": "再戦リクエストを送信できませんでした。",
+    "rematchStartError": "再戦を開始できませんでした。",
+    "shareText": "FOXUDOKU デュエル！ルームコード：{{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU デュエル",
+    "signinIntro1": "同じパズルを2台の端末で解き、先に終えた方が勝ちです。3回ミスするとそのラウンドは負けです。",
+    "signinIntro2": "ラウンドが終わると再戦をリクエストできます。相手が承諾すれば、同時に新しいラウンドが始まります。",
+    "signinIntro3": "デュエルには Google でのログインが必要です（マッチング用アドレス）。",
+    "boardLabel": "盤面",
+    "join": "参加",
+    "lobbyNote": "デュエルで解いたラウンドはスコアと連続日数に加算されます。相手のミスで勝ったラウンドは「不戦勝」として記録されます（ポイントも連続日数もなし）。",
+    "roomClosed": "ルームが閉じられました",
+    "roomClosedNote": "ルームが見つからないか、作成者が閉じました。",
+    "goBack": "戻る",
+    "preparingRound": "新しいパズルを準備中 — まもなくカウントダウン…",
+    "qrAlt": "ルームの QR コード",
+    "youSuffix": "（あなた）",
+    "opponentHere": "対戦相手が来ました — まもなく開始します…",
+    "waitingShareNote": "対戦相手を待っています。ルームコードを共有し、相手に「ルームに参加」欄へ入力してもらいましょう。",
+    "mistakesLabel": "ミス：",
+    "loadingBoard": "パズルを準備中…",
+    "noteYouFaster": "あなたの方が速かったです — 相手のタイム {{time}}。",
+    "resultWin": "ラウンドを制しました！",
+    "resultLoss": "ラウンドを落としました",
+    "roundMatchScore": "ラウンド {{round}} • マッチスコア",
+    "drawCount": "{{count}} 引き分け",
+    "opponentLeft": "対戦相手が退出しました — 続けるには新しいルームを作成してください。",
+    "rematchExpired": "再戦リクエストがタイムアウトしました。",
+    "rematchWants": "再戦を希望しています！",
+    "requestUnanswered": "リクエストに応答がありませんでした。",
+    "requestAgain": "もう一度リクエスト",
+    "rematchSent": "再戦リクエストを送信しました — 承認待ちです…",
+    "cancelRequest": "リクエストを取り消す",
+    "rematchRejected": "再戦リクエストは拒否されました。"
   },
-  "stats": {
-    "title": "統計",
-    "games": "ゲーム数",
-    "wins": "勝利",
-    "losses": "敗北",
-    "bestTime": "ベストタイム",
-    "averageTime": "平均タイム",
-    "totalScore": "合計スコア",
-    "streak": "連勝",
-    "duelRecord": "デュエル成績"
-  },
-  "badges": {
-    "title": "バッジ"
-  },
-  "shop": {
-    "title": "ショップ",
-    "coins": "フォックスコイン",
-    "buy": "購入",
-    "owned": "所持"
-  },
-  "onboarding": {
-    "next": "次へ",
-    "skip": "スキップ",
-    "done": "スタート"
-  },
-  "auth": {
-    "signIn": "Googleでログイン",
-    "signOut": "ログアウト",
-    "notSignedIn": "未ログイン"
-  },
-  "errors": {
-    "generic": "何かがうまくいかなかった。",
-    "network": "インターネット接続を確認してください。"
+  "admin": {
+    "title": "管理パネル",
+    "role": "管理者",
+    "back": "戻る",
+    "refresh": "更新",
+    "load": "読み込む",
+    "exportCsv": "CSV をダウンロード",
+    "exportError": "エクスポートエラー：{{message}}",
+    "error": "エラー：{{message}}",
+    "unknownError": "不明",
+    "unnamed": "（名前なし）",
+    "noRecords": "記録がありません。",
+    "accessDenied": "アクセスが拒否されました",
+    "accessDeniedNote": "このパネルは管理者アカウントでのみアクセスできます。管理者の Google アカウント（{{email}}）でログインしている必要があります。",
+    "tab": {
+      "general": "一般",
+      "announcement": "お知らせ",
+      "player": "プレイヤー",
+      "rooms": "ルーム",
+      "features": "機能",
+      "self": "自分",
+      "leaderboard": "ランキング",
+      "log": "ログ"
+    },
+    "stats": {
+      "title": "全体統計",
+      "players": "プレイヤー",
+      "rooms": "ルーム（合計）",
+      "activeRooms": "アクティブなルーム",
+      "notePrefix": "注：プレイヤー数は Firestore の",
+      "noteSuffix": " コレクションから読み取ります。プレイヤーがメタ情報を書き込むにはログインが必要です。"
+    },
+    "announcement": {
+      "title": "お知らせを配信",
+      "note": "空のまま保存するとお知らせは削除されます。すべてのプレイヤーに表示されます。",
+      "placeholder": "お知らせのテキスト…",
+      "publish": "配信",
+      "publishing": "保存中…",
+      "clear": "クリア",
+      "saved": "保存しました。"
+    },
+    "player": {
+      "title": "プレイヤー検索",
+      "searchPlaceholder": "メール、名前、UID で検索…",
+      "empty": "記録がないか、検索結果が空です。",
+      "meta": "ゲーム：{{games}} • スコア：{{score}} • UID：{{uid}}…",
+      "detail": "詳細",
+      "ban": "ブロック",
+      "unban": "ブロック解除",
+      "notePrefix": "プレイヤー一覧は Firestore の",
+      "noteSuffix": " コレクションから読み取ります（管理者のみ）。"
+    },
+    "rooms": {
+      "title": "ライブデュエルルーム",
+      "cleanup": "24時間以上／終了したルームを削除",
+      "cleaning": "クリーンアップ中…",
+      "cleanupDone": "{{total}} 件のルームを削除しました（24時間以上前または終了済み）。",
+      "cleanupLog": "{{total}} 件のルーム",
+      "empty": "ルームがありません。",
+      "round": "ラウンド {{round}}"
+    },
+    "features": {
+      "title": "機能フラグ",
+      "note": "変更は即時に保存されます。クライアント側で読み込んで適用されます。",
+      "on": "オン",
+      "off": "オフ",
+      "labels": {
+        "duel": "デュエルモード",
+        "shop": "ショップ",
+        "stats": "統計",
+        "onboarding": "オンボーディング",
+        "maintenance": "メンテナンスモード"
+      }
+    },
+    "leaderboard": {
+      "title": "ランキング",
+      "games": "{{total}} ゲーム"
+    },
+    "log": {
+      "title": "管理者ログ"
+    },
+    "self": {
+      "title": "自分に無制限のコイン／ヒント",
+      "note": "ウォレットを最大にします（フォックスコイン 999999、ヒント 99、無料ヒント 99、すべての強化アイテムとテーマを解放）。クラウドにも同期されます。",
+      "grant": "無制限にする",
+      "current": "現在：フォックスコイン {{coins}} • ヒント {{hints}} • 無料ヒント {{freeHints}}"
+    },
+    "detail": {
+      "games": "ゲーム数：{{total}}（記録されたラウンド）",
+      "totalScore": "合計スコア：{{score}}",
+      "metaGames": "記録されたゲーム（メタ）：{{games}}",
+      "status": "状態：{{status}}",
+      "banned": "ブロック中",
+      "active": "アクティブ",
+      "close": "閉じる"
+    }
   }
 }

@@ -8,6 +8,7 @@
 import type { AuthUser } from '../store/firebase'
 import { getFirestoreDb } from '../store/firebase'
 import type { Difficulty } from '../domain/sudoku'
+import i18n from '../i18n'
 
 export type DuelStatus = 'waiting' | 'playing' | 'finished'
 
@@ -164,7 +165,7 @@ export function roundResult(room: DuelRoom): 'host' | 'guest' | 'draw' | null {
 
 async function fs() {
   const db = await getFirestoreDb()
-  if (!db) throw new Error('Bulut bağlantısı yok. Düello için internet ve Google girişi gerekir.')
+  if (!db) throw new Error(i18n.t('errors.duelNoCloud'))
   const { doc, getDoc, onSnapshot, setDoc, updateDoc, serverTimestamp, increment } = await import('firebase/firestore')
   return { db, doc, getDoc, onSnapshot, setDoc, updateDoc, serverTimestamp, increment }
 }
@@ -199,7 +200,7 @@ export async function createRoom(
     })
     return code
   }
-  throw new Error('Boş oda kodu bulunamadı, tekrar dene.')
+  throw new Error(i18n.t('errors.duelEmptyCode'))
 }
 
 export async function roomExists(code: string): Promise<boolean> {
@@ -213,18 +214,16 @@ export async function joinRoom(user: AuthUser, code: string): Promise<DuelRoom> 
   const { db, doc, getDoc, updateDoc } = await fs()
   const ref = doc(db, 'rooms', code)
   const snap = await getDoc(ref)
-  if (!snap.exists()) throw new Error('Oda bulunamadı. Kodu kontrol et.')
+  if (!snap.exists()) throw new Error(i18n.t('errors.duelRoomNotFound'))
   const room = parseRoom(snap.data(), code)
-  if (!room) throw new Error('Oda okunamadı.')
+  if (!room) throw new Error(i18n.t('errors.duelRoomUnreadable'))
   if (room.host.uid === user.uid) {
     // Tarayıcı tek bir Google oturumunu sekmeler arasında paylaşır; iki sekmede iki
     // hesap açılsa bile ikisi de son giren hesabı görür. Bu durumda misafir hiç
     // yazılmaz ve oyun asla başlamaz — sessizce beklemek yerine açıkça söylüyoruz.
-    throw new Error(
-      'Bu hesap odayı zaten kurmuş. Aynı tarayıcıda iki hesap kullanılamaz: ikinci cihaz için gizli pencere (veya başka tarayıcı) aç.',
-    )
+    throw new Error(i18n.t('duel.sameAccount'))
   }
-  if (room.guest && room.guest.uid !== user.uid) throw new Error('Oda dolu.')
+  if (room.guest && room.guest.uid !== user.uid) throw new Error(i18n.t('errors.duelRoomFull'))
   if (!room.guest) {
     await updateDoc(ref, { guest: toPlayer(user), updatedAt: Date.now() })
   }

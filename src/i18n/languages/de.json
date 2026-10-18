@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
     "offline": "Du bist offline — Punkte werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist."
   },
-  "nav": {
-    "game": "Spiel",
-    "streak": "Serie",
-    "stats": "Statistiken",
-    "settings": "Einstellungen",
-    "badges": "Abzeichen",
-    "shop": "Shop",
-    "duel": "Duell"
-  },
+  "nav": {},
   "common": {
     "back": "Zurück",
-    "cancel": "Abbrechen",
-    "save": "Speichern",
-    "delete": "Löschen",
     "loading": "Lädt…",
-    "error": "Fehler",
-    "retry": "Erneut versuchen",
-    "close": "Schließen",
     "copy": "Kopieren",
-    "copied": "Kopiert",
     "share": "Teilen",
-    "yes": "Ja",
-    "no": "Nein",
-    "ok": "OK"
+    "load": "Laden"
+  },
+  "auth": {
+    "signIn": "Mit Google anmelden",
+    "googleUser": "Google-Nutzer",
+    "defaultUser": "Benutzer"
+  },
+  "sync": {
+    "syncing": "Wird mit der Cloud synchronisiert…",
+    "done": "Synchronisierung abgeschlossen ({{uploaded}} hochgeladen, {{downloaded}} heruntergeladen).",
+    "walletMerged": "Guthaben mit der Cloud zusammengeführt",
+    "settingsAdopted": "Einstellungen aus der Cloud übernommen",
+    "backedUp": "Guthaben und Einstellungen in der Cloud gesichert.",
+    "error": "Synchronisierungsfehler.",
+    "notConfigured": "Firebase ist nicht konfiguriert. Füge deine Web-Konfiguration in die `.env`-Datei ein (siehe README).",
+    "signingIn": "Anmeldung mit Google läuft…",
+    "signInSuccess": "Anmeldung mit Google erfolgreich!",
+    "signInFailed": "Anmeldung fehlgeschlagen.",
+    "signedOut": "Abgemeldet."
+  },
+  "difficulty": {
+    "KOLAY": "Leicht",
+    "ORTA": "Mittel",
+    "ZOR": "Schwer"
+  },
+  "rating": {
+    "fast": "Schneller Denker",
+    "perfect": "Perfekte Wahl",
+    "master": "Sudoku-Meister",
+    "completed": "Abgeschlossen",
+    "failed": "Fehlgeschlagen",
+    "streak3": "3-Tage-Serie: Willenskraft",
+    "streak7": "7-Tage-Serie: Ausdauer",
+    "streak30": "30-Tage-Serie: Sudoku-Legende"
   },
   "settings": {
     "title": "EINSTELLUNGEN",
     "theme": "Thema",
     "themeMode": "Designmodus",
     "themeColor": "Themenfarbe",
-    "sound": "Sound",
+    "themeSystem": "System",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
     "vibration": "Vibration",
     "language": "Sprache",
+    "languageTitle": "SPRACHE",
+    "interfaceLanguage": "Anzeigesprache",
+    "languageNote": "Deine Auswahl wird auf diesem Gerät gespeichert. Die Standardsprache ist Türkisch.",
     "difficulty": "Schwierigkeit",
     "hardcore": "Hardcore-Modus",
     "relaxation": "Entspannungsmodus",
     "sync": "Synchronisation",
     "signIn": "Mit Google anmelden",
     "signOut": "Abmelden",
-    "syncNow": "Jetzt synchronisieren",
     "syncing": "Synchronisiert…",
-    "deleteData": "Daten löschen",
-    "deleteConfirm": "Alle deine Statistiken auf diesem Gerät werden dauerhaft gelöscht.",
-    "stats": "Statistiken anzeigen",
-    "credits": "Entworfen von Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "CLOUD & GOOGLE-KONTO",
+    "appearance": "ERSCHEINUNGSBILD",
+    "scanFromPhone": "SCANNE MIT DEINEM HANDY!",
+    "howToPlay": "WIE SPIELT MAN?",
+    "scoring": "PUNKTESYSTEM",
+    "cloudOff": "Cloud-Backup ist aus",
+    "cloudOffDesc": "Für die Anmeldung mit Google ist eine Firebase-Konfiguration nötig. Erstelle eine `.env`-Datei im Projektstamm und trage deine `VITE_FIREBASE_*`-Werte ein (Details im README).",
+    "cloudOffHint": "Du kannst auch ohne Konfiguration spielen — dein Fortschritt wird auf diesem Gerät gespeichert.",
+    "cloudActive": "Firebase-Cloud-Sync aktiv",
+    "cloudDesc": "Deine Punkte, Serie, Fuchs-Münzen, Shop-Käufe (Einfrieren, Power-ups, Themen) und Einstellungen sind mit deinem Konto verknüpft. Melde dich auf einem anderen Gerät mit Google an, und alles kommt zurück.",
+    "syncBtn": "Synchronisieren",
+    "signingIn": "Anmeldung läuft…",
+    "signInBtn": "Mit Google anmelden",
+    "backupTitle": "Sichere deinen Fortschritt in der Cloud",
+    "backupDesc": "Wenn du dich mit deinem Google-Konto anmeldest, kannst du deine Spielhistorie, Punkte, Serien, Abzeichen, Fuchs-Münzen, Shop-Käufe und Einstellungen in der Firebase-Cloud speichern. Selbst wenn du das Gerät wechselst, geht nichts verloren.",
+    "themeColorTitle": "THEMENFARBE",
+    "themeLocked": "Im Shop freischalten ({{price}} Münzen)",
+    "themeLockedNote": "Die Themen Gold und Rose werden im Shop freigeschaltet.",
+    "relaxationTitle": "Entspannungsmodus",
+    "relaxationSub": "Blendet die Zeit aus, läuft aber im Hintergrund weiter.",
+    "ambientTitle": "Umgebungsgeräusche",
+    "ambientSub": "Regen / Kamin / Café klingen beim Spielen leise im Hintergrund (mit Entspannungsmodus).",
+    "ambientVolume": "Lautstärke: {{percent}}%",
+    "hapticTitle": "Haptisches Feedback",
+    "hapticSub": "Vibration auf dem Handy, leises Klicken auf dem Mac.",
+    "hardcoreTitle": "Hardcore-Modus",
+    "hardcoreSub": "Blendet die Fehleranzahl und die Farbe fehlerhafter Zellen aus. Die 3-Fehler-Regel gilt weiterhin.",
+    "notificationsTitle": "Benachrichtigungen",
+    "notificationsSub": "Tägliche Erinnerungen kommen bald in der Web-Version. Deine Einstellung wird gespeichert.",
+    "viewStats": "STATISTIKEN ANZEIGEN",
+    "deleteProgress": "FORTSCHRITT LÖSCHEN",
+    "installTitle": "ALS APP INSTALLIEREN",
+    "installed": "FOXUDOKU ist installiert. Viel Spaß!",
+    "installDesc": "Füge FOXUDOKU zu deinem Startbildschirm hinzu: offline spielen, mit einem Tippen öffnen.",
+    "installBtn": "INSTALLIEREN",
+    "installIos": "iPhone / iPad (Safari): Teilen → Zum Home-Bildschirm.",
+    "installAndroid": "Android (Chrome): Menü → App installieren.",
+    "installMac": "Mac (Chrome/Edge): das Installationssymbol in der Adressleiste.",
+    "qrAlt": "FOXUDOKU-QR-Code",
+    "qrHeading": "Für den Moment „Oh, was spielst du denn?“",
+    "qrDesc": "Wenn jemand neben dir neugierig ist, lass die Kamera öffnen — der Fuchs ist in 2 Sekunden auf dem Handy.",
+    "htp1": "Ziffern dürfen sich in keiner Zeile, Spalte oder 3x3- bzw. 2x3-Box wiederholen.",
+    "htp2": "Du darfst pro Spiel höchstens 3 Fehler machen; beim 3. verlierst du.",
+    "htp3": "Nutze einen Hinweis, wenn du feststeckst. Du hast 3 Hinweise pro Spiel.",
+    "htp4": "Löse jeden Tag ein Rätsel, um deine Serie zu halten!",
+    "scoringWin": "Siegespunkte (Formel: Basis - Zeit - Hinweise)",
+    "scoringBase1": "Basispunkte: 6x6: Leicht (500), Mittel (1000), Schwer (1500)",
+    "scoringBase2": "9x9: Leicht (1000), Mittel (2000), Schwer (3000)",
+    "scoringTime": "Zeitabzug: -2 Punkte pro Sekunde",
+    "scoringHint": "Hinweisabzug: -15 Punkte pro Hinweis, mindestens 100",
+    "scoringLose": "Niederlagenstrafe",
+    "scoringLose1": "6x6: Leicht (-300), Mittel (-150), Schwer (-50)",
+    "scoringLose2": "9x9: Leicht (-200), Mittel (-100), Schwer (-25)",
+    "adminPanel": "Admin-Panel",
+    "copyright": "© 2026 FOXUDOKU • Alle Rechte vorbehalten",
+    "footerCloud": "Cloud-Sync aktiv",
+    "footerLocal": "Web-Version • ohne Anmeldung werden Daten in diesem Browser gespeichert",
+    "deleteTitle": "Bist du sicher?",
+    "deleteBody": "Alle deine Statistiken auf diesem Gerät (Spiele, Punkte, Serien, Abzeichen) werden dauerhaft gelöscht.",
+    "deleteBodyCloud": "Die Kopie in der Cloud ist nicht betroffen.",
+    "deleteBtn": "LÖSCHEN",
+    "cancelBtn": "ABBRECHEN",
+    "adminGateTitle": "Admin-Zugang",
+    "adminGateDesc": "Dieser Bereich ist nur für Administratoren. Gib das Admin-Passwort ein, um fortzufahren.",
+    "adminPwPlaceholder": "Passwort",
+    "adminEnter": "EINGEBEN",
+    "adminDefault": "Standardpasswort: foxu (im Code änderbar).",
+    "adminErrAccount": "Du musst dich mit dem Admin-Google-Konto anmelden.",
+    "adminErrPw": "Falsches Passwort."
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "Tippen für einen Fakt",
+    "foxInfo": "Fuchs-Fakt",
+    "foxSays": "Der Fuchs sagt",
+    "streaksTitle": "Serie",
+    "shopTitle": "Shop",
+    "myAccount": "Mein Konto",
+    "googleSignIn": "Mit Google anmelden",
+    "newGameTitle": "Neues Spiel starten",
+    "settingsTitle": "Einstellungen",
+    "mistakesProgress": "FEHLER: {{mistakes}}/{{limit}}",
+    "armorActive": "Schild aktiv",
+    "goldenDice": "Goldener Würfel",
+    "freeHint": "Gratis-Hinweis",
+    "cellAria": "Zelle {{row}}-{{col}}",
+    "kbKeyboard": "Tastatur:",
+    "kbType": "tippen",
+    "kbSelect": "auswählen",
+    "kbErase": "löschen",
+    "kbUndo": "rückgängig",
+    "kbHint": "Hinweis",
+    "duelButton": "DUELL",
+    "duelTitle": "Duell",
+    "wonTitle": "Glückwunsch, du hast gewonnen!",
+    "lostTitle": "Spiel vorbei. Du hast verloren.",
+    "timeLabel": "Zeit",
+    "scoreLabel": "Punkte",
     "newGame": "Neues Spiel",
-    "mistakes": "Fehler",
-    "time": "Zeit",
-    "hints": "Hinweise",
-    "undo": "Rückgängig",
-    "erase": "Löschen",
-    "hint": "Hinweis",
-    "won": "Gewonnen!",
-    "lost": "Verloren",
-    "score": "Punkte",
-    "duel": "DUELL"
+    "stats": "Statistiken",
+    "streak": "Serie",
+    "newBadgeTitle": "Neues Abzeichen freigeschaltet!",
+    "unlockSuccess": "Super!",
+    "allBadges": "Alle Abzeichen",
+    "copyDone": "Kopiert!",
+    "shareScore": "Punkte teilen",
+    "shareTitle": "Mein FOXUDOKU-Ergebnis",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} Punkte, Zeit {{time}}, Hinweise {{hints}}. Spiel auch mit: https://foxudoku.web.app",
+    "shareBadge": ", Abzeichen: {{badge}}"
+  },
+  "controls": {
+    "undo": "RÜCKGÄNGIG",
+    "erase": "LÖSCHEN",
+    "hint": "HINWEIS"
+  },
+  "onboarding": {
+    "step1Title": "Tippe auf das Feld, gib die Zahl ein",
+    "step1Text": "Tippe auf ein leeres Feld und wähle unten eine Ziffer. In jeder Zeile, Spalte und Box kommt jede Ziffer genau einmal vor. Mit Tastatur funktionieren auch die Tasten 1-9.",
+    "step2Title": "3 Fehler, 3 Hinweise",
+    "step2Text": "Bei 3 Fehlern ist das Spiel vorbei, aber Rückgängig ist unbegrenzt. Nutze einen Hinweis, wenn du feststeckst; jedes gelöste Rätsel bringt Münzen und Abzeichen.",
+    "step3Title": "Spiele jeden Tag, vergrößere deine Serie",
+    "step3Text": "Ein Sieg pro Tag hält deine Serie. Wenn du einen Tag verpasst, rettet ein Einfrieren sie — hol dir eins im Shop. Viel Spaß, der Fuchs ist bei dir!",
+    "back": "Zurück",
+    "next": "Weiter",
+    "skip": "Überspringen",
+    "done": "Los geht's"
+  },
+  "stats": {
+    "title": "STATISTIKEN",
+    "historyTitle": "FRÜHERE STATISTIKEN",
+    "games": "Spiele",
+    "totalScore": "Gesamtpunkte",
+    "duelRecord": "Duell-Bilanz",
+    "noGames": "Noch keine Spiele gespielt.",
+    "gamesPlayed": "{{count}} Spiele gespielt",
+    "currentStreak": "Aktuelle Serie",
+    "maxStreak": "Längste Serie",
+    "days": "{{count}} Tage",
+    "history": "Spielverlauf",
+    "duelTag": "DUELL",
+    "duelRound": "RUNDE {{round}}",
+    "points": "{{score}} Punkte",
+    "opponent": "Gegner",
+    "durationLabel": "Zeit: {{time}}",
+    "hintsLabel": "Hinweise: {{hints}}",
+    "win": "Sieg",
+    "loss": "Niederlage",
+    "draw": "Unentschieden",
+    "roundsPlayed": "{{count}} Runden gespielt",
+    "solvedWalkover": "{{solved}} durch Lösen • {{walkover}} kampflos",
+    "fastestSolve": "Schnellste Lösung: {{time}}",
+    "bestScore": "Höchste Punktzahl: {{score}}",
+    "chartTitle": "Punkte der letzten 7 Tage",
+    "today": "Heute",
+    "activity": "Aktivität",
+    "last6months": "Letzte 6 Monate: {{games}} Spiele • {{score}} Punkte",
+    "less": "Weniger",
+    "more": "Mehr",
+    "heatNoGames": "keine Spiele",
+    "heatGames": "{{games}} Spiele, {{score}} Punkte",
+    "badgesMine": "Meine Abzeichen",
+    "badgesUnlocked": "{{unlocked}}/{{total}} freigeschaltet",
+    "kindSolved": "durch Lösen gewonnen",
+    "kindOppFailed": "Gegner machte 3 Fehler",
+    "kindWalkover": "kampflos",
+    "kindLost": "du hast verloren",
+    "kindDraw": "unentschieden",
+    "resWin": "S",
+    "resLoss": "N",
+    "resDraw": "U"
+  },
+  "streak": {
+    "title": "Serien",
+    "currentStreak": "Deine aktuelle Serie",
+    "howItWorks": "Wie funktioniert die Serie?",
+    "howItWorksDetail": "Deine Serie wächst nur, wenn du an einem Tag ein Sudoku-Rätsel löst. Vergiss nicht, jeden Tag zu spielen, um deine aktuelle Serie zu halten!",
+    "days": "{{count}} Tage",
+    "coinsFreezes": "{{coins}} Münzen • {{freezes}} Einfrieren",
+    "viewStats": "STATISTIKEN ANZEIGEN"
+  },
+  "badges": {
+    "title": "Abzeichen",
+    "unlocked": "Freigeschaltet",
+    "all": "Alle",
+    "back": "Zurück",
+    "categories": {
+      "oyun": "Spielablauf",
+      "seri": "Serie",
+      "skor": "Punkte",
+      "hiz": "Tempo",
+      "ustalik": "Meisterschaft",
+      "zorluk": "Schwierigkeit",
+      "tahta": "Spielfeld",
+      "rozet": "Abzeichen",
+      "ozel": "Besonders"
+    },
+    "defs": {
+      "first-win": {
+        "name": "Aufwärmrunde",
+        "desc": "Löse dein erstes Rätsel"
+      },
+      "wins-5": {
+        "name": "Stammspieler",
+        "desc": "Löse 5 Rätsel"
+      },
+      "wins-10": {
+        "name": "Zielstrebig",
+        "desc": "Löse 10 Rätsel"
+      },
+      "wins-25": {
+        "name": "Marathonläufer",
+        "desc": "Löse 25 Rätsel"
+      },
+      "wins-50": {
+        "name": "Rennfahrer",
+        "desc": "Löse 50 Rätsel"
+      },
+      "wins-100": {
+        "name": "Sudoku-Legende",
+        "desc": "Löse 100 Rätsel"
+      },
+      "streak-2": {
+        "name": "Funke",
+        "desc": "Erreiche eine 2-Tage-Serie"
+      },
+      "streak-3": {
+        "name": "Entfacht",
+        "desc": "Erreiche eine 3-Tage-Serie"
+      },
+      "streak-7": {
+        "name": "Eine Woche",
+        "desc": "Erreiche eine 7-Tage-Serie"
+      },
+      "streak-14": {
+        "name": "Zwei Wochen",
+        "desc": "Erreiche eine 14-Tage-Serie"
+      },
+      "streak-30": {
+        "name": "Ein Monat",
+        "desc": "Erreiche eine 30-Tage-Serie"
+      },
+      "streak-100": {
+        "name": "Hundert Tage",
+        "desc": "Erreiche eine 100-Tage-Serie"
+      },
+      "total-1k": {
+        "name": "Tausender",
+        "desc": "Sammle insgesamt 1.000 Punkte"
+      },
+      "total-10k": {
+        "name": "Zehntausender",
+        "desc": "Sammle insgesamt 10.000 Punkte"
+      },
+      "total-50k": {
+        "name": "Fünfzigtausend",
+        "desc": "Sammle insgesamt 50.000 Punkte"
+      },
+      "total-100k": {
+        "name": "Hunderttausend",
+        "desc": "Sammle insgesamt 100.000 Punkte"
+      },
+      "single-2500": {
+        "name": "Höhenflug",
+        "desc": "Erziele 2.500+ in einem Spiel"
+      },
+      "single-2900": {
+        "name": "Fast perfekt",
+        "desc": "Erziele 2.900+ in einem Spiel"
+      },
+      "fast-5": {
+        "name": "Eilig",
+        "desc": "Beende in unter 5 Minuten"
+      },
+      "fast-3": {
+        "name": "Wind",
+        "desc": "Beende in unter 3 Minuten"
+      },
+      "fast-2": {
+        "name": "Blitz",
+        "desc": "Beende in unter 2 Minuten"
+      },
+      "mini-90": {
+        "name": "Mini-Rakete",
+        "desc": "Beende 6x6 in unter 90 Sekunden"
+      },
+      "nohint-1": {
+        "name": "Auf eigene Faust",
+        "desc": "Löse ein Rätsel ohne Hinweise"
+      },
+      "nohint-10": {
+        "name": "Unabhängig",
+        "desc": "Löse 10 Rätsel ohne Hinweise"
+      },
+      "nohint-25": {
+        "name": "Reiner Verstand",
+        "desc": "Löse 25 Rätsel ohne Hinweise"
+      },
+      "all-hints": {
+        "name": "Probiere jeden Weg",
+        "desc": "Gewinne mit allen drei Hinweisen"
+      },
+      "easy-first": {
+        "name": "Leicht-Jäger",
+        "desc": "Gewinne auf LEICHT"
+      },
+      "medium-first": {
+        "name": "Mittelmaß",
+        "desc": "Gewinne auf MITTEL"
+      },
+      "hard-first": {
+        "name": "Liebt Schweres",
+        "desc": "Gewinne auf SCHWER"
+      },
+      "medium-10": {
+        "name": "Mittel-Meister",
+        "desc": "Gewinne 10 MITTEL-Spiele"
+      },
+      "hard-10": {
+        "name": "Schwer-Meister",
+        "desc": "Gewinne 10 SCHWER-Spiele"
+      },
+      "hard-25": {
+        "name": "Meister",
+        "desc": "Gewinne 25 SCHWER-Spiele"
+      },
+      "all-diff": {
+        "name": "Sammler",
+        "desc": "Gewinne auf allen drei Schwierigkeitsgraden"
+      },
+      "board6": {
+        "name": "Sechser",
+        "desc": "Gewinne auf einem 6x6-Feld"
+      },
+      "board9": {
+        "name": "Neuner",
+        "desc": "Gewinne auf einem 9x9-Feld"
+      },
+      "board6-25": {
+        "name": "Mini-Experte",
+        "desc": "Gewinne 25 Mal auf 6x6"
+      },
+      "board9-25": {
+        "name": "Klassik-Experte",
+        "desc": "Gewinne 25 Mal auf 9x9"
+      },
+      "b-hizli": {
+        "name": "Tempo-Abzeichen",
+        "desc": "Verdiene das Abzeichen „Schneller Denker“"
+      },
+      "b-kusursuz": {
+        "name": "Perfekt-Abzeichen",
+        "desc": "Verdiene das Abzeichen „Perfekte Wahl“"
+      },
+      "b-usta": {
+        "name": "Meister-Abzeichen",
+        "desc": "Verdiene das Abzeichen „Sudoku-Meister“"
+      },
+      "b-tamam": {
+        "name": "Finisher",
+        "desc": "Verdiene das Abzeichen „Abgeschlossen“"
+      },
+      "b-3": {
+        "name": "Serien-Abzeichen: Wille",
+        "desc": "Verdiene das 3-Tage-Serien-Abzeichen"
+      },
+      "b-7": {
+        "name": "Serien-Abzeichen: Ausdauer",
+        "desc": "Verdiene das 7-Tage-Serien-Abzeichen"
+      },
+      "b-30": {
+        "name": "Serien-Abzeichen: Legende",
+        "desc": "Verdiene das 30-Tage-Serien-Abzeichen"
+      },
+      "b-seven": {
+        "name": "Siebener-Sammlung",
+        "desc": "Sammle 7 verschiedene Spielabzeichen"
+      },
+      "first-loss": {
+        "name": "Lektion eins",
+        "desc": "Verliere dein erstes Spiel (das passiert jedem!)"
+      },
+      "loss-10": {
+        "name": "Unbeugsam",
+        "desc": "Verliere 10 Mal, ohne aufzugeben"
+      },
+      "comeback": {
+        "name": "Comeback",
+        "desc": "Gewinne direkt nach einem verlorenen Spiel"
+      },
+      "exact-100": {
+        "name": "Knapp an der Grenze",
+        "desc": "Gewinne mit genau 100 Punkten"
+      },
+      "night": {
+        "name": "Nachteule",
+        "desc": "Gewinne zwischen 00:00–05:00"
+      },
+      "early": {
+        "name": "Früher Vogel",
+        "desc": "Gewinne zwischen 05:00–08:00"
+      },
+      "weekend-5": {
+        "name": "Wochenend-Krieger",
+        "desc": "Gewinne 5 Mal am Wochenende"
+      },
+      "monday": {
+        "name": "Montags-Motivation",
+        "desc": "Gewinne an einem Montag"
+      },
+      "hints-100": {
+        "name": "Geführte Tour",
+        "desc": "Nutze insgesamt 100 Hinweise"
+      }
+    }
+  },
+  "shop": {
+    "title": "Shop",
+    "buy": "Kaufen",
+    "intro1Prefix": "Zusätzlich verdienst du am Ende jeder Runde 10 + Punkte/100.",
+    "intro1Suffix": "",
+    "intro2": "Gegenstände können im Shop als Geschenk oder mit Münzen gekauft werden.",
+    "bought": "{{name}} gekauft.",
+    "insufficient": "Nicht genügend Guthaben!",
+    "useNext": "Nächstes verwenden",
+    "locked": "Gesperrt",
+    "unlocked": "Freigeschaltet",
+    "buyNames": {
+      "freeze": "Einfrieren",
+      "shield": "Schild",
+      "hint": "Hinweis",
+      "mult": "Goldener Würfel",
+      "freehint": "Gratis-Hinweis",
+      "opener": "Auto-Öffnen",
+      "gold": "Gold-Thema",
+      "rose": "Rosen-Thema",
+      "ambientRain": "Regen",
+      "ambientFire": "Kamin",
+      "ambientCafe": "Café",
+      "ambientStorm": "Sturm",
+      "ambientOcean": "Ozean",
+      "ambientForest": "Wald",
+      "ambientLibrary": "Bibliothek",
+      "ambientSnow": "Schnee"
+    },
+    "items": {
+      "freeze": {
+        "name": "Einfrieren (150 Münzen)",
+        "desc": "2 Einfrieren, um deine Serie zu halten. Wenn du einen Tag verpasst, rettet es die Serie."
+      },
+      "shield": {
+        "name": "Schild (60 Münzen)",
+        "desc": "3 Schilder. Erlaubt +1 Fehler pro Runde (Rüstung)."
+      },
+      "hint": {
+        "name": "Hinweis (40 Münzen)",
+        "desc": "Unbegrenzt Hinweise kaufbar. Du hast 3 Hinweise pro Runde."
+      },
+      "mult": {
+        "name": "Goldener Würfel (100 Münzen)",
+        "desc": "3 Würfel. Multipliziert die Punkte in einer Runde mit 1,5."
+      },
+      "freehint": {
+        "name": "Gratis-Hinweis (80 Münzen)",
+        "desc": "Unbegrenzt Gratis-Hinweise. Nutze einen Hinweis ohne Punktverlust."
+      },
+      "opener": {
+        "name": "Auto-Öffnen (50 Münzen)",
+        "desc": "3 Stück. Öffnet in einem neuen Spiel automatisch eine Zelle."
+      },
+      "gold": {
+        "name": "Gold-Thema (300 Münzen)",
+        "desc": "Schaltet das goldfarbene Thema frei."
+      },
+      "rose": {
+        "name": "Rosen-Thema (300 Münzen)",
+        "desc": "Schaltet das rosenfarbene Thema frei."
+      },
+      "ambientRain": {
+        "name": "Regen (150 Münzen)",
+        "desc": "Leises Regengeräusch während des Spiels."
+      },
+      "ambientFire": {
+        "name": "Kamin (150 Münzen)",
+        "desc": "Leises Kaminfeuer-Geräusch während des Spiels."
+      },
+      "ambientCafe": {
+        "name": "Café (200 Münzen)",
+        "desc": "Leises Café-Geräusch während des Spiels."
+      },
+      "ambientStorm": {
+        "name": "Sturm (150 Münzen)",
+        "desc": "Leises Sturmgeräusch während des Spiels."
+      },
+      "ambientOcean": {
+        "name": "Ozean (150 Münzen)",
+        "desc": "Leises Meeresgeräusch während des Spiels."
+      },
+      "ambientForest": {
+        "name": "Wald (150 Münzen)",
+        "desc": "Leises Waldgeräusch während des Spiels."
+      },
+      "ambientLibrary": {
+        "name": "Bibliothek (100 Münzen)",
+        "desc": "Leise Stille während des Spiels."
+      },
+      "ambientSnow": {
+        "name": "Schnee (150 Münzen)",
+        "desc": "Leises Schneegeräusch während des Spiels."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen.",
+    "notConfigured": "Firebase ist nicht konfiguriert. Füge deine Web-Konfiguration in die `.env`-Datei ein (siehe README).",
+    "firebaseInit": "Firebase ist nicht konfiguriert.",
+    "signInCancelled": "Die Anmeldung wurde abgebrochen.",
+    "popupBlocked": "Das Pop-up wurde blockiert. Erlaube es im Browser und versuche es erneut.",
+    "domainNotAuthorized": "Diese Adresse ist in Firebase nicht autorisiert. Füge sie unter Console → Authentication → Authorized domains hinzu.",
+    "offlineSignIn": "Keine Internetverbindung. Offline kannst du dich nicht anmelden; spielen ist trotzdem möglich.",
+    "signInFailed": "Die Anmeldung mit Google ist fehlgeschlagen.",
+    "duelNoCloud": "Keine Cloud-Verbindung. Für ein Duell sind Internet und Google-Anmeldung nötig.",
+    "duelEmptyCode": "Kein freier Raumcode gefunden, versuche es erneut.",
+    "duelRoomNotFound": "Raum nicht gefunden. Prüfe den Code.",
+    "duelRoomUnreadable": "Der Raum konnte nicht gelesen werden.",
+    "duelRoomFull": "Der Raum ist voll."
   },
   "duel": {
-    "title": "DUELL",
     "createRoom": "Raum erstellen",
     "joinRoom": "Raum beitreten",
     "roomCode": "Raumcode",
     "waiting": "Warte auf Gegner…",
-    "startIn": "Spiel startet…",
     "round": "Runde",
     "you": "DU",
     "opponent": "GEGNER",
@@ -83,42 +609,156 @@
     "opponentOffline": "Gegner offline",
     "opponentPlaying": "Gegner spielt",
     "connectionPending": "Verbindung wird hergestellt…",
-    "connectionError": "Verbindung zum Raum fehlgeschlagen — prüfe deine Internetverbindung.",
+    "connectionError": "Verbindung zum Raum nicht möglich — prüfe dein Internet.",
     "sameAccount": "Dieses Konto hat den Raum bereits erstellt. Zwei Konten im selben Browser sind nicht möglich: öffne für das zweite Gerät ein privates Fenster (oder einen anderen Browser).",
-    "random": "ZUFÄLLIG"
+    "random": "ZUFÄLLIG",
+    "noteSetup": "Wenn du einen Raum erstellst, bekommst du einen 4-stelligen Code; teile ihn, und der andere gibt ihn ein.",
+    "notePayShare": "Lass den Gegner diesen Code scannen",
+    "notePremature": "Dein Gegner hat 3 Fehler gemacht — die Runde gehört dir.",
+    "noteWalkoverYou": "Dein Gegner hat die Verbindung verloren — du gewinnst kampflos.",
+    "noteWalkoverOpp": "Deine Verbindung wurde getrennt — die Runde geht an den Gegner.",
+    "note3Hata": "Du hast 3 Fehler gemacht.",
+    "noteOppFaster": "Dein Gegner war schneller ({{time}}).",
+    "noteDraw": "Keiner von euch hat die Runde beendet.",
+    "noteResultYou": "Du hast das Rätsel gelöst, die Runde gehört dir.",
+    "noteResultOpp": "Dein Gegner hat das Rätsel gelöst.",
+    "noteResultDraw": "Unentschieden",
+    "online": "online",
+    "chipDone": "fertig • {{time}}",
+    "threeMistakes": "3 Fehler",
+    "cells": "Zellen",
+    "mistakesUnit": "Fehler",
+    "finishSaveError": "Ergebnis konnte nicht gespeichert werden — prüfe deine Internetverbindung.",
+    "enterRoomCode": "Gib den Raumcode ein (4 Buchstaben).",
+    "rematchSendError": "Die Revanche-Anfrage konnte nicht gesendet werden.",
+    "rematchStartError": "Die Revanche konnte nicht gestartet werden.",
+    "shareText": "FOXUDOKU-Duell! Raumcode: {{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU-Duell",
+    "signinIntro1": "Löst dasselbe Rätsel auf zwei Geräten; wer zuerst fertig ist, gewinnt. 3 Fehler und man verliert die Runde.",
+    "signinIntro2": "Wenn eine Runde endet, kannst du eine Revanche anfragen: Nimmt der andere an, startet für euch beide gleichzeitig eine neue Runde.",
+    "signinIntro3": "Für ein Duell musst du dich mit Google anmelden (Matchmaking-Adresse).",
+    "boardLabel": "FELD",
+    "join": "BEITRETEN",
+    "lobbyNote": "Runden, die du im Duell löst, zählen zu deinen Punkten und deiner Serie; Runden, die du durch Fehler deines Gegners gewinnst, werden als „kampflos“ gewertet (keine Punkte, keine Serie).",
+    "roomClosed": "Raum geschlossen",
+    "roomClosedNote": "Der Raum wurde nicht gefunden oder der Ersteller hat ihn geschlossen.",
+    "goBack": "ZURÜCK",
+    "preparingRound": "Ein neues Rätsel wird vorbereitet — der Countdown startet gleich…",
+    "qrAlt": "Raum-QR-Code",
+    "youSuffix": "(du)",
+    "opponentHere": "Der Gegner ist da — das Spiel beginnt gleich…",
+    "waitingShareNote": "Warte auf den Gegner. Teile den Raumcode, und der andere gibt ihn im Feld „Raum beitreten“ ein.",
+    "mistakesLabel": "FEHLER:",
+    "loadingBoard": "Das Rätsel wird vorbereitet…",
+    "noteYouFaster": "Du warst schneller — Gegnerzeit {{time}}.",
+    "resultWin": "DU HAST DIE RUNDE GEWONNEN!",
+    "resultLoss": "DU HAST DIE RUNDE VERLOREN",
+    "roundMatchScore": "RUNDE {{round}} • MATCH-STAND",
+    "drawCount": "{{count}} Unentschieden",
+    "opponentLeft": "Der Gegner hat den Raum verlassen — erstelle einen neuen Raum, um fortzufahren.",
+    "rematchExpired": "Die Revanche-Anfrage ist abgelaufen.",
+    "rematchWants": "möchte eine Revanche!",
+    "requestUnanswered": "Die Anfrage wurde nicht beantwortet.",
+    "requestAgain": "ERNEUT ANFRAGEN",
+    "rematchSent": "Revanche-Anfrage gesendet — warte auf Bestätigung…",
+    "cancelRequest": "ANFRAGE ZURÜCKZIEHEN",
+    "rematchRejected": "Deine Revanche-Anfrage wurde abgelehnt."
   },
-  "stats": {
-    "title": "STATISTIKEN",
-    "games": "Spiele",
-    "wins": "Siege",
-    "losses": "Niederlagen",
-    "bestTime": "Bestzeit",
-    "averageTime": "Durchschnittszeit",
-    "totalScore": "Gesamtpunkte",
-    "streak": "Serie",
-    "duelRecord": "Duell-Bilanz"
-  },
-  "badges": {
-    "title": "ABZEICHEN"
-  },
-  "shop": {
-    "title": "SHOP",
-    "coins": "Fuchs-Münzen",
-    "buy": "Kaufen",
-    "owned": "Im Besitz"
-  },
-  "onboarding": {
-    "next": "Weiter",
-    "skip": "Überspringen",
-    "done": "Los geht's"
-  },
-  "auth": {
-    "signIn": "Mit Google anmelden",
-    "signOut": "Abmelden",
-    "notSignedIn": "Nicht angemeldet"
-  },
-  "errors": {
-    "generic": "Etwas ist schiefgelaufen.",
-    "network": "Prüfe deine Internetverbindung."
+  "admin": {
+    "title": "ADMIN-PANEL",
+    "role": "ADMIN",
+    "back": "ZURÜCK",
+    "refresh": "Aktualisieren",
+    "load": "Laden",
+    "exportCsv": "CSV herunterladen",
+    "exportError": "Exportfehler: {{message}}",
+    "error": "Fehler: {{message}}",
+    "unknownError": "unbekannt",
+    "unnamed": "(unbenannt)",
+    "noRecords": "Keine Einträge.",
+    "accessDenied": "Zugriff verweigert",
+    "accessDeniedNote": "Dieses Panel ist nur mit dem Admin-Konto zugänglich. Du musst mit dem Admin-Google-Konto ({{email}}) angemeldet sein.",
+    "tab": {
+      "general": "Allgemein",
+      "announcement": "Ankündigung",
+      "player": "Spieler",
+      "rooms": "Räume",
+      "features": "Funktionen",
+      "self": "Ich selbst",
+      "leaderboard": "Rangliste",
+      "log": "Log"
+    },
+    "stats": {
+      "title": "Allgemeine Statistiken",
+      "players": "SPIELER",
+      "rooms": "RÄUME (gesamt)",
+      "activeRooms": "AKTIVE RÄUME",
+      "notePrefix": "Hinweis: Die Spielerzahl wird aus der",
+      "noteSuffix": "-Sammlung in Firestore gelesen. Spieler müssen angemeldet sein, damit ihr Meta-Dokument geschrieben wird."
+    },
+    "announcement": {
+      "title": "Ankündigung veröffentlichen",
+      "note": "Wenn du ein leeres Feld speicherst, wird die Ankündigung entfernt. Sie wird allen Spielern angezeigt.",
+      "placeholder": "Ankündigungstext…",
+      "publish": "VERÖFFENTLICHEN",
+      "publishing": "Wird gespeichert…",
+      "clear": "LEEREN",
+      "saved": "Gespeichert."
+    },
+    "player": {
+      "title": "Spielersuche",
+      "searchPlaceholder": "Nach E-Mail, Name oder UID suchen…",
+      "empty": "Keine Einträge oder leeres Suchergebnis.",
+      "meta": "Spiele: {{games}} • Punkte: {{score}} • UID: {{uid}}…",
+      "detail": "Details",
+      "ban": "Sperren",
+      "unban": "Entsperren",
+      "notePrefix": "Die Spielerliste wird aus der Firestore-",
+      "noteSuffix": "-Sammlung gelesen (nur Admin)."
+    },
+    "rooms": {
+      "title": "Live-Duellräume",
+      "cleanup": "24h+ / beendete Räume löschen",
+      "cleaning": "Wird bereinigt…",
+      "cleanupDone": "{{total}} Räume gelöscht (älter als 24 Stunden oder beendet).",
+      "cleanupLog": "{{total}} Räume",
+      "empty": "Keine Räume.",
+      "round": "RUNDE {{round}}"
+    },
+    "features": {
+      "title": "Feature-Flags",
+      "note": "Änderungen werden sofort gespeichert. Sie werden clientseitig gelesen und angewendet.",
+      "on": "EIN",
+      "off": "AUS",
+      "labels": {
+        "duel": "Duell-Modus",
+        "shop": "Shop",
+        "stats": "Statistiken",
+        "onboarding": "Onboarding",
+        "maintenance": "Wartungsmodus"
+      }
+    },
+    "leaderboard": {
+      "title": "Rangliste",
+      "games": "{{total}} Spiele"
+    },
+    "log": {
+      "title": "Admin-Log"
+    },
+    "self": {
+      "title": "Mir unbegrenzt Münzen / Hinweise geben",
+      "note": "Füllt dein Guthaben auf das Maximum auf (999999 Fuchs-Münzen, 99 Hinweise, 99 Gratis-Hinweise, alle Power-ups und Themen freigeschaltet). Wird auch in die Cloud synchronisiert.",
+      "grant": "MAXIMIEREN",
+      "current": "Aktuell: {{coins}} Fuchs-Münzen • {{hints}} Hinweise • {{freeHints}} Gratis-Hinweise"
+    },
+    "detail": {
+      "games": "Spielanzahl: {{total}} (aufgezeichnete Runden)",
+      "totalScore": "Gesamtpunktzahl: {{score}}",
+      "metaGames": "Aufgezeichnete Spiele (Meta): {{games}}",
+      "status": "Status: {{status}}",
+      "banned": "GESPERRT",
+      "active": "Aktiv",
+      "close": "SCHLIESSEN"
+    }
   }
 }

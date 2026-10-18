@@ -1,4 +1,5 @@
 import { boxDims, type SudokuCell } from '../domain/sudoku'
+import { useTranslation } from 'react-i18next'
 
 interface Props {
   board: SudokuCell[][]
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol, hideError, won, onCell }: Props) {
+  const { t } = useTranslation()
   const size = board.length
   const { boxWidth, boxHeight } = boxDims(size)
   const showError = !hideError && errorRow >= 0
@@ -46,7 +48,7 @@ export function BoardView({ board, selectedRow, selectedCol, errorRow, errorCol,
                       className={`cell deal${corner}${alt ? ' alt' : ''}${isSel ? ' selected' : ''}${isErr ? ' error-cell' : ''}`}
                       style={{ animationDelay: `${(r * size + c) * 10}ms` }}
                       onClick={() => onCell(r, c)}
-                      aria-label={`hücre ${r + 1}-${c + 1}`}
+                      aria-label={t('game.cellAria', { row: r + 1, col: c + 1 })}
                     >
                       {cell.value !== 0 && (
                         <span className={cell.isFixed ? 'v-fixed' : 'v-user'}>{cell.value}</span>

@@ -2,6 +2,7 @@
 // Gerçek güvenlik sunucu tarafında (firestore.rules -> isAdmin()); bu ekran dekoratif
 // bir şifre kapısı + "yöneticiye özel" uyarısı ile sarılmıştır.
 import { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import {
   Activity,
   ArrowLeft,
@@ -19,6 +20,7 @@ import {
   Trophy,
   Users,
 } from 'lucide-react'
+import i18n from '../i18n'
 import type { AuthUser } from '../store/firebase'
 import type { Wallet } from '../store/wallet'
 import {
@@ -47,12 +49,12 @@ import {
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
 
-const FEATURE_LABELS: Record<keyof FeatureFlags, string> = {
-  duelEnabled: 'Düello modu',
-  shopEnabled: 'Mağaza',
-  statsEnabled: 'İstatistikler',
-  onboardingEnabled: 'Karşılama (onboarding)',
-  maintenanceMode: 'Bakım modu',
+const FEATURE_LABEL_KEYS: Record<keyof FeatureFlags, string> = {
+  duelEnabled: 'admin.features.labels.duel',
+  shopEnabled: 'admin.features.labels.shop',
+  statsEnabled: 'admin.features.labels.stats',
+  onboardingEnabled: 'admin.features.labels.onboarding',
+  maintenanceMode: 'admin.features.labels.maintenance',
 }
 
 export function AdminScreen({
@@ -66,6 +68,7 @@ export function AdminScreen({
   onWallet: (w: Wallet) => void
   onNav: (n: Nav) => void
 }) {
+  const { t } = useTranslation()
   const isAdmin = isAdminUser(user)
 
   // Sekmeler
@@ -101,10 +104,10 @@ export function AdminScreen({
     try {
       if (announcement.trim()) await setAnnouncement(announcement.trim())
       else await clearAnnouncement()
-      setAnnSaved('Kaydedildi.')
+      setAnnSaved(t('admin.announcement.saved'))
       setTimeout(() => setAnnSaved(null), 2000)
     } catch (e) {
-      setAnnSaved('Hata: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+      setAnnSaved(t('admin.error', { message: e instanceof Error ? e.message : t('admin.unknownError') }))
     } finally {
       setAnnLoading(false)
     }
@@ -225,11 +228,11 @@ export function AdminScreen({
     setCleanupMsg(null)
     try {
       const n = await deleteOldRooms(24 * 60 * 60 * 1000)
-      setCleanupMsg(`${n} oda silindi (24 saatten eski veya bitmiş).`)
-      await logAdminAction('rooms_cleanup', `${n} oda`)
+      setCleanupMsg(t('admin.rooms.cleanupDone', { total: n }))
+      await logAdminAction('rooms_cleanup', t('admin.rooms.cleanupLog', { total: n }))
       void loadRooms()
     } catch (e) {
-      setCleanupMsg('Hata: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+      setCleanupMsg(t('admin.error', { message: e instanceof Error ? e.message : t('admin.unknownError') }))
     } finally {
       setCleanupLoading(false)
     }
@@ -248,7 +251,7 @@ export function AdminScreen({
       URL.revokeObjectURL(url)
       await logAdminAction('export_csv')
     } catch (e) {
-      alert('Dışa aktarma hatası: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+      alert(t('admin.exportError', { message: e instanceof Error ? e.message : t('admin.unknownError') }))
     }
   }
 
@@ -260,7 +263,7 @@ export function AdminScreen({
       setUsers((prev) => prev.map((x) => (x.uid === u.uid ? { ...x, banned: next } : x)))
       await logAdminAction(next ? 'user_ban' : 'user_unban', u.email ?? u.uid)
     } catch (e) {
-      alert('Hata: ' + (e instanceof Error ? e.message : 'bilinmeyen'))
+      alert(t('admin.error', { message: e instanceof Error ? e.message : t('admin.unknownError') }))
     }
   }
 
@@ -285,22 +288,21 @@ export function AdminScreen({
       <>
         <header className="topbar">
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <button className="icon-btn" onClick={() => onNav('settings')} title="Geri">
+            <button className="icon-btn" onClick={() => onNav('settings')} title={t('common.back')}>
               <ArrowLeft size={20} />
             </button>
-            <h1 className="page-title">YÖNETİM PANELİ</h1>
+            <h1 className="page-title">{t('admin.title')}</h1>
           </div>
         </header>
         <div className="page">
           <div className="duel-card center">
             <Shield size={42} color="var(--error)" />
-            <h3>Erişim reddedildi</h3>
+            <h3>{t('admin.accessDenied')}</h3>
             <p className="duel-note">
-              Bu panel yalnızca yönetici hesabıyla erişilebilir. Yönetici Google hesabıyla
-              ({ADMIN_EMAIL}) giriş yapmış olmalısınız.
+              {t('admin.accessDeniedNote', { email: ADMIN_EMAIL })}
             </p>
             <button className="btn" onClick={() => onNav('settings')}>
-              <ArrowLeft size={16} /> GERİ DÖN
+              <ArrowLeft size={16} /> {t('admin.back')}
             </button>
           </div>
         </div>
@@ -309,38 +311,38 @@ export function AdminScreen({
   }
 
   const tabs: { id: typeof tab; label: string; icon: React.ReactNode }[] = [
-    { id: 'genel', label: 'Genel', icon: <Activity size={14} /> },
-    { id: 'duyuru', label: 'Duyuru', icon: <Megaphone size={14} /> },
-    { id: 'oyuncu', label: 'Oyuncu', icon: <Users size={14} /> },
-    { id: 'odalar', label: 'Odalar', icon: <Swords size={14} /> },
-    { id: 'ozellik', label: 'Özellikler', icon: <Flag size={14} /> },
-    { id: 'kendim', label: 'Kendim', icon: <Coins size={14} /> },
-    { id: 'liderlik', label: 'Liderlik', icon: <Trophy size={14} /> },
-    { id: 'log', label: 'Log', icon: <Database size={14} /> },
+    { id: 'genel', label: t('admin.tab.general'), icon: <Activity size={14} /> },
+    { id: 'duyuru', label: t('admin.tab.announcement'), icon: <Megaphone size={14} /> },
+    { id: 'oyuncu', label: t('admin.tab.player'), icon: <Users size={14} /> },
+    { id: 'odalar', label: t('admin.tab.rooms'), icon: <Swords size={14} /> },
+    { id: 'ozellik', label: t('admin.tab.features'), icon: <Flag size={14} /> },
+    { id: 'kendim', label: t('admin.tab.self'), icon: <Coins size={14} /> },
+    { id: 'liderlik', label: t('admin.tab.leaderboard'), icon: <Trophy size={14} /> },
+    { id: 'log', label: t('admin.tab.log'), icon: <Database size={14} /> },
   ]
 
   return (
     <>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button className="icon-btn" onClick={() => onNav('settings')} title="Geri">
+          <button className="icon-btn" onClick={() => onNav('settings')} title={t('common.back')}>
             <ArrowLeft size={20} />
           </button>
-          <h1 className="page-title">YÖNETİM PANELİ</h1>
+          <h1 className="page-title">{t('admin.title')}</h1>
         </div>
-        <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--primary)' }}>YÖNETİCİ</div>
+        <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--primary)' }}>{t('admin.role')}</div>
       </header>
 
       <div className="page admin-page">
         <div className="admin-layout">
           <div className="admin-sidebar">
-            {tabs.map((t) => (
+            {tabs.map((tb) => (
               <button
-                key={t.id}
-                className={tab === t.id ? 'btn' : 'btn ghost'}
-                onClick={() => setTab(t.id)}
+                key={tb.id}
+                className={tab === tb.id ? 'btn' : 'btn ghost'}
+                onClick={() => setTab(tb.id)}
               >
-                {t.icon} {t.label}
+                {tb.icon} {tb.label}
               </button>
             ))}
           </div>
@@ -348,41 +350,40 @@ export function AdminScreen({
         {tab === 'genel' && (
           <div className="duel-card" >
             <h3>
-              <Activity size={18} /> Genel İstatistikler
+              <Activity size={18} /> {t('admin.stats.title')}
             </h3>
             <button className="btn ghost" onClick={() => void refreshAgg()} disabled={aggLoading}>
-              <RefreshCw size={14} /> {aggLoading ? 'Yükleniyor…' : 'Yenile'}
+              <RefreshCw size={14} /> {aggLoading ? t('common.loading') : t('admin.refresh')}
             </button>
             <button className="btn ghost" onClick={() => void exportCsv()} style={{ marginLeft: 6 }}>
-              <Download size={14} /> CSV İndir
+              <Download size={14} /> {t('admin.exportCsv')}
             </button>
             {agg ? (
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 10, marginTop: 8 }}>
                 <div className="duel-scorebox">
-                  <div className="duel-label">OYUNCU</div>
+                  <div className="duel-label">{t('admin.stats.players')}</div>
                   <div className="duel-bigscore">
                     <b>{agg.users}</b>
                   </div>
                 </div>
                 <div className="duel-scorebox">
-                  <div className="duel-label">ODA (toplam)</div>
+                  <div className="duel-label">{t('admin.stats.rooms')}</div>
                   <div className="duel-bigscore">
                     <b>{agg.rooms}</b>
                   </div>
                 </div>
                 <div className="duel-scorebox">
-                  <div className="duel-label">AKTİF ODA</div>
+                  <div className="duel-label">{t('admin.stats.activeRooms')}</div>
                   <div className="duel-bigscore">
                     <b>{agg.activeRooms}</b>
                   </div>
                 </div>
               </div>
             ) : (
-              <p className="duel-note">Yükleniyor…</p>
+              <p className="duel-note">{t('common.loading')}</p>
             )}
             <p className="duel-note" style={{ marginTop: 8 }}>
-              Not: Oyuncu sayısı Firestore'daki <code>users</code> koleksiyonundan okunur. Oyuncuların
-              meta belgesi yazması için giriş yapmış olmaları gerekir.
+              {t('admin.stats.notePrefix')} <code>users</code>{t('admin.stats.noteSuffix')}
             </p>
           </div>
         )}
@@ -390,9 +391,9 @@ export function AdminScreen({
         {tab === 'duyuru' && (
           <div className="duel-card" >
             <h3>
-              <Megaphone size={18} /> Duyuru Yayınla
+              <Megaphone size={18} /> {t('admin.announcement.title')}
             </h3>
-            <p className="duel-note">Boş bırakıp kaydedersen duyuru kaldırılır. Tüm oyunculara gösterilir.</p>
+            <p className="duel-note">{t('admin.announcement.note')}</p>
             <textarea
               value={announcement}
               onChange={(e) => setAnnouncementText(e.target.value)}
@@ -408,14 +409,14 @@ export function AdminScreen({
                 fontSize: 14,
                 resize: 'vertical',
               }}
-              placeholder="Duyuru metni…"
+              placeholder={t('admin.announcement.placeholder')}
             />
             <div className="btn-row" style={{ width: '100%', marginTop: 8 }}>
               <button className="btn" onClick={() => void saveAnn()} disabled={annLoading}>
-                <Megaphone size={16} /> {annLoading ? 'Kaydediliyor…' : 'YAYINLA'}
+                <Megaphone size={16} /> {annLoading ? t('admin.announcement.publishing') : t('admin.announcement.publish')}
               </button>
               <button className="btn ghost" onClick={() => setAnnouncementText('')}>
-                TEMİZLE
+                {t('admin.announcement.clear')}
               </button>
             </div>
             {annSaved && <p className="duel-note" style={{ color: 'var(--primary)', marginTop: 8 }}>{annSaved}</p>}
@@ -425,23 +426,23 @@ export function AdminScreen({
         {tab === 'oyuncu' && (
           <div className="duel-card" >
             <h3>
-              <Users size={18} /> Oyuncu Arama
+              <Users size={18} /> {t('admin.player.title')}
             </h3>
             <div style={{ display: 'flex', gap: 8 }}>
               <input
                 className="duel-input"
                 style={{ fontSize: 14, letterSpacing: 0, textAlign: 'left', padding: '10px 12px' }}
-                placeholder="E-posta, isim veya UID ara…"
+                placeholder={t('admin.player.searchPlaceholder')}
                 value={userQuery}
                 onChange={(e) => setUserQuery(e.target.value)}
               />
               <button className="btn ghost" onClick={() => void loadUsers()} disabled={usersLoading}>
-                <RefreshCw size={14} /> {usersLoading ? '…' : 'Yükle'}
+                <RefreshCw size={14} /> {usersLoading ? '…' : t('admin.load')}
               </button>
             </div>
             <div style={{ marginTop: 10, maxHeight: 360, overflow: 'auto' }}>
               {filteredUsers.length === 0 ? (
-                <p className="duel-note">Kayıt yok veya arama sonucu boş.</p>
+                <p className="duel-note">{t('admin.player.empty')}</p>
               ) : (
                 filteredUsers.map((u) => (
                   <div
@@ -454,10 +455,10 @@ export function AdminScreen({
                       fontSize: 12,
                     }}
                   >
-                    <div style={{ fontWeight: 800 }}>{u.displayName ?? '(isimsiz)'}</div>
+                    <div style={{ fontWeight: 800 }}>{u.displayName ?? t('admin.unnamed')}</div>
                     <div style={{ color: 'var(--on-surface-variant)' }}>{u.email ?? u.uid}</div>
                     <div style={{ color: 'var(--on-surface-variant)', marginTop: 2 }}>
-                      Oyun: {u.gameCount} • Skor: {u.totalScore} • UID: {u.uid.slice(0, 8)}…
+                      {t('admin.player.meta', { games: u.gameCount, score: u.totalScore, uid: u.uid.slice(0, 8) })}
                     </div>
                     <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
                       <button
@@ -465,14 +466,14 @@ export function AdminScreen({
                         style={{ fontSize: 11, padding: '4px 8px' }}
                         onClick={() => void openDetail(u)}
                       >
-                        Detay
+                        {t('admin.player.detail')}
                       </button>
                       <button
                         className={u.banned ? 'btn' : 'btn ghost'}
                         style={{ fontSize: 11, padding: '4px 8px', background: u.banned ? 'var(--error)' : undefined }}
                         onClick={() => void toggleBan(u)}
                       >
-                        {u.banned ? 'Engeli Kaldır' : 'Engelle'}
+                        {u.banned ? t('admin.player.unban') : t('admin.player.ban')}
                       </button>
                     </div>
                   </div>
@@ -480,7 +481,7 @@ export function AdminScreen({
               )}
             </div>
             <p className="duel-note" style={{ marginTop: 8 }}>
-              Oyuncu listesi Firestore <code>users</code> koleksiyonundan okunur (yalnızca yönetici).
+              {t('admin.player.notePrefix')} <code>users</code>{t('admin.player.noteSuffix')}
             </p>
           </div>
         )}
@@ -488,10 +489,10 @@ export function AdminScreen({
         {tab === 'odalar' && (
           <div className="duel-card" >
             <h3>
-              <Swords size={18} /> Canlı Düello Odaları
+              <Swords size={18} /> {t('admin.rooms.title')}
             </h3>
             <button className="btn ghost" onClick={() => void loadRooms()} disabled={roomsLoading}>
-              <RefreshCw size={14} /> {roomsLoading ? 'Yükleniyor…' : 'Yenile'}
+              <RefreshCw size={14} /> {roomsLoading ? t('common.loading') : t('admin.refresh')}
             </button>
             <button
               className="btn ghost"
@@ -499,12 +500,12 @@ export function AdminScreen({
               disabled={cleanupLoading}
               style={{ marginLeft: 6 }}
             >
-              <Trash2 size={14} /> {cleanupLoading ? 'Temizleniyor…' : '24s+ / bitmiş odaları sil'}
+              <Trash2 size={14} /> {cleanupLoading ? t('admin.rooms.cleaning') : t('admin.rooms.cleanup')}
             </button>
             {cleanupMsg && <p className="duel-note" style={{ marginTop: 6 }}>{cleanupMsg}</p>}
             <div style={{ marginTop: 10, maxHeight: 360, overflow: 'auto' }}>
               {rooms.length === 0 ? (
-                <p className="duel-note">Oda yok.</p>
+                <p className="duel-note">{t('admin.rooms.empty')}</p>
               ) : (
                 rooms.map((r) => (
                   <div
@@ -523,14 +524,14 @@ export function AdminScreen({
                   >
                     <div>
                       <div style={{ fontWeight: 800 }}>
-                        {r.code} • {r.status.toUpperCase()} • TUR {r.round}
+                        {r.code} • {r.status.toUpperCase()} • {t('admin.rooms.round', { round: r.round })}
                       </div>
                       <div style={{ color: 'var(--on-surface-variant)' }}>
                         {r.hostName} vs {r.guestName ?? '—'}
                       </div>
                     </div>
                     <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>
-                      {r.updatedAt ? new Date(r.updatedAt).toLocaleTimeString('tr-TR') : ''}
+                      {r.updatedAt ? new Date(r.updatedAt).toLocaleTimeString(i18n.resolvedLanguage || 'tr') : ''}
                     </div>
                   </div>
                 ))
@@ -542,9 +543,9 @@ export function AdminScreen({
         {tab === 'ozellik' && (
           <div className="duel-card" >
             <h3>
-              <Flag size={18} /> Özellik Anahtarları
+              <Flag size={18} /> {t('admin.features.title')}
             </h3>
-            <p className="duel-note">Değişiklikler anında kaydedilir. İstemci tarafında okunup uygulanır.</p>
+            <p className="duel-note">{t('admin.features.note')}</p>
             {flags ? (
               (Object.keys(flags) as (keyof FeatureFlags)[]).map((k) => (
                 <div
@@ -557,19 +558,19 @@ export function AdminScreen({
                     borderBottom: '1px solid var(--border-soft)',
                   }}
                 >
-                  <span style={{ fontWeight: 700 }}>{FEATURE_LABELS[k]}</span>
+                  <span style={{ fontWeight: 700 }}>{t(FEATURE_LABEL_KEYS[k])}</span>
                   <button
                     className={flags[k] ? 'btn' : 'btn ghost'}
                     style={{ fontSize: 12, padding: '6px 12px' }}
                     onClick={() => void toggleFlag(k)}
                     disabled={flagsLoading}
                   >
-                    {flags[k] ? 'AÇIK' : 'KAPALI'}
+                    {flags[k] ? t('admin.features.on') : t('admin.features.off')}
                   </button>
                 </div>
               ))
             ) : (
-              <p className="duel-note">Yükleniyor…</p>
+              <p className="duel-note">{t('common.loading')}</p>
             )}
           </div>
         )}
@@ -577,14 +578,14 @@ export function AdminScreen({
         {tab === 'liderlik' && (
           <div className="duel-card">
             <h3>
-              <Trophy size={18} /> Liderlik Tablosu
+              <Trophy size={18} /> {t('admin.leaderboard.title')}
             </h3>
             <button className="btn ghost" onClick={() => void loadLb()} disabled={lbLoading}>
-              <RefreshCw size={14} /> {lbLoading ? 'Yükleniyor…' : 'Yenile'}
+              <RefreshCw size={14} /> {lbLoading ? t('common.loading') : t('admin.refresh')}
             </button>
             <div style={{ marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
               {leaderboard.length === 0 ? (
-                <p className="duel-note">Kayıt yok.</p>
+                <p className="duel-note">{t('admin.noRecords')}</p>
               ) : (
                 leaderboard.map((e, i) => (
                   <div
@@ -602,12 +603,12 @@ export function AdminScreen({
                   >
                     <div>
                       <span style={{ fontWeight: 900, marginRight: 8 }}>#{i + 1}</span>
-                      <span style={{ fontWeight: 700 }}>{e.displayName ?? '(isimsiz)'}</span>
+                      <span style={{ fontWeight: 700 }}>{e.displayName ?? t('admin.unnamed')}</span>
                       <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>{e.email ?? e.uid.slice(0, 8)}</div>
                     </div>
                     <div style={{ textAlign: 'right' }}>
                       <div style={{ fontWeight: 900, color: 'var(--primary)' }}>{e.totalScore}</div>
-                      <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>{e.gameCount} oyun</div>
+                      <div style={{ color: 'var(--on-surface-variant)', fontSize: 11 }}>{t('admin.leaderboard.games', { total: e.gameCount })}</div>
                     </div>
                   </div>
                 ))
@@ -619,14 +620,14 @@ export function AdminScreen({
         {tab === 'log' && (
           <div className="duel-card">
             <h3>
-              <Database size={18} /> Admin Log
+              <Database size={18} /> {t('admin.log.title')}
             </h3>
             <button className="btn ghost" onClick={() => void loadLog()} disabled={logLoading}>
-              <RefreshCw size={14} /> {logLoading ? 'Yükleniyor…' : 'Yenile'}
+              <RefreshCw size={14} /> {logLoading ? t('common.loading') : t('admin.refresh')}
             </button>
             <div style={{ marginTop: 10, maxHeight: 420, overflow: 'auto' }}>
               {adminLog.length === 0 ? (
-                <p className="duel-note">Kayıt yok.</p>
+                <p className="duel-note">{t('admin.noRecords')}</p>
               ) : (
                 adminLog.map((l, i) => (
                   <div
@@ -642,7 +643,7 @@ export function AdminScreen({
                     <div style={{ fontWeight: 700 }}>{l.action}</div>
                     {l.detail && <div style={{ color: 'var(--on-surface-variant)' }}>{l.detail}</div>}
                     <div style={{ color: 'var(--on-surface-variant)', fontSize: 10, marginTop: 2 }}>
-                      {new Date(l.at).toLocaleString('tr-TR')}
+                      {new Date(l.at).toLocaleString(i18n.resolvedLanguage || 'tr')}
                     </div>
                   </div>
                 ))
@@ -654,15 +655,14 @@ export function AdminScreen({
         {tab === 'kendim' && (
           <div className="duel-card">
             <h3>
-              <Coins size={18} /> Kendime Sınırsız Para / İpucu
+              <Coins size={18} /> {t('admin.self.title')}
             </h3>
             <p className="duel-note">
-              Cüzdanınızı maksimum seviyeye çıkarır (999999 tilki parası, 99 ipucu, 99 bedava ipucu,
-              tüm güçlendirmeler, temalar açık). Buluta da senkronlanır.
+              {t('admin.self.note')}
             </p>
             <div className="btn-row" style={{ width: '100%', marginTop: 8 }}>
               <button className="btn" onClick={grantSelf}>
-                <Coins size={16} /> SINIRSIZ YAP
+                <Coins size={16} /> {t('admin.self.grant')}
               </button>
               <button
                 className="btn ghost"
@@ -674,25 +674,25 @@ export function AdminScreen({
               </button>
             </div>
             <div style={{ marginTop: 12, fontSize: 12, color: 'var(--on-surface-variant)' }}>
-              Mevcut: {wallet.coins} tilki parası • {wallet.hints} ipucu • {wallet.freeHints} bedava ipucu
+              {t('admin.self.current', { coins: wallet.coins, hints: wallet.hints, freeHints: wallet.freeHints })}
             </div>
           </div>
         )}
         {detailUser && (
           <div className="overlay">
             <div className="dialog">
-              <h2>{detailUser.displayName ?? '(isimsiz)'}</h2>
+              <h2>{detailUser.displayName ?? t('admin.unnamed')}</h2>
               <p style={{ color: 'var(--on-surface-variant)', fontSize: 13 }}>{detailUser.email ?? detailUser.uid}</p>
               <div style={{ marginTop: 10, fontSize: 13 }}>
-                <div>Oyun sayısı: {detailGameCount === null ? '…' : detailGameCount} (kayıtlı tur)</div>
-                <div>Toplam skor: {detailUser.totalScore}</div>
-                <div>Kayıtlı oyun (meta): {detailUser.gameCount}</div>
-                <div>Durum: {detailUser.banned ? 'ENGELLİ' : 'Aktif'}</div>
+                <div>{t('admin.detail.games', { total: detailGameCount === null ? '…' : detailGameCount })}</div>
+                <div>{t('admin.detail.totalScore', { score: detailUser.totalScore })}</div>
+                <div>{t('admin.detail.metaGames', { games: detailUser.gameCount })}</div>
+                <div>{t('admin.detail.status', { status: detailUser.banned ? t('admin.detail.banned') : t('admin.detail.active') })}</div>
               </div>
-              {detailLoading && <p className="duel-note">Yükleniyor…</p>}
+              {detailLoading && <p className="duel-note">{t('common.loading')}</p>}
               <div className="btn-row" style={{ width: '100%', marginTop: 12 }}>
                 <button className="btn ghost" onClick={() => setDetailUser(null)}>
-                  KAPAT
+                  {t('admin.detail.close')}
                 </button>
               </div>
             </div>

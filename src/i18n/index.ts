@@ -5,6 +5,7 @@ import { initReactI18next } from 'react-i18next'
 
 import tr from './tr.json'
 import en from './en.json'
+import { hasFactsFor, registerFacts } from '../store/foxFacts'
 
 // Çevirileri tembel yüklemek için: sadece tr ve en başlangıçta dahil.
 // Diğer diller gerektiğinde dinamik import ile yüklenir.
@@ -61,14 +62,28 @@ i18n.use(initReactI18next).init({
   react: { useSuspense: false },
 })
 
-// Diğer dilleri tembel yükle.
+// Diğer dilleri ve tilki bilgilerini tembel yükle.
 export async function loadLanguage(code: LangCode) {
-  if (i18n.hasResourceBundle(code, 'translation')) return
+  if (!i18n.hasResourceBundle(code, 'translation')) {
+    try {
+      const mod = await import(`./languages/${code}.json`)
+      i18n.addResourceBundle(code, 'translation', mod.default ?? mod, true, true)
+    } catch (e) {
+      console.warn('Dil yüklenemedi:', code, e)
+    }
+  }
+  await loadFacts(code)
+}
+
+async function loadFacts(code: LangCode) {
+  if (code === 'tr' || code === 'en') return // bu ikisi pakete dahil
+  if (hasFactsFor(code)) return
   try {
-    const mod = await import(`./languages/${code}.json`)
-    i18n.addResourceBundle(code, 'translation', mod.default ?? mod, true, true)
+    const mod = await import(`./facts/${code}.json`)
+    const data = (mod.default ?? mod) as { facts?: string[] }
+    if (data.facts) registerFacts(code, data.facts)
   } catch (e) {
-    console.warn('Dil yüklenemedi:', code, e)
+    console.warn('Tilki bilgileri yüklenemedi:', code, e)
   }
 }
 

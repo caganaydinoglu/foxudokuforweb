@@ -3,6 +3,8 @@ export type ThemeMode = 'SYSTEM' | 'LIGHT' | 'DARK'
 
 export interface AppSettings {
   relaxationMode: boolean
+  ambientEnabled: boolean
+  ambientVolume: number
   vibrationEnabled: boolean
   hardcoreMode: boolean
   notificationsEnabled: boolean
@@ -18,6 +20,8 @@ const THEME_MODES: ThemeMode[] = ['SYSTEM', 'LIGHT', 'DARK']
 
 export const defaultSettings: AppSettings = {
   relaxationMode: false,
+  ambientEnabled: false,
+  ambientVolume: 0.1,
   vibrationEnabled: true,
   hardcoreMode: false,
   notificationsEnabled: true,
@@ -66,6 +70,8 @@ export function parseSettings(raw: unknown): AppSettings {
   const v = (raw ?? {}) as Partial<AppSettings>
   return {
     relaxationMode: typeof v.relaxationMode === 'boolean' ? v.relaxationMode : defaultSettings.relaxationMode,
+    ambientEnabled: typeof v.ambientEnabled === 'boolean' ? v.ambientEnabled : defaultSettings.ambientEnabled,
+    ambientVolume: typeof v.ambientVolume === 'number' && v.ambientVolume >= 0 && v.ambientVolume <= 1 ? v.ambientVolume : defaultSettings.ambientVolume,
     vibrationEnabled: typeof v.vibrationEnabled === 'boolean' ? v.vibrationEnabled : defaultSettings.vibrationEnabled,
     hardcoreMode: typeof v.hardcoreMode === 'boolean' ? v.hardcoreMode : defaultSettings.hardcoreMode,
     notificationsEnabled:

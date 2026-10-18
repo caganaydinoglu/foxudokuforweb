@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
-    "offline": "오프라인 상태예요 — 점수는 이 기기에 저장되고, 인터넷 연결 시 동기화돼요."
+    "offline": "오프라인 상태예요 — 점수는 이 기기에 저장되고, 인터넷이 연결되면 동기화돼요."
   },
-  "nav": {
-    "game": "게임",
-    "streak": "연승",
-    "stats": "통계",
-    "settings": "설정",
-    "badges": "배지",
-    "shop": "상점",
-    "duel": "대결"
-  },
+  "nav": {},
   "common": {
     "back": "뒤로",
-    "cancel": "취소",
-    "save": "저장",
-    "delete": "삭제",
     "loading": "로딩 중…",
-    "error": "오류",
-    "retry": "다시 시도",
-    "close": "닫기",
     "copy": "복사",
-    "copied": "복사됨",
     "share": "공유",
-    "yes": "예",
-    "no": "아니오",
-    "ok": "확인"
+    "load": "불러오기"
+  },
+  "auth": {
+    "signIn": "Google로 로그인",
+    "googleUser": "Google 사용자",
+    "defaultUser": "사용자"
+  },
+  "sync": {
+    "syncing": "클라우드와 동기화 중…",
+    "done": "동기화 완료 (업로드 {{uploaded}}개, 다운로드 {{downloaded}}개).",
+    "walletMerged": "지갑을 클라우드와 병합했어요",
+    "settingsAdopted": "설정을 클라우드에서 가져왔어요",
+    "backedUp": "지갑과 설정을 클라우드에 백업했어요.",
+    "error": "동기화 오류.",
+    "notConfigured": "Firebase가 설정되지 않았어요. `.env` 파일에 웹 설정을 추가해 주세요 (README 참고).",
+    "signingIn": "Google로 로그인 중…",
+    "signInSuccess": "Google 로그인에 성공했어요!",
+    "signInFailed": "로그인에 실패했어요.",
+    "signedOut": "로그아웃했어요."
+  },
+  "difficulty": {
+    "KOLAY": "쉬움",
+    "ORTA": "보통",
+    "ZOR": "어려움"
+  },
+  "rating": {
+    "fast": "빠른 두뇌",
+    "perfect": "완벽한 선택",
+    "master": "스도쿠 마스터",
+    "completed": "완료",
+    "failed": "실패",
+    "streak3": "3일 연속: 의지력",
+    "streak7": "7일 연속: 끈기",
+    "streak30": "30일 연속: 스도쿠 전설"
   },
   "settings": {
     "title": "설정",
     "theme": "테마",
     "themeMode": "테마 모드",
     "themeColor": "테마 색상",
-    "sound": "소리",
+    "themeSystem": "시스템",
+    "themeLight": "라이트",
+    "themeDark": "다크",
     "vibration": "진동",
     "language": "언어",
+    "languageTitle": "언어",
+    "interfaceLanguage": "인터페이스 언어",
+    "languageNote": "선택한 언어는 이 기기에 저장돼요. 기본 언어는 터키어예요.",
     "difficulty": "난이도",
     "hardcore": "하드코어 모드",
-    "relaxation": "릴렉스 모드",
+    "relaxation": "릴랙스 모드",
     "sync": "동기화",
     "signIn": "Google로 로그인",
     "signOut": "로그아웃",
-    "syncNow": "지금 동기화",
     "syncing": "동기화 중…",
-    "deleteData": "데이터 삭제",
-    "deleteConfirm": "이 기기의 모든 통계가 영구적으로 삭제됩니다.",
-    "stats": "통계 보기",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "클라우드 & GOOGLE 계정",
+    "appearance": "화면",
+    "scanFromPhone": "휴대폰으로 스캔!",
+    "howToPlay": "플레이 방법",
+    "scoring": "점수 시스템",
+    "cloudOff": "클라우드 백업 꺼짐",
+    "cloudOffDesc": "Google 로그인에는 Firebase 설정이 필요해요. 프로젝트 루트에 `.env` 파일을 만들고 `VITE_FIREBASE_*` 값을 입력하세요 (자세한 내용은 README).",
+    "cloudOffHint": "설정이 없어도 플레이할 수 있어요 — 진행 상황은 이 기기에 저장돼요.",
+    "cloudActive": "Firebase 클라우드 동기화 활성화",
+    "cloudDesc": "점수, 연속 일수, 여우 코인, 상점 구매 내역(프리즈, 강화 아이템, 테마), 설정이 계정에 연결돼요. 다른 기기에서 Google로 로그인하면 모든 것이 복원돼요.",
+    "syncBtn": "동기화",
+    "signingIn": "로그인 중…",
+    "signInBtn": "Google로 로그인",
+    "backupTitle": "진행 상황을 클라우드에 백업",
+    "backupDesc": "Google 계정으로 로그인하면 게임 기록, 점수, 연속 일수, 배지, 여우 코인, 상점 구매 내역, 설정을 Firebase 클라우드에 저장할 수 있어요. 기기를 바꿔도 데이터가 사라지지 않아요.",
+    "themeColorTitle": "테마 색상",
+    "themeLocked": "상점에서 해금 ({{price}} 코인)",
+    "themeLockedNote": "골드와 로즈 테마는 상점에서 해금돼요.",
+    "relaxationTitle": "릴랙스 모드",
+    "relaxationSub": "타이머를 숨기지만 백그라운드에서 계속 측정해요.",
+    "ambientTitle": "환경음",
+    "ambientSub": "게임 중에 비 / 벽난로 / 카페 소리를 작게 재생해요 (릴랙스 모드와 함께).",
+    "ambientVolume": "볼륨: {{percent}}%",
+    "hapticTitle": "햅틱 피드백",
+    "hapticSub": "모바일에서는 진동, Mac에서는 가벼운 클릭 소리가 나요.",
+    "hardcoreTitle": "하드코어 모드",
+    "hardcoreSub": "실수 횟수와 잘못된 칸의 색을 숨겨요. 3회 실수 규칙은 그대로 적용돼요.",
+    "notificationsTitle": "알림",
+    "notificationsSub": "웹 버전의 매일 알림은 곧 제공될 예정이에요. 설정은 저장돼요.",
+    "viewStats": "통계 보기",
+    "deleteProgress": "진행 상황 삭제",
+    "installTitle": "앱으로 설치",
+    "installed": "FOXUDOKU가 설치됐어요. 즐겁게 플레이하세요!",
+    "installDesc": "FOXUDOKU를 홈 화면에 추가하세요: 오프라인 플레이, 한 번의 탭으로 실행.",
+    "installBtn": "설치",
+    "installIos": "iPhone / iPad (Safari): 공유 → 홈 화면에 추가.",
+    "installAndroid": "Android (Chrome): 메뉴 → 앱 설치.",
+    "installMac": "Mac (Chrome/Edge): 주소 표시줄의 설치 아이콘.",
+    "qrAlt": "FOXUDOKU QR 코드",
+    "qrHeading": "“그거 뭐 하는 거야?” 하는 순간을 위해.",
+    "qrDesc": "옆에 있는 사람이 궁금해하면 카메라를 열게 해주세요 — 2초면 여우가 그 사람 휴대폰에 나타나요.",
+    "htp1": "모든 행, 열, 3x3 또는 2x3 박스에서 숫자는 중복될 수 없어요.",
+    "htp2": "한 게임에서 실수는 최대 3번까지 가능하고, 3번째 실수에 게임에서 지게 돼요.",
+    "htp3": "막힐 때는 힌트를 사용할 수 있어요. 한 게임에 힌트 3번이 주어져요.",
+    "htp4": "연속 일수를 유지하려면 매일 퍼즐을 하나씩 완성하세요!",
+    "scoringWin": "승리 점수 (공식: 기본 - 시간 - 힌트)",
+    "scoringBase1": "기본 점수: 6x6: 쉬움 (500), 보통 (1000), 어려움 (1500)",
+    "scoringBase2": "9x9: 쉬움 (1000), 보통 (2000), 어려움 (3000)",
+    "scoringTime": "시간 감점: 1초마다 -2점",
+    "scoringHint": "힌트 감점: 힌트마다 -15점, 최소 100",
+    "scoringLose": "패배 페널티",
+    "scoringLose1": "6x6: 쉬움 (-300), 보통 (-150), 어려움 (-50)",
+    "scoringLose2": "9x9: 쉬움 (-200), 보통 (-100), 어려움 (-25)",
+    "adminPanel": "관리자 패널",
+    "copyright": "© 2026 FOXUDOKU • 모든 권리 보유",
+    "footerCloud": "클라우드 동기화 켜짐",
+    "footerLocal": "웹 버전 • 로그인하지 않으면 데이터가 이 브라우저에 저장돼요",
+    "deleteTitle": "정말 삭제할까요?",
+    "deleteBody": "이 기기의 모든 통계(게임, 점수, 연속 일수, 배지)가 영구적으로 삭제돼요.",
+    "deleteBodyCloud": "클라우드의 사본은 영향을 받지 않아요.",
+    "deleteBtn": "삭제",
+    "cancelBtn": "취소",
+    "adminGateTitle": "관리자 게이트",
+    "adminGateDesc": "이 영역은 관리자 전용이에요. 계속하려면 관리자 비밀번호를 입력하세요.",
+    "adminPwPlaceholder": "비밀번호",
+    "adminEnter": "입장",
+    "adminDefault": "기본 비밀번호: foxu (코드에서 변경 가능).",
+    "adminErrAccount": "관리자 Google 계정으로 로그인해야 해요.",
+    "adminErrPw": "비밀번호가 틀렸어요."
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "탭해서 정보 보기",
+    "foxInfo": "여우 정보",
+    "foxSays": "여우의 한마디",
+    "streaksTitle": "연속 일수",
+    "shopTitle": "상점",
+    "myAccount": "내 계정",
+    "googleSignIn": "Google로 로그인",
+    "newGameTitle": "새 게임 시작",
+    "settingsTitle": "설정",
+    "mistakesProgress": "실수: {{mistakes}}/{{limit}}",
+    "armorActive": "방어막 활성화",
+    "goldenDice": "황금 주사위",
+    "freeHint": "무료 힌트",
+    "cellAria": "칸 {{row}}-{{col}}",
+    "kbKeyboard": "키보드:",
+    "kbType": "입력",
+    "kbSelect": "선택",
+    "kbErase": "지우기",
+    "kbUndo": "되돌리기",
+    "kbHint": "힌트",
+    "duelButton": "대결",
+    "duelTitle": "대결",
+    "wonTitle": "축하해요, 이겼어요!",
+    "lostTitle": "게임 끝. 패배했어요.",
+    "timeLabel": "시간",
+    "scoreLabel": "점수",
     "newGame": "새 게임",
-    "mistakes": "실수",
-    "time": "시간",
-    "hints": "힌트",
+    "stats": "통계",
+    "streak": "연속 일수",
+    "newBadgeTitle": "새 배지 획득!",
+    "unlockSuccess": "멋져요!",
+    "allBadges": "모든 배지",
+    "copyDone": "복사했어요!",
+    "shareScore": "점수 공유",
+    "shareTitle": "내 FOXUDOKU 점수",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}}점, 시간 {{time}}, 힌트 {{hints}}. 너도 해봐: https://foxudoku.web.app",
+    "shareBadge": ", 배지: {{badge}}"
+  },
+  "controls": {
     "undo": "되돌리기",
     "erase": "지우기",
-    "hint": "힌트",
-    "won": "승리!",
-    "lost": "패배",
-    "score": "점수",
-    "duel": "대결"
+    "hint": "힌트"
+  },
+  "onboarding": {
+    "step1Title": "보드를 탭하고 숫자를 입력하세요",
+    "step1Text": "빈 칸을 탭하고 아래에서 숫자를 고르세요. 각 행, 열, 박스에 숫자는 한 번씩만 들어가요. 키보드가 있다면 1-9 키도 사용할 수 있어요.",
+    "step2Title": "실수 3번, 힌트 3번",
+    "step2Text": "3번 틀리면 게임이 끝나지만 되돌리기는 무제한이에요. 막히면 힌트를 쓰세요. 완성할 때마다 코인과 배지를 받아요.",
+    "step3Title": "매일 플레이하고 연속 일수를 늘리세요",
+    "step3Text": "하루에 한 번 이기면 연속 일수가 이어져요. 하루를 놓치면 프리즈가 구해줘요 — 상점에서 꼭 사두세요. 즐겁게 플레이하세요, 여우가 함께해요!",
+    "back": "뒤로",
+    "next": "다음",
+    "skip": "건너뛰기",
+    "done": "플레이 시작"
+  },
+  "stats": {
+    "title": "통계",
+    "historyTitle": "지난 통계",
+    "games": "게임",
+    "totalScore": "총 점수",
+    "duelRecord": "대결 전적",
+    "noGames": "아직 플레이한 게임이 없어요.",
+    "gamesPlayed": "{{count}}게임 플레이",
+    "currentStreak": "현재 연속 일수",
+    "maxStreak": "최장 연속 일수",
+    "days": "{{count}}일",
+    "history": "게임 기록",
+    "duelTag": "대결",
+    "duelRound": "라운드 {{round}}",
+    "points": "{{score}}점",
+    "opponent": "상대",
+    "durationLabel": "시간: {{time}}",
+    "hintsLabel": "힌트: {{hints}}",
+    "win": "승리",
+    "loss": "패배",
+    "draw": "무승부",
+    "roundsPlayed": "{{count}}라운드 플레이",
+    "solvedWalkover": "직접 해결 {{solved}}회 • 부전승 {{walkover}}회",
+    "fastestSolve": "최고 속도: {{time}}",
+    "bestScore": "최고 점수: {{score}}",
+    "chartTitle": "최근 7일 점수",
+    "today": "오늘",
+    "activity": "활동",
+    "last6months": "최근 6개월: {{games}}게임 • {{score}}점",
+    "less": "적음",
+    "more": "많음",
+    "heatNoGames": "플레이 없음",
+    "heatGames": "{{games}}게임, {{score}}점",
+    "badgesMine": "내 배지",
+    "badgesUnlocked": "{{unlocked}}/{{total}} 획득",
+    "kindSolved": "직접 해결해서 승리",
+    "kindOppFailed": "상대가 3번 실수",
+    "kindWalkover": "부전승",
+    "kindLost": "패배",
+    "kindDraw": "무승부",
+    "resWin": "승",
+    "resLoss": "패",
+    "resDraw": "무"
+  },
+  "streak": {
+    "title": "연속 일수",
+    "currentStreak": "현재 연속 일수",
+    "howItWorks": "연속 일수는 어떻게 되나요?",
+    "howItWorksDetail": "그날 스도쿠 퍼즐을 완성했을 때만 연속 일수가 늘어나요. 현재 연속 일수를 잃지 않으려면 매일 플레이하는 걸 잊지 마세요!",
+    "days": "{{count}}일",
+    "coinsFreezes": "{{coins}} 코인 • 프리즈 {{freezes}}개",
+    "viewStats": "통계 보기"
+  },
+  "badges": {
+    "title": "배지",
+    "unlocked": "획득함",
+    "all": "전체",
+    "back": "뒤로",
+    "categories": {
+      "oyun": "플레이",
+      "seri": "연속 일수",
+      "skor": "점수",
+      "hiz": "속도",
+      "ustalik": "숙련",
+      "zorluk": "난이도",
+      "tahta": "보드",
+      "rozet": "배지",
+      "ozel": "특별"
+    },
+    "defs": {
+      "first-win": {
+        "name": "워밍업",
+        "desc": "첫 퍼즐을 완성하세요"
+      },
+      "wins-5": {
+        "name": "꾸준한 플레이어",
+        "desc": "퍼즐 5개 완성"
+      },
+      "wins-10": {
+        "name": "의지가 강한 사람",
+        "desc": "퍼즐 10개 완성"
+      },
+      "wins-25": {
+        "name": "마라토너",
+        "desc": "퍼즐 25개 완성"
+      },
+      "wins-50": {
+        "name": "레이서",
+        "desc": "퍼즐 50개 완성"
+      },
+      "wins-100": {
+        "name": "스도쿠 전설",
+        "desc": "퍼즐 100개 완성"
+      },
+      "streak-2": {
+        "name": "불씨",
+        "desc": "2일 연속 달성"
+      },
+      "streak-3": {
+        "name": "타오르기 시작",
+        "desc": "3일 연속 달성"
+      },
+      "streak-7": {
+        "name": "일주일",
+        "desc": "7일 연속 달성"
+      },
+      "streak-14": {
+        "name": "2주일",
+        "desc": "14일 연속 달성"
+      },
+      "streak-30": {
+        "name": "한 달",
+        "desc": "30일 연속 달성"
+      },
+      "streak-100": {
+        "name": "백일",
+        "desc": "100일 연속 달성"
+      },
+      "total-1k": {
+        "name": "천 점",
+        "desc": "누적 1,000점 획득"
+      },
+      "total-10k": {
+        "name": "만 점",
+        "desc": "누적 10,000점 획득"
+      },
+      "total-50k": {
+        "name": "오만 점",
+        "desc": "누적 50,000점 획득"
+      },
+      "total-100k": {
+        "name": "십만 점",
+        "desc": "누적 100,000점 획득"
+      },
+      "single-2500": {
+        "name": "높은 비행",
+        "desc": "한 게임에서 2,500점 이상 획득"
+      },
+      "single-2900": {
+        "name": "거의 완벽",
+        "desc": "한 게임에서 2,900점 이상 획득"
+      },
+      "fast-5": {
+        "name": "성급한 사람",
+        "desc": "5분 이내에 완성"
+      },
+      "fast-3": {
+        "name": "바람",
+        "desc": "3분 이내에 완성"
+      },
+      "fast-2": {
+        "name": "번개",
+        "desc": "2분 이내에 완성"
+      },
+      "mini-90": {
+        "name": "꼬마 로켓",
+        "desc": "6x6을 90초 이내에 완성"
+      },
+      "nohint-1": {
+        "name": "혼자서",
+        "desc": "힌트 없이 퍼즐 하나 완성"
+      },
+      "nohint-10": {
+        "name": "자립",
+        "desc": "힌트 없이 퍼즐 10개 완성"
+      },
+      "nohint-25": {
+        "name": "순수한 지성",
+        "desc": "힌트 없이 퍼즐 25개 완성"
+      },
+      "all-hints": {
+        "name": "모든 방법을",
+        "desc": "힌트 3개를 모두 쓰고 승리"
+      },
+      "easy-first": {
+        "name": "쉬움 사냥꾼",
+        "desc": "쉬움 난이도에서 승리"
+      },
+      "medium-first": {
+        "name": "중간 지킴이",
+        "desc": "보통 난이도에서 승리"
+      },
+      "hard-first": {
+        "name": "어려움을 즐기는 사람",
+        "desc": "어려움 난이도에서 승리"
+      },
+      "medium-10": {
+        "name": "보통의 달인",
+        "desc": "보통 난이도에서 10승"
+      },
+      "hard-10": {
+        "name": "어려움의 달인",
+        "desc": "어려움 난이도에서 10승"
+      },
+      "hard-25": {
+        "name": "마스터",
+        "desc": "어려움 난이도에서 25승"
+      },
+      "all-diff": {
+        "name": "수집가",
+        "desc": "세 난이도 모두에서 승리"
+      },
+      "board6": {
+        "name": "식서",
+        "desc": "6x6 보드에서 승리"
+      },
+      "board9": {
+        "name": "나이너",
+        "desc": "9x9 보드에서 승리"
+      },
+      "board6-25": {
+        "name": "미니 전문가",
+        "desc": "6x6에서 25회 승리"
+      },
+      "board9-25": {
+        "name": "클래식 전문가",
+        "desc": "9x9에서 25회 승리"
+      },
+      "b-hizli": {
+        "name": "속도 배지",
+        "desc": "“빠른 두뇌” 배지 획득"
+      },
+      "b-kusursuz": {
+        "name": "완벽 배지",
+        "desc": "“완벽한 선택” 배지 획득"
+      },
+      "b-usta": {
+        "name": "마스터 배지",
+        "desc": "“스도쿠 마스터” 배지 획득"
+      },
+      "b-tamam": {
+        "name": "피니셔",
+        "desc": "“완료” 배지 획득"
+      },
+      "b-3": {
+        "name": "연속 배지: 의지",
+        "desc": "3일 연속 배지 획득"
+      },
+      "b-7": {
+        "name": "연속 배지: 끈기",
+        "desc": "7일 연속 배지 획득"
+      },
+      "b-30": {
+        "name": "연속 배지: 전설",
+        "desc": "30일 연속 배지 획득"
+      },
+      "b-seven": {
+        "name": "일곱 개 컬렉션",
+        "desc": "서로 다른 게임 배지 7개 모으기"
+      },
+      "first-loss": {
+        "name": "첫 번째 교훈",
+        "desc": "첫 게임에서 패배하기 (누구나 그래요!)"
+      },
+      "loss-10": {
+        "name": "불굴",
+        "desc": "10번 지고도 포기하지 않기"
+      },
+      "comeback": {
+        "name": "컴백",
+        "desc": "진 게임 바로 다음에 승리"
+      },
+      "exact-100": {
+        "name": "아슬아슬",
+        "desc": "정확히 100점으로 승리"
+      },
+      "night": {
+        "name": "올빼미",
+        "desc": "00:00–05:00 사이에 승리"
+      },
+      "early": {
+        "name": "얼리버드",
+        "desc": "05:00–08:00 사이에 승리"
+      },
+      "weekend-5": {
+        "name": "주말 전사",
+        "desc": "주말에 5승"
+      },
+      "monday": {
+        "name": "월요일 의욕",
+        "desc": "월요일에 승리"
+      },
+      "hints-100": {
+        "name": "가이드 투어",
+        "desc": "누적 힌트 100번 사용"
+      }
+    }
+  },
+  "shop": {
+    "title": "상점",
+    "buy": "구매",
+    "intro1Prefix": "매 라운드가 끝날 때 10 + 점수/100을 추가로 받아요.",
+    "intro1Suffix": "",
+    "intro2": "상점의 아이템은 선물 또는 코인으로 구매할 수 있어요.",
+    "bought": "{{name}} 구매 완료.",
+    "insufficient": "잔액이 부족해요!",
+    "useNext": "다음에 사용",
+    "locked": "미해금",
+    "unlocked": "해금됨",
+    "buyNames": {
+      "freeze": "프리즈",
+      "shield": "실드",
+      "hint": "힌트",
+      "mult": "황금 주사위",
+      "freehint": "무료 힌트",
+      "opener": "자동 열기",
+      "gold": "골드 테마",
+      "rose": "로즈 테마",
+      "ambientRain": "비",
+      "ambientFire": "벽난로",
+      "ambientCafe": "카페",
+      "ambientStorm": "폭풍",
+      "ambientOcean": "바다",
+      "ambientForest": "숲",
+      "ambientLibrary": "도서관",
+      "ambientSnow": "눈"
+    },
+    "items": {
+      "freeze": {
+        "name": "프리즈 (150 코인)",
+        "desc": "연속 일수를 지켜주는 프리즈 2개. 하루를 놓치면 연속 일수를 구해줘요."
+      },
+      "shield": {
+        "name": "실드 (60 코인)",
+        "desc": "실드 3개. 한 라운드에 실수 +1회를 허용해요 (방어막)."
+      },
+      "hint": {
+        "name": "힌트 (40 코인)",
+        "desc": "힌트를 무제한으로 구매할 수 있어요. 한 라운드에 힌트 3번이 주어져요."
+      },
+      "mult": {
+        "name": "황금 주사위 (100 코인)",
+        "desc": "주사위 3개. 한 라운드 동안 점수가 1.5배가 돼요."
+      },
+      "freehint": {
+        "name": "무료 힌트 (80 코인)",
+        "desc": "무료 힌트를 무제한으로. 점수 손실 없이 힌트를 쓸 수 있어요."
+      },
+      "opener": {
+        "name": "자동 열기 (50 코인)",
+        "desc": "3회. 새 게임에서 칸 하나를 자동으로 열어줘요."
+      },
+      "gold": {
+        "name": "골드 테마 (300 코인)",
+        "desc": "골드 색상 테마가 해금돼요."
+      },
+      "rose": {
+        "name": "로즈 테마 (300 코인)",
+        "desc": "로즈 색상 테마가 해금돼요."
+      },
+      "ambientRain": {
+        "name": "비 (150 코인)",
+        "desc": "게임 중에 비 소리를 작게 재생해요."
+      },
+      "ambientFire": {
+        "name": "벽난로 (150 코인)",
+        "desc": "게임 중에 벽난로 소리를 작게 재생해요."
+      },
+      "ambientCafe": {
+        "name": "카페 (200 코인)",
+        "desc": "게임 중에 카페 소리를 작게 재생해요."
+      },
+      "ambientStorm": {
+        "name": "폭풍 (150 코인)",
+        "desc": "게임 중에 폭풍 소리를 작게 재생해요."
+      },
+      "ambientOcean": {
+        "name": "바다 (150 코인)",
+        "desc": "게임 중에 파도 소리를 작게 재생해요."
+      },
+      "ambientForest": {
+        "name": "숲 (150 코인)",
+        "desc": "게임 중에 숲 소리를 작게 재생해요."
+      },
+      "ambientLibrary": {
+        "name": "도서관 (100 코인)",
+        "desc": "게임 중에 조용한 환경음을 작게 재생해요."
+      },
+      "ambientSnow": {
+        "name": "눈 (150 코인)",
+        "desc": "게임 중에 눈 내리는 소리를 작게 재생해요."
+      }
+    }
+  },
+  "errors": {
+    "generic": "문제가 발생했어요.",
+    "notConfigured": "Firebase가 설정되지 않았어요. `.env` 파일에 웹 설정을 추가해 주세요 (README 참고).",
+    "firebaseInit": "Firebase가 설정되지 않았어요.",
+    "signInCancelled": "로그인이 취소됐어요.",
+    "popupBlocked": "팝업이 차단됐어요. 브라우저에서 허용한 뒤 다시 시도해 주세요.",
+    "domainNotAuthorized": "이 주소는 Firebase에서 승인되지 않았어요. Console → Authentication → Authorized domains에 추가하세요.",
+    "offlineSignIn": "인터넷 연결이 없어요. 오프라인에서는 로그인할 수 없지만 플레이는 가능해요.",
+    "signInFailed": "Google 로그인에 실패했어요.",
+    "duelNoCloud": "클라우드 연결이 없어요. 대결에는 인터넷과 Google 로그인이 필요해요.",
+    "duelEmptyCode": "비어 있는 방 코드를 찾지 못했어요. 다시 시도해 주세요.",
+    "duelRoomNotFound": "방을 찾을 수 없어요. 코드를 확인해 주세요.",
+    "duelRoomUnreadable": "방을 읽을 수 없어요.",
+    "duelRoomFull": "방이 가득 찼어요."
   },
   "duel": {
-    "title": "대결",
     "createRoom": "방 만들기",
     "joinRoom": "방 참가",
     "roomCode": "방 코드",
-    "waiting": "상대 기다리는 중…",
-    "startIn": "게임 시작 중…",
+    "waiting": "상대를 기다리는 중…",
     "round": "라운드",
     "you": "나",
     "opponent": "상대",
@@ -82,43 +608,157 @@
     "home": "홈",
     "opponentOffline": "상대 오프라인",
     "opponentPlaying": "상대 플레이 중",
-    "connectionPending": "연결 대기 중…",
+    "connectionPending": "연결 중…",
     "connectionError": "방에 연결할 수 없어요 — 인터넷을 확인해 주세요.",
-    "sameAccount": "이 계정은 이미 방을 만들었어요. 같은 브라우저에서 두 계정은 사용할 수 없어요: 두 번째 기기를 위해 시크릿 창(또는 다른 브라우저)을 열어주세요.",
-    "random": "랜덤"
+    "sameAccount": "이 계정은 이미 방을 만들었어요. 같은 브라우저에서 두 계정을 쓸 수 없어요: 두 번째 기기에서는 시크릿 창(또는 다른 브라우저)을 열어 주세요.",
+    "random": "랜덤",
+    "noteSetup": "방을 만들면 4글자 코드가 생겨요. 코드를 공유하고 상대가 입력하게 하세요.",
+    "notePayShare": "상대가 이 코드를 스캔하게 하세요",
+    "notePremature": "상대가 3번 실수했어요 — 이번 라운드는 당신 것이에요.",
+    "noteWalkoverYou": "상대 연결이 끊겼어요 — 부전승으로 이겼어요.",
+    "noteWalkoverOpp": "연결이 끊겼어요 — 이번 라운드는 상대에게 돌아가요.",
+    "note3Hata": "3번 실수했어요.",
+    "noteOppFaster": "상대가 더 빨랐어요 ({{time}}).",
+    "noteDraw": "둘 다 라운드를 끝내지 못했어요.",
+    "noteResultYou": "퍼즐을 풀었어요. 이번 라운드는 당신 것이에요.",
+    "noteResultOpp": "상대가 퍼즐을 풀었어요.",
+    "noteResultDraw": "무승부",
+    "online": "온라인",
+    "chipDone": "완료 • {{time}}",
+    "threeMistakes": "실수 3번",
+    "cells": "칸",
+    "mistakesUnit": "실수",
+    "finishSaveError": "결과를 저장하지 못했어요 — 인터넷 연결을 확인해 주세요.",
+    "enterRoomCode": "방 코드를 입력하세요 (4글자).",
+    "rematchSendError": "재대결 요청을 보내지 못했어요.",
+    "rematchStartError": "재대결을 시작하지 못했어요.",
+    "shareText": "FOXUDOKU 대결! 방 코드: {{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU 대결",
+    "signinIntro1": "같은 퍼즐을 두 기기에서 풀고, 먼저 끝낸 사람이 이겨요. 3번 실수하면 그 라운드를 잃어요.",
+    "signinIntro2": "라운드가 끝나면 재대결을 요청할 수 있어요. 상대가 수락하면 두 사람에게 동시에 새 라운드가 시작돼요.",
+    "signinIntro3": "대결을 하려면 Google 로그인이 필요해요 (매칭용 주소).",
+    "boardLabel": "보드",
+    "join": "참가",
+    "lobbyNote": "대결에서 직접 푼 라운드는 점수와 연속 일수에 반영되고, 상대의 실수로 이긴 라운드는 “부전승”으로 기록돼요 (점수와 연속 일수 없음).",
+    "roomClosed": "방이 닫혔어요",
+    "roomClosedNote": "방을 찾을 수 없거나 방장이 방을 닫았어요.",
+    "goBack": "돌아가기",
+    "preparingRound": "새 퍼즐을 준비 중 — 곧 카운트다운이 시작돼요…",
+    "qrAlt": "방 QR 코드",
+    "youSuffix": "(나)",
+    "opponentHere": "상대가 도착했어요 — 곧 게임이 시작돼요…",
+    "waitingShareNote": "상대를 기다리는 중이에요. 방 코드를 공유하고 상대가 “방 참가”에 입력하게 하세요.",
+    "mistakesLabel": "실수:",
+    "loadingBoard": "퍼즐을 준비 중…",
+    "noteYouFaster": "당신이 더 빨랐어요 — 상대 시간 {{time}}.",
+    "resultWin": "라운드를 이겼어요!",
+    "resultLoss": "라운드를 잃었어요",
+    "roundMatchScore": "라운드 {{round}} • 매치 스코어",
+    "drawCount": "{{count}}회 무승부",
+    "opponentLeft": "상대가 나갔어요 — 계속하려면 새 방을 만드세요.",
+    "rematchExpired": "재대결 요청이 시간 초과됐어요.",
+    "rematchWants": "재대결을 원해요!",
+    "requestUnanswered": "요청에 응답이 없었어요.",
+    "requestAgain": "다시 요청",
+    "rematchSent": "재대결 요청을 보냈어요 — 승인 대기 중…",
+    "cancelRequest": "요청 취소",
+    "rematchRejected": "재대결 요청이 거절됐어요."
   },
-  "stats": {
-    "title": "통계",
-    "games": "게임 수",
-    "wins": "승리",
-    "losses": "패배",
-    "bestTime": "최고 기록",
-    "averageTime": "평균 시간",
-    "totalScore": "총 점수",
-    "streak": "연승",
-    "duelRecord": "대결 전적"
-  },
-  "badges": {
-    "title": "배지"
-  },
-  "shop": {
-    "title": "상점",
-    "coins": "여우 코인",
-    "buy": "구매",
-    "owned": "보유"
-  },
-  "onboarding": {
-    "next": "다음",
-    "skip": "건너뛰기",
-    "done": "시작"
-  },
-  "auth": {
-    "signIn": "Google로 로그인",
-    "signOut": "로그아웃",
-    "notSignedIn": "로그인되지 않음"
-  },
-  "errors": {
-    "generic": "문제가 발생했어요.",
-    "network": "인터넷 연결을 확인해 주세요."
+  "admin": {
+    "title": "관리자 패널",
+    "role": "관리자",
+    "back": "돌아가기",
+    "refresh": "새로고침",
+    "load": "불러오기",
+    "exportCsv": "CSV 다운로드",
+    "exportError": "내보내기 오류: {{message}}",
+    "error": "오류: {{message}}",
+    "unknownError": "알 수 없음",
+    "unnamed": "(이름 없음)",
+    "noRecords": "기록이 없어요.",
+    "accessDenied": "접근이 거부됐어요",
+    "accessDeniedNote": "이 패널은 관리자 계정으로만 접근할 수 있어요. 관리자 Google 계정({{email}})으로 로그인되어 있어야 해요.",
+    "tab": {
+      "general": "일반",
+      "announcement": "공지",
+      "player": "플레이어",
+      "rooms": "방",
+      "features": "기능",
+      "self": "나",
+      "leaderboard": "리더보드",
+      "log": "로그"
+    },
+    "stats": {
+      "title": "전체 통계",
+      "players": "플레이어",
+      "rooms": "방 (전체)",
+      "activeRooms": "활성 방",
+      "notePrefix": "참고: 플레이어 수는 Firestore의",
+      "noteSuffix": " 컬렉션에서 읽어요. 플레이어가 메타 문서를 기록하려면 로그인되어 있어야 해요."
+    },
+    "announcement": {
+      "title": "공지 게시",
+      "note": "비워 두고 저장하면 공지가 삭제돼요. 모든 플레이어에게 표시돼요.",
+      "placeholder": "공지 내용…",
+      "publish": "게시",
+      "publishing": "저장 중…",
+      "clear": "지우기",
+      "saved": "저장했어요."
+    },
+    "player": {
+      "title": "플레이어 검색",
+      "searchPlaceholder": "이메일, 이름 또는 UID 검색…",
+      "empty": "기록이 없거나 검색 결과가 비어 있어요.",
+      "meta": "게임: {{games}} • 점수: {{score}} • UID: {{uid}}…",
+      "detail": "상세",
+      "ban": "차단",
+      "unban": "차단 해제",
+      "notePrefix": "플레이어 목록은 Firestore",
+      "noteSuffix": " 컬렉션에서 읽어요 (관리자 전용)."
+    },
+    "rooms": {
+      "title": "실시간 대결 방",
+      "cleanup": "24시간 이상 / 종료된 방 삭제",
+      "cleaning": "정리 중…",
+      "cleanupDone": "{{total}}개 방을 삭제했어요 (24시간 이상이거나 종료됨).",
+      "cleanupLog": "{{total}}개 방",
+      "empty": "방이 없어요.",
+      "round": "라운드 {{round}}"
+    },
+    "features": {
+      "title": "기능 플래그",
+      "note": "변경 사항은 즉시 저장돼요. 클라이언트에서 읽어 적용해요.",
+      "on": "켜짐",
+      "off": "꺼짐",
+      "labels": {
+        "duel": "대결 모드",
+        "shop": "상점",
+        "stats": "통계",
+        "onboarding": "온보딩",
+        "maintenance": "점검 모드"
+      }
+    },
+    "leaderboard": {
+      "title": "리더보드",
+      "games": "{{total}}게임"
+    },
+    "log": {
+      "title": "관리자 로그"
+    },
+    "self": {
+      "title": "나에게 무제한 코인 / 힌트",
+      "note": "지갑을 최대로 만들어요 (여우 코인 999999, 힌트 99, 무료 힌트 99, 모든 강화 아이템과 테마 해금). 클라우드에도 동기화돼요.",
+      "grant": "무제한으로",
+      "current": "현재: 여우 코인 {{coins}} • 힌트 {{hints}} • 무료 힌트 {{freeHints}}"
+    },
+    "detail": {
+      "games": "게임 수: {{total}} (기록된 라운드)",
+      "totalScore": "총 점수: {{score}}",
+      "metaGames": "기록된 게임(메타): {{games}}",
+      "status": "상태: {{status}}",
+      "banned": "차단됨",
+      "active": "활성",
+      "close": "닫기"
+    }
   }
 }

@@ -2,6 +2,7 @@
 // Gerçek güvenlik sunucu tarafında (firestore.rules -> isAdmin()); bu modül yalnızca
 // yönetici e-postasıyla giriş yapmış kullanıcı için anlamlıdır.
 import type { AuthUser } from './firebase'
+import i18n from '../i18n'
 
 export const ADMIN_EMAIL = 'aydinoglucagan@gmail.com'
 
@@ -16,7 +17,7 @@ async function fs() {
   // firebase/app initialize edilmiş olmalı; App.tsx bunu zaten yapıyor.
   const { getApps } = app
   const apps = getApps()
-  if (!apps.length) throw new Error('Firebase başlatılmamış.')
+  if (!apps.length) throw new Error(i18n.t('errors.firebaseInit'))
   const db = firestore.getFirestore(apps[0])
   return { db, ...firestore }
 }

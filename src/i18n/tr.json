@@ -1,88 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
-    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronilir."
+    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır."
   },
-  "nav": {
-    "game": "Oyun",
-    "streak": "Seri",
-    "stats": "İstatistikler",
-    "settings": "Ayarlar",
-    "badges": "Rozetler",
-    "shop": "Mağaza",
-    "duel": "Düello"
-  },
+  "nav": {},
   "common": {
     "back": "Geri",
-    "cancel": "İptal",
-    "save": "Kaydet",
-    "delete": "Sil",
     "loading": "Yükleniyor…",
-    "error": "Hata",
-    "retry": "Tekrar dene",
-    "close": "Kapat",
     "copy": "Kopyala",
-    "copied": "Kopyalandı",
     "share": "Paylaş",
-    "yes": "Evet",
-    "no": "Hayır",
-    "ok": "Tamam"
+    "load": "Yükle"
+  },
+  "auth": {
+    "signIn": "Google ile giriş yap",
+    "googleUser": "Google Kullanıcısı",
+    "defaultUser": "Kullanıcı"
+  },
+  "sync": {
+    "syncing": "Bulut ile senkronize ediliyor…",
+    "done": "Senkronizasyon tamamlandı ({{uploaded}} yüklendi, {{downloaded}} indirildi).",
+    "walletMerged": "cüzdan bulutla birleştirildi",
+    "settingsAdopted": "ayarlar buluttan alındı",
+    "backedUp": "Cüzdan ve ayarlar buluta yedeklendi.",
+    "error": "Senkronizasyon hatası.",
+    "notConfigured": "Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).",
+    "signingIn": "Google ile giriş yapılıyor…",
+    "signInSuccess": "Google ile giriş başarılı!",
+    "signInFailed": "Giriş başarısız oldu.",
+    "signedOut": "Oturum kapatıldı."
+  },
+  "difficulty": {
+    "KOLAY": "Kolay",
+    "ORTA": "Orta",
+    "ZOR": "Zor"
+  },
+  "rating": {
+    "fast": "Hızlı Zekâ",
+    "perfect": "Kusursuz Seçim",
+    "master": "Sudoku Ustası",
+    "completed": "Tamamlandı",
+    "failed": "Başarısız",
+    "streak3": "3 Günlük Seri İradeli",
+    "streak7": "7 Günlük Seri Azimli",
+    "streak30": "30 Günlük Seri Sudoku Efsanesi"
   },
   "settings": {
     "title": "AYARLAR",
     "theme": "Tema",
     "themeMode": "Tema modu",
     "themeColor": "Tema rengi",
-    "sound": "Ses",
+    "themeSystem": "Sistem",
+    "themeLight": "Açık",
+    "themeDark": "Karanlık",
     "vibration": "Titreşim",
     "language": "Dil",
+    "languageTitle": "DİL",
+    "interfaceLanguage": "Arayüz dili",
+    "languageNote": "Seçiminiz bu cihazda saklanır. Varsayılan dil Türkçe'dir.",
     "difficulty": "Zorluk",
     "hardcore": "Hardcore modu",
     "relaxation": "Rahatlama modu",
     "sync": "Senkronizasyon",
     "signIn": "Google ile giriş yap",
     "signOut": "Çıkış yap",
-    "syncNow": "Şimdi senkronla",
     "syncing": "Senkronlanıyor…",
-    "deleteData": "Verileri sil",
-    "deleteConfirm": "Bu cihazdaki tüm istatistikleriniz kalıcı olarak silinecek.",
-    "stats": "İstatistikleri görüntüle",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "BULUT & GOOGLE HESABI",
+    "appearance": "GÖRÜNÜM",
+    "scanFromPhone": "TELEFONUNDAN TARAT!",
+    "howToPlay": "NASIL OYNANIR?",
+    "scoring": "PUANLAMA SİSTEMİ",
+    "cloudOff": "Bulut yedekleme kapalı",
+    "cloudOffDesc": "Google ile giriş için Firebase yapılandırması gerekli. Proje köküne `.env` dosyası oluşturup `VITE_FIREBASE_*` değerlerini yaz (ayrıntı README’de).",
+    "cloudOffHint": "Yapılandırma olmadan da oynayabilirsin — ilerleme bu cihazda saklanır.",
+    "cloudActive": "Firebase Bulut Senkronizasyonu Aktif",
+    "cloudDesc": "Skorlar, seri, tilki parası, mağazadan aldıkların (dondurma, güçlendirmeler, temalar) ve ayarların hesabına bağlı. Başka bir cihazda Google ile girince hepsi geri gelir.",
+    "syncBtn": "Senkronize Et",
+    "signingIn": "Giriş yapılıyor…",
+    "signInBtn": "Google ile Oturum Aç",
+    "backupTitle": "İlerlemeni Buluta Yedekle",
+    "backupDesc": "Google hesabınla oturum açarak geçmiş oyunlarını, skorlarını, serilerini, rozetlerini, tilki paranı, mağazadan aldıklarını ve ayarlarını Firebase bulutunda saklayabilirsin. Cihaz değiştirsen bile hiçbir verin kaybolmaz.",
+    "themeColorTitle": "TEMA RENGİ",
+    "themeLocked": "Mağazada açılır ({{price}} para)",
+    "themeLockedNote": "Altın ve Gül temaları mağazada açılır.",
+    "relaxationTitle": "Rahatlama Modu",
+    "relaxationSub": "Süreyi gizle, arka planda saymaya devam eder.",
+    "ambientTitle": "Çevre Sesleri",
+    "ambientSub": "Yağmur / şömine / kafe sesleri oyun sırasında düşük sesle çalar (Rahatlama Modu ile).",
+    "ambientVolume": "Ses seviyesi: {{percent}}%",
+    "hapticTitle": "Dokunsal Geri Bildirim",
+    "hapticSub": "Mobilde titreşim, Mac'te hafif tıklama sesi verir.",
+    "hardcoreTitle": "Hardcore Mod",
+    "hardcoreSub": "Hata sayısını ve hatalı hücre rengini gizler. 3 hata kuralı geçerlidir.",
+    "notificationsTitle": "Bildirimler",
+    "notificationsSub": "Web sürümünde günlük hatırlatıcı yakında. Tercih saklanır.",
+    "viewStats": "İSTATİSTİKLERİ GÖRÜNTÜLE",
+    "deleteProgress": "İLERLEMEYİ SİL",
+    "installTitle": "UYGULAMA OLARAK YÜKLE",
+    "installed": "FOXUDOKU yüklü. İyi oyunlar!",
+    "installDesc": "FOXUDOKU'yu ana ekranına ekle: çevrimdışı oyna, tek dokunuşla aç.",
+    "installBtn": "YÜKLE",
+    "installIos": "iPhone / iPad (Safari): Paylaş → Ana Ekrana Ekle.",
+    "installAndroid": "Android (Chrome): menü → Uygulamayı yükle.",
+    "installMac": "Mac (Chrome/Edge): adres çubuğundaki yükleme simgesi.",
+    "qrAlt": "FOXUDOKU QR kodu",
+    "qrHeading": "“Aa ne oynuyorsun?” anı için.",
+    "qrDesc": "Yanındaki merak ederse kamerayı açtır, tilki 2 saniyede onun telefonunda.",
+    "htp1": "Her satır, sütun ve 3x3 veya 2x3 kutularda rakamlar tekrarlanmamalıdır.",
+    "htp2": "Oyun esnasında maksimum 3 hata yapabilirsiniz, 3. hatada oyunu kaybedersiniz.",
+    "htp3": "Takıldığınız yerde ipucu kullanabilirsiniz. Bir oyunda 3 ipucu hakkınız vardır.",
+    "htp4": "Serinizi kaybetmemek için her gün bir bulmaca tamamlayın!",
+    "scoringWin": "Kazanma Puanı (Formül: Taban - Zaman - İpucu)",
+    "scoringBase1": "Taban Puan: 6x6: Kolay (500), Orta (1000), Zor (1500)",
+    "scoringBase2": "9x9: Kolay (1000), Orta (2000), Zor (3000)",
+    "scoringTime": "Zaman Kesintisi: Her 1 saniye için -2 puan",
+    "scoringHint": "İpucu Kesintisi: Her ipucu için -15 puan, en düşük 100",
+    "scoringLose": "Kaybetme Cezası",
+    "scoringLose1": "6x6: Kolay (-300), Orta (-150), Zor (-50)",
+    "scoringLose2": "9x9: Kolay (-200), Orta (-100), Zor (-25)",
+    "adminPanel": "Yönetim paneli",
+    "copyright": "© 2026 FOXUDOKU • Tüm hakları saklıdır",
+    "footerCloud": "bulut senkronu açık",
+    "footerLocal": "Web sürümü • giriş yapılmadıysa veriler bu tarayıcıda saklanır",
+    "deleteTitle": "Emin misiniz?",
+    "deleteBody": "Bu cihazdaki tüm istatistikleriniz (oyunlar, skorlar, seriler, rozetler) kalıcı olarak silinecek.",
+    "deleteBodyCloud": "Buluttaki kopya etkilenmez.",
+    "deleteBtn": "SİL",
+    "cancelBtn": "İPTAL",
+    "adminGateTitle": "Yönetici Kapısı",
+    "adminGateDesc": "Bu alan yalnızca yöneticiye aittir. Devam etmek için yönetici şifresini girin.",
+    "adminPwPlaceholder": "Şifre",
+    "adminEnter": "GİR",
+    "adminDefault": "Varsayılan şifre: foxu (kodda değiştirilebilir).",
+    "adminErrAccount": "Yönetici Google hesabıyla giriş yapmalısınız.",
+    "adminErrPw": "Şifre hatalı."
   },
   "game": {
-    "foxTapTitle": "Tap to reveal fact",
-    "foxInfo": "Fox bilgi",
-    "foxSays": "Fox dedi:",
+    "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "Bilgi için dokun",
+    "foxInfo": "Tilki bilgisi",
+    "foxSays": "Tilki diyor ki",
     "streaksTitle": "Seri",
     "shopTitle": "Mağaza",
     "myAccount": "Hesabım",
     "googleSignIn": "Google ile giriş yap",
     "newGameTitle": "Yeni oyun başlat",
     "settingsTitle": "Ayarlar",
-    "mistakesProgress": "Hatalar: {mistakes}/{limit}",
+    "mistakesProgress": "HATALAR: {{mistakes}}/{{limit}}",
     "armorActive": "Zırh aktif",
     "goldenDice": "Altın zar",
     "freeHint": "Bedava ipucu",
-    "keyboard": " Klavye",
-    "type": "yaz",
-    "select": "seç",
-    "eraseLower": "Sil (küçük)",
-    "undoLower": "Geri al (küçük)",
-    "hintLower": "ipucu (küçük)",
+    "cellAria": "hücre {{row}}-{{col}}",
+    "kbKeyboard": "Klavye:",
+    "kbType": "yaz",
+    "kbSelect": "seç",
+    "kbErase": "sil",
+    "kbUndo": "geri al",
+    "kbHint": "ipucu",
+    "duelButton": "DÜELLO",
     "duelTitle": "Düello",
-    "duel": "Düello",
     "wonTitle": "Tebrikler Kazandınız!",
     "lostTitle": "Oyun Bitti. Başarısız Oldunuz.",
-    "time": "Süre",
-    "score": "Puan",
-    "title": "FOXUDOKU"
+    "timeLabel": "Süre",
+    "scoreLabel": "Puan",
+    "newGame": "Yeni Oyun",
+    "stats": "İstatistikler",
+    "streak": "Seri",
+    "newBadgeTitle": "Yeni Rozet Kazandın!",
+    "unlockSuccess": "Harika!",
+    "allBadges": "Tüm Rozetler",
+    "copyDone": "Kopyalandı!",
+    "shareScore": "Skoru Paylaş",
+    "shareTitle": "FOXUDOKU skorum",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} puan, süre {{time}}, ipucu {{hints}}. Sen de oyna: https://foxudoku.web.app",
+    "shareBadge": ", rozet: {{badge}}"
+  },
+  "controls": {
+    "undo": "GERİ AL",
+    "erase": "SİL",
+    "hint": "İPUCU"
+  },
+  "onboarding": {
+    "step1Title": "Tahtaya dokun, sayıyı yaz",
+    "step1Text": "Boş hücreye dokun, alttan rakamı seç. Her satır, sütun ve kutuda rakamlar bir kez olur. Klavyen varsa 1-9 tuşları da çalışır.",
+    "step2Title": "3 hata, 3 ipucu",
+    "step2Text": "3 yanlışta oyun biter, ama geri al sınırsızdır. Takılırsan ipucu kullan; bitirdiğin her oyun para ve rozet kazandırır.",
+    "step3Title": "Her gün oyna, serini büyüt",
+    "step3Text": "Günde tek zafer serini korur. Kaçırırsan dondurma kurtarır — mağazadan almayı unutma. İyi oyunlar, tilki seninle!",
+    "back": "Geri",
+    "next": "İleri",
+    "skip": "Geç",
+    "done": "Oynamaya Başla"
+  },
+  "stats": {
+    "title": "İSTATİSTİKLER",
+    "historyTitle": "GEÇMİŞ İSTATİSTİKLER",
+    "games": "Oyunlar",
+    "totalScore": "Toplam Puan",
+    "duelRecord": "Düello Karnesi",
+    "noGames": "Henüz oyun oynanmadı.",
+    "gamesPlayed": "{{count}} Oyun Oynandı",
+    "currentStreak": "Şu Anki Seri",
+    "maxStreak": "En Yüksek Seri",
+    "days": "{{count}} Gün",
+    "history": "Oyun Geçmişi",
+    "duelTag": "DÜELLO",
+    "duelRound": "TUR {{round}}",
+    "points": "{{score}} Puan",
+    "opponent": "Rakip",
+    "durationLabel": "Süre: {{time}}",
+    "hintsLabel": "İpucu: {{hints}}",
+    "win": "Galibiyet",
+    "loss": "Yenilgi",
+    "draw": "Berabere",
+    "roundsPlayed": "{{count}} tur oynandı",
+    "solvedWalkover": "{{solved}} çözerek • {{walkover}} hükmen",
+    "fastestSolve": "En hızlı çözüm: {{time}}",
+    "bestScore": "En yüksek puan: {{score}}",
+    "chartTitle": "Son 7 Günlük Puan",
+    "today": "Bugün",
+    "activity": "Aktivite",
+    "last6months": "Son 6 ay: {{games}} oyun • {{score}} puan",
+    "less": "Az",
+    "more": "Çok",
+    "heatNoGames": "oynanmadı",
+    "heatGames": "{{games}} oyun, {{score}} puan",
+    "badgesMine": "Rozetlerim",
+    "badgesUnlocked": "{{unlocked}}/{{total}} açıldı",
+    "kindSolved": "çözerek kazandın",
+    "kindOppFailed": "rakip 3 hata yaptı",
+    "kindWalkover": "hükmen",
+    "kindLost": "kaybettin",
+    "kindDraw": "berabere",
+    "resWin": "G",
+    "resLoss": "Y",
+    "resDraw": "B"
+  },
+  "streak": {
+    "title": "Seriler",
+    "currentStreak": "Mevcut Seriniz",
+    "howItWorks": "Seri Nasıl Çalışır?",
+    "howItWorksDetail": "Sadece başarılı bir Sudoku bulmacası tamamladığınızda o günkü seriniz ilerler. Mevcut serinizi kaybetmemek için her gün oynamayı unutmayın!",
+    "days": "{{count}} Gün",
+    "coinsFreezes": "{{coins}} para • {{freezes}} dondurma",
+    "viewStats": "İSTATİSTİKLERİ GÖRÜNTÜLE"
+  },
+  "badges": {
+    "title": "Rozetler",
+    "unlocked": "Kazanılan",
+    "all": "Hepsi",
+    "back": "Geri",
+    "categories": {
+      "oyun": "Oynanış",
+      "seri": "Seri",
+      "skor": "Skor",
+      "hiz": "Hız",
+      "ustalik": "Ustalık",
+      "zorluk": "Zorluk",
+      "tahta": "Tahta",
+      "rozet": "Rozetler",
+      "ozel": "Özel"
+    },
+    "defs": {
+      "first-win": {
+        "name": "Isınma Turu",
+        "desc": "İlk bulmacanı tamamla"
+      },
+      "wins-5": {
+        "name": "Düzenli Oyuncu",
+        "desc": "5 bulmaca tamamla"
+      },
+      "wins-10": {
+        "name": "Kararlı",
+        "desc": "10 bulmaca tamamla"
+      },
+      "wins-25": {
+        "name": "Maratoncu",
+        "desc": "25 bulmaca tamamla"
+      },
+      "wins-50": {
+        "name": "Yarışçı",
+        "desc": "50 bulmaca tamamla"
+      },
+      "wins-100": {
+        "name": "Sudoku Efsanesi",
+        "desc": "100 bulmaca tamamla"
+      },
+      "streak-2": {
+        "name": "Kıvılcım",
+        "desc": "2 günlük seri yap"
+      },
+      "streak-3": {
+        "name": "Alevleniyor",
+        "desc": "3 günlük seri yap"
+      },
+      "streak-7": {
+        "name": "Bir Hafta",
+        "desc": "7 günlük seri yap"
+      },
+      "streak-14": {
+        "name": "İki Hafta",
+        "desc": "14 günlük seri yap"
+      },
+      "streak-30": {
+        "name": "Bir Ay",
+        "desc": "30 günlük seri yap"
+      },
+      "streak-100": {
+        "name": "Yüz Gün",
+        "desc": "100 günlük seri yap"
+      },
+      "total-1k": {
+        "name": "Binlik",
+        "desc": "Toplam 1.000 puan topla"
+      },
+      "total-10k": {
+        "name": "On Binlik",
+        "desc": "Toplam 10.000 puan topla"
+      },
+      "total-50k": {
+        "name": "Elli Binlik",
+        "desc": "Toplam 50.000 puan topla"
+      },
+      "total-100k": {
+        "name": "Yüz Binlik",
+        "desc": "Toplam 100.000 puan topla"
+      },
+      "single-2500": {
+        "name": "Yüksek Uçuş",
+        "desc": "Tek oyunda 2.500+ puan al"
+      },
+      "single-2900": {
+        "name": "Neredeyse Mükemmel",
+        "desc": "Tek oyunda 2.900+ puan al"
+      },
+      "fast-5": {
+        "name": "Aceleci",
+        "desc": "5 dakikanın altında bitir"
+      },
+      "fast-3": {
+        "name": "Rüzgar",
+        "desc": "3 dakikanın altında bitir"
+      },
+      "fast-2": {
+        "name": "Şimşek",
+        "desc": "2 dakikanın altında bitir"
+      },
+      "mini-90": {
+        "name": "Minik Roket",
+        "desc": "6x6’yı 90 saniyenin altında bitir"
+      },
+      "nohint-1": {
+        "name": "Kendi Başına",
+        "desc": "İpucusuz bir bulmaca bitir"
+      },
+      "nohint-10": {
+        "name": "Bağımsız",
+        "desc": "10 bulmacayı ipucusuz bitir"
+      },
+      "nohint-25": {
+        "name": "Saf Zekâ",
+        "desc": "25 bulmacayı ipucusuz bitir"
+      },
+      "all-hints": {
+        "name": "Her Yolu Dene",
+        "desc": "3 ipucunun üçünü de kullanıp kazan"
+      },
+      "easy-first": {
+        "name": "Kolay Avcısı",
+        "desc": "KOLAY seviyede kazan"
+      },
+      "medium-first": {
+        "name": "Orta Direk",
+        "desc": "ORTA seviyede kazan"
+      },
+      "hard-first": {
+        "name": "Zoru Seven",
+        "desc": "ZOR seviyede kazan"
+      },
+      "medium-10": {
+        "name": "Orta Usta",
+        "desc": "10 ORTA zafer kazan"
+      },
+      "hard-10": {
+        "name": "Zorlu Usta",
+        "desc": "10 ZOR zafer kazan"
+      },
+      "hard-25": {
+        "name": "Usta",
+        "desc": "25 ZOR zafer kazan"
+      },
+      "all-diff": {
+        "name": "Koleksiyoncu",
+        "desc": "Üç zorlukta da kazan"
+      },
+      "board6": {
+        "name": "Altılık",
+        "desc": "6x6 tahtada kazan"
+      },
+      "board9": {
+        "name": "Dokuzluk",
+        "desc": "9x9 tahtada kazan"
+      },
+      "board6-25": {
+        "name": "Mini Uzman",
+        "desc": "25 kez 6x6 kazan"
+      },
+      "board9-25": {
+        "name": "Klasik Uzman",
+        "desc": "25 kez 9x9 kazan"
+      },
+      "b-hizli": {
+        "name": "Hız Rozeti",
+        "desc": "“Hızlı Zekâ” rozetini kazan"
+      },
+      "b-kusursuz": {
+        "name": "Kusursuz Rozet",
+        "desc": "“Kusursuz Seçim” rozetini kazan"
+      },
+      "b-usta": {
+        "name": "Usta Rozeti",
+        "desc": "“Sudoku Ustası” rozetini kazan"
+      },
+      "b-tamam": {
+        "name": "Bitirici",
+        "desc": "“Tamamlandı” rozetini kazan"
+      },
+      "b-3": {
+        "name": "Seri Rozeti: İrade",
+        "desc": "3 günlük seri rozetini kazan"
+      },
+      "b-7": {
+        "name": "Seri Rozeti: Azim",
+        "desc": "7 günlük seri rozetini kazan"
+      },
+      "b-30": {
+        "name": "Seri Rozeti: Efsane",
+        "desc": "30 günlük seri rozetini kazan"
+      },
+      "b-seven": {
+        "name": "Yedili Koleksiyon",
+        "desc": "7 farklı oyun rozeti topla"
+      },
+      "first-loss": {
+        "name": "Ders Bir",
+        "desc": "İlk oyununu kaybet (herkes kaybeder!)"
+      },
+      "loss-10": {
+        "name": "Yılmaz",
+        "desc": "10 kez kaybedip yılma"
+      },
+      "comeback": {
+        "name": "Geri Dönüş",
+        "desc": "Kaybettiğin oyunun hemen sonrasını kazan"
+      },
+      "exact-100": {
+        "name": "Tam Sınırda",
+        "desc": "Tam 100 puanla kazan"
+      },
+      "night": {
+        "name": "Gece Kuşu",
+        "desc": "00.00–05.00 arasında kazan"
+      },
+      "early": {
+        "name": "Erken Kuş",
+        "desc": "05.00–08.00 arasında kazan"
+      },
+      "weekend-5": {
+        "name": "Hafta Sonu Savaşçısı",
+        "desc": "Hafta sonu 5 zafer kazan"
+      },
+      "monday": {
+        "name": "Pazartesi Motivasyonu",
+        "desc": "Pazartesi günü kazan"
+      },
+      "hints-100": {
+        "name": "Rehberli Tur",
+        "desc": "Toplam 100 ipucu kullan"
+      }
+    }
+  },
+  "shop": {
+    "title": "Mağaza",
+    "buy": "Satın Al",
+    "intro1Prefix": "Her tur sonunda ek olarak 10 + skor/100 kazanılır.",
+    "intro1Suffix": "",
+    "intro2": "Mağazadan öğeler hediye veya coinlerle satın alınabilir.",
+    "bought": "{{name}} satın alındı.",
+    "insufficient": "Yetersiz bakiye!",
+    "useNext": "Sonraki kullan",
+    "locked": "Açık değil",
+    "unlocked": "Açık",
+    "buyNames": {
+      "freeze": "Dondurma",
+      "shield": "Şerbet",
+      "hint": "İpucu",
+      "mult": "Altın Zar",
+      "freehint": "Bedava İpucu",
+      "opener": "Otomatik Açma",
+      "gold": "Altın Tema",
+      "rose": "Gül Tema",
+      "ambientRain": "Yağmur",
+      "ambientFire": "Şömine",
+      "ambientCafe": "Kafe",
+      "ambientStorm": "Fırtına",
+      "ambientOcean": "Okyanus",
+      "ambientForest": "Orman",
+      "ambientLibrary": "Kütüphane",
+      "ambientSnow": "Kar"
+    },
+    "items": {
+      "freeze": {
+        "name": "Dondurma (150 coin)",
+        "desc": "Serinizi kaybetmemek için 2 adet dondurma. Bir gün kaçırırsanız seriyi kurtarır."
+      },
+      "shield": {
+        "name": "Şerbet (60 coin)",
+        "desc": "3 adet şerbet. Bir turda +1 hataya izin verir (zırh)."
+      },
+      "hint": {
+        "name": "İpucu (40 coin)",
+        "desc": "Sınırsız ipucu satın alınabilir. Bir turda 3 ipucu hakkınız vardır."
+      },
+      "mult": {
+        "name": "Altın Zar (100 coin)",
+        "desc": "3 adet zar. Bir turda puanı 1,5 katına çıkarır."
+      },
+      "freehint": {
+        "name": "Bedava İpucu (80 coin)",
+        "desc": "Sınırsız bedava ipucu. Puan kaybı olmadan ipucu kullanmanızı sağlar."
+      },
+      "opener": {
+        "name": "Otomatik Açma (50 coin)",
+        "desc": "3 adet. Yeni oyunda bir hücreyi otomatik açar."
+      },
+      "gold": {
+        "name": "Altın Tema (300 coin)",
+        "desc": "Altın renkli tema açılır."
+      },
+      "rose": {
+        "name": "Gül Tema (300 coin)",
+        "desc": "Gül renkli tema açılır."
+      },
+      "ambientRain": {
+        "name": "Yağmur (150 coin)",
+        "desc": "Oyun sırasında düşük sesle yağmur sesi."
+      },
+      "ambientFire": {
+        "name": "Şömine (150 coin)",
+        "desc": "Oyun sırasında düşük sesle şömine sesi."
+      },
+      "ambientCafe": {
+        "name": "Kafe (200 coin)",
+        "desc": "Oyun sırasında düşük sesle kafe sesi."
+      },
+      "ambientStorm": {
+        "name": "Fırtına (150 coin)",
+        "desc": "Oyun sırasında düşük sesle fırtına sesi."
+      },
+      "ambientOcean": {
+        "name": "Okyanus (150 coin)",
+        "desc": "Oyun sırasında düşük sesle okyanus sesi."
+      },
+      "ambientForest": {
+        "name": "Orman (150 coin)",
+        "desc": "Oyun sırasında düşük sesle orman sesi."
+      },
+      "ambientLibrary": {
+        "name": "Kütüphane (100 coin)",
+        "desc": "Oyun sırasında düşük sesle sessizlik."
+      },
+      "ambientSnow": {
+        "name": "Kar (150 coin)",
+        "desc": "Oyun sırasında düşük sesle kar sesi."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Bir şeyler ters gitti.",
+    "notConfigured": "Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).",
+    "firebaseInit": "Firebase yapılandırılmadı.",
+    "signInCancelled": "Giriş işlemi iptal edildi.",
+    "popupBlocked": "Açılır pencere engellendi. Tarayıcıda izin verip tekrar dene.",
+    "domainNotAuthorized": "Bu adres Firebase’de yetkili değil. Console → Authentication → Authorized domains’e ekle.",
+    "offlineSignIn": "İnternet bağlantısı yok. Çevrimdışıyken giriş yapılamaz; oyun oynayabilirsin.",
+    "signInFailed": "Google ile giriş başarısız oldu.",
+    "duelNoCloud": "Bulut bağlantısı yok. Düello için internet ve Google girişi gerekir.",
+    "duelEmptyCode": "Boş oda kodu bulunamadı, tekrar dene.",
+    "duelRoomNotFound": "Oda bulunamadı. Kodu kontrol et.",
+    "duelRoomUnreadable": "Oda okunamadı.",
+    "duelRoomFull": "Oda dolu."
   },
   "duel": {
     "createRoom": "Oda kur",
     "joinRoom": "Odaya katıl",
     "roomCode": "Oda kodu",
     "waiting": "Rakip bekleniyor…",
-    "startIn": "Oyun başlıyor…",
     "round": "Tur",
     "you": "SEN",
     "opponent": "RAKİP",
@@ -99,101 +612,153 @@
     "connectionError": "Odaya bağlanılamıyor — internetini kontrol et.",
     "sameAccount": "Bu hesap odayı zaten kurmuş. Aynı tarayıcıda iki hesap kullanılamaz: ikinci cihaz için gizli pencere (veya başka tarayıcı) aç.",
     "random": "RASTGELE",
-    "connectionErrorGeneric": "Odaya bağlanılamıyor — internetini kontrol et.",
-    "remindNote": "Oda kurunca 4 harflik bir kod alırsın; kodu paylaş, karşı taraf koda yazsın.",
-    "notePayShare": "Rakip bu kodu taratsın",
     "noteSetup": "Oda kurunca 4 harflik bir kod alırsın; kodu paylaş, karşı taraf koda yazsın.",
+    "notePayShare": "Rakip bu kodu taratsın",
     "notePremature": "Rakip 3 hata yaptı — tur senin.",
     "noteWalkoverYou": "Rakip bağlantısı kesildi — hükmen kazandın.",
     "noteWalkoverOpp": "Bağlantın kesildi — tur rakibine yazıldı.",
     "note3Hata": "3 hata yaptın.",
-    "noteOppFaster": "Rakip daha hızlıydı ({time}).",
+    "noteOppFaster": "Rakip daha hızlıydı ({{time}}).",
     "noteDraw": "İkiniz de turu bitiremediniz.",
     "noteResultYou": "Bulmacayı çözdün, tur senin.",
     "noteResultOpp": "Rakibin bulmacayı çözdü.",
     "noteResultDraw": "Berabere",
-    "noteResultWalkover": "Bağlantın kesildi — tur rakibine yazıldı.",
-    "noteResultLoss": "3 hata yaptın.",
-    "noteLossOpp": "Rakip daha hızlıydı ({time})."
+    "online": "çevrimiçi",
+    "chipDone": "bitti • {{time}}",
+    "threeMistakes": "3 hata",
+    "cells": "hücre",
+    "mistakesUnit": "hata",
+    "finishSaveError": "Sonuç kaydedilemedi — internet bağlantını kontrol et.",
+    "enterRoomCode": "Oda kodunu gir (4 harf).",
+    "rematchSendError": "Rövanş isteği gönderilemedi.",
+    "rematchStartError": "Rövanş başlatılamadı.",
+    "shareText": "FOXUDOKU düellosu! Oda kodu: {{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU düello",
+    "signinIntro1": "Aynı bulmacayı iki cihazda çöz, önce bitiren kazanır. 3 hata yapan turu kaybeder.",
+    "signinIntro2": "Bir tur bitince rövanş isteyebilirsin: karşı taraf kabul ederse ikinizde de aynı anda yeni tur başlar.",
+    "signinIntro3": "Düello için Google ile giriş yapman gerekiyor (eşleşme adresi).",
+    "boardLabel": "TAHTA",
+    "join": "KATIL",
+    "lobbyNote": "Düelloda çözdüğün turlar puanına ve serine yazılır; rakibin hata yapmasıyla kazandığın turlar “hükmen” olarak kaydedilir (puansız, sersiz).",
+    "roomClosed": "Oda kapandı",
+    "roomClosedNote": "Oda bulunamadı ya da kurucu odayı kapattı.",
+    "goBack": "GERİ DÖN",
+    "preparingRound": "Yeni bulmaca hazırlanıyor — geri sayım birazdan…",
+    "qrAlt": "Oda QR kodu",
+    "youSuffix": "(sen)",
+    "opponentHere": "Rakip burada — oyun birazdan başlıyor…",
+    "waitingShareNote": "Rakip bekleniyor. Oda kodunu paylaş, karşı taraf “Odaya katıl” kısmına yazsın.",
+    "mistakesLabel": "HATA:",
+    "loadingBoard": "Bulmaca hazırlanıyor…",
+    "noteYouFaster": "Daha hızlıydın — rakip süresi {{time}}.",
+    "resultWin": "TURU KAZANDIN!",
+    "resultLoss": "TURU KAYBETTİN",
+    "roundMatchScore": "TUR {{round}} • MAÇ SKORU",
+    "drawCount": "{{count}} berabere",
+    "opponentLeft": "Rakip ayrıldı — devam etmek için yeni oda kur.",
+    "rematchExpired": "Rövanş isteği zaman aşımına uğradı.",
+    "rematchWants": "rövanş istiyor!",
+    "requestUnanswered": "İstek yanıtlanmadı.",
+    "requestAgain": "TEKRAR İSTE",
+    "rematchSent": "Rövanş isteği gönderildi — onay bekleniyor…",
+    "cancelRequest": "İSTEĞİ GERİ ÇEK",
+    "rematchRejected": "Rövanş isteğin reddedildi."
   },
-  "stats": {
-    "title": "İSTATİSTİKLER",
-    "games": "Oyunlar",
-    "wins": "Galibiyetler",
-    "losses": "Mağlubiyetler",
-    "bestTime": "En iyi süre",
-    "averageTime": "Ortalama süre",
-    "totalScore": "Toplam puan",
-    "streak": "Seri",
-    "duelRecord": "Düello Karnesi"
-  },
-  "badges": {
-    "title": "Rozetler",
-    "unlocked": "Kazanılan",
-    "all": "Hepsi",
-    "allCategories": "Tüm Kategoriler"
-  },
-  "shop": {
-    "title": "Mağaza",
-    "intro1Prefix": "10 + puan/100 ek olarak kazanılır. ",
-    "intro1Suffix": " her tur sonunda.",
-    "intro2": "Mağazadan öğeler hediye veya coinlerle satın alınabilir.",
-    "bought": "{name} satın alındı.",
-    "insufficient": "Yetersiz bakiye!",
-    "buyNames": {
-      "freeze": "150 coin - 2 adet sınır (dondurma)",
-      "shield": "60 coin - 3 adet sınır (şerbet)",
-      "hint": "40 coin - sınırsız (ipucu)",
-      "mult": "100 coin - 3 adet sınır (zar x1,5)",
-      "freehint": "80 coin - sınırsız (bedava ipucu)",
-      "opener": "50 coin - 3 adet sınır (otomatik açma)"
+  "admin": {
+    "title": "YÖNETİM PANELİ",
+    "role": "YÖNETİCİ",
+    "back": "GERİ DÖN",
+    "refresh": "Yenile",
+    "load": "Yükle",
+    "exportCsv": "CSV İndir",
+    "exportError": "Dışa aktarma hatası: {{message}}",
+    "error": "Hata: {{message}}",
+    "unknownError": "bilinmeyen",
+    "unnamed": "(isimsiz)",
+    "noRecords": "Kayıt yok.",
+    "accessDenied": "Erişim reddedildi",
+    "accessDeniedNote": "Bu panel yalnızca yönetici hesabıyla erişilebilir. Yönetici Google hesabıyla ({{email}}) giriş yapmış olmalısınız.",
+    "tab": {
+      "general": "Genel",
+      "announcement": "Duyuru",
+      "player": "Oyuncu",
+      "rooms": "Odalar",
+      "features": "Özellikler",
+      "self": "Kendim",
+      "leaderboard": "Liderlik",
+      "log": "Log"
     },
-    "items": {
-      "freeze": {
-        "name": "150 coin - 2 adet sınır (dondurma)",
-        "desc": "150 coin karşılık 2 adet dondurma satın alınabilir."
-      },
-      "shield": {
-        "name": "60 coin - 3 adet sınır (şerbet)",
-        "desc": "60 coin karşılık 3 adet şerbet satın alınabilir."
-      },
-      "hint": {
-        "name": "40 coin - sınırsız (ipucu)",
-        "desc": "40 coin karşılık sınırsız ipucu satın alınabilir."
-      },
-      "mult": {
-        "name": "100 coin - 3 adet sınır (zar x1,5)",
-        "desc": "100 coin karşılık 3 adet zar x1,5 satın alınabilir."
-      },
-      "freehint": {
-        "name": "80 coin - sınırsız (bedava ipucu)",
-        "desc": "80 coin karşılık sınırsız bedava ipucu satın alınabilir."
-      },
-      "opener": {
-        "name": "50 coin - 3 adet sınır (otomatik açma)",
-        "desc": "50 coin karşılık 3 adet otomatik açma satın alınabilir."
+    "stats": {
+      "title": "Genel İstatistikler",
+      "players": "OYUNCU",
+      "rooms": "ODA (toplam)",
+      "activeRooms": "AKTİF ODA",
+      "notePrefix": "Not: Oyuncu sayısı Firestore'daki",
+      "noteSuffix": " koleksiyonundan okunur. Oyuncuların meta belgesi yazması için giriş yapmış olmaları gerekir."
+    },
+    "announcement": {
+      "title": "Duyuru Yayınla",
+      "note": "Boş bırakıp kaydedersen duyuru kaldırılır. Tüm oyunculara gösterilir.",
+      "placeholder": "Duyuru metni…",
+      "publish": "YAYINLA",
+      "publishing": "Kaydediliyor…",
+      "clear": "TEMİZLE",
+      "saved": "Kaydedildi."
+    },
+    "player": {
+      "title": "Oyuncu Arama",
+      "searchPlaceholder": "E-posta, isim veya UID ara…",
+      "empty": "Kayıt yok veya arama sonucu boş.",
+      "meta": "Oyun: {{games}} • Skor: {{score}} • UID: {{uid}}…",
+      "detail": "Detay",
+      "ban": "Engelle",
+      "unban": "Engeli Kaldır",
+      "notePrefix": "Oyuncu listesi Firestore",
+      "noteSuffix": " koleksiyonundan okunur (yalnızca yönetici)."
+    },
+    "rooms": {
+      "title": "Canlı Düello Odaları",
+      "cleanup": "24s+ / bitmiş odaları sil",
+      "cleaning": "Temizleniyor…",
+      "cleanupDone": "{{total}} oda silindi (24 saatten eski veya bitmiş).",
+      "cleanupLog": "{{total}} oda",
+      "empty": "Oda yok.",
+      "round": "TUR {{round}}"
+    },
+    "features": {
+      "title": "Özellik Anahtarları",
+      "note": "Değişiklikler anında kaydedilir. İstemci tarafında okunup uygulanır.",
+      "on": "AÇIK",
+      "off": "KAPALI",
+      "labels": {
+        "duel": "Düello modu",
+        "shop": "Mağaza",
+        "stats": "İstatistikler",
+        "onboarding": "Karşılama (onboarding)",
+        "maintenance": "Bakım modu"
       }
     },
-    "useNext": "Sonraki kullan"
-  },
-  "auth": {
-    "signIn": "Google ile giriş yap",
-    "signOut": "Çıkış yap",
-    "notSignedIn": "Giriş yapılmadı"
-  },
-  "errors": {
-    "generic": "Bir şeyler ters gitti.",
-    "network": "İnternet bağlantını kontrol et."
-  },
-  "onboarding": {
-    "next": "İleri",
-    "skip": "Atla",
-    "done": "Başla"
-  },
-  "streak": {
-    "title": "Seriler",
-    "currentStreak": "Mevcut Seriniz",
-    "howItWorks": "Seri Nasıl Çalışır?",
-    "howItWorksDetail": "Sadece başarılı bir Sudoku bulmacası tamamladığınızda o günkü seriniz ilerler. Mevcut serinizi kaybetmemek için her gün oynamayı unutmayın!"
+    "leaderboard": {
+      "title": "Liderlik Tablosu",
+      "games": "{{total}} oyun"
+    },
+    "log": {
+      "title": "Admin Log"
+    },
+    "self": {
+      "title": "Kendime Sınırsız Para / İpucu",
+      "note": "Cüzdanınızı maksimum seviyeye çıkarır (999999 tilki parası, 99 ipucu, 99 bedava ipucu, tüm güçlendirmeler, temalar açık). Buluta da senkronlanır.",
+      "grant": "SINIRSIZ YAP",
+      "current": "Mevcut: {{coins}} tilki parası • {{hints}} ipucu • {{freeHints}} bedava ipucu"
+    },
+    "detail": {
+      "games": "Oyun sayısı: {{total}} (kayıtlı tur)",
+      "totalScore": "Toplam skor: {{score}}",
+      "metaGames": "Kayıtlı oyun (meta): {{games}}",
+      "status": "Durum: {{status}}",
+      "banned": "ENGELLİ",
+      "active": "Aktif",
+      "close": "KAPAT"
+    }
   }
 }

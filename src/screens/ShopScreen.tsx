@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Coins, Eye, Gift, Lightbulb, Palette, Shield, Snowflake, Zap } from 'lucide-react'
+import { ArrowLeft, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Snowflake, Zap, Music } from 'lucide-react'
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -11,6 +11,14 @@ import {
   MULT_PRICE,
   OPENER_PRICE,
   ROSE_PRICE,
+  AMBIENT_RAIN_PRICE,
+  AMBIENT_FIRE_PRICE,
+  AMBIENT_CAFE_PRICE,
+  AMBIENT_STORM_PRICE,
+  AMBIENT_OCEAN_PRICE,
+  AMBIENT_FOREST_PRICE,
+  AMBIENT_LIBRARY_PRICE,
+  AMBIENT_SNOW_PRICE,
   SHIELD_PRICE,
   buyItem,
   loadWallet,
@@ -70,7 +78,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
 
       <div className="page">
         <div className="card" style={{ textAlign: 'left' }}>
-          {t('shop.intro1Prefix')}<b className="hl">10 + skor/100</b>{t('shop.intro1Suffix')}
+          {t('shop.intro1Prefix')}{t('shop.intro1Suffix')}
           {t('shop.intro2')}
           {msg && <div className="sync-msg">{msg}</div>}
         </div>
@@ -166,6 +174,88 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           owned={wallet.roseUnlocked ? t('shop.unlocked') : t('shop.locked')}
           canBuy={!wallet.roseUnlocked && wallet.coins >= ROSE_PRICE}
           onBuy={() => buy('rose', t('shop.buyNames.rose'))}
+        />
+
+        {/* Çevre sesleri */}
+        <ShopRow
+          icon={<Snowflake size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientRain.name')}
+          desc={t('shop.items.ambientRain.desc')}
+          price={AMBIENT_RAIN_PRICE}
+          owned={wallet.ambientRain ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientRain && wallet.coins >= AMBIENT_RAIN_PRICE}
+          onBuy={() => buy('ambientRain', t('shop.buyNames.ambientRain'))}
+        />
+        <ShopRow
+          icon={<Flame size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientFire.name')}
+          desc={t('shop.items.ambientFire.desc')}
+          price={AMBIENT_FIRE_PRICE}
+          owned={wallet.ambientFire ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientFire && wallet.coins >= AMBIENT_FIRE_PRICE}
+          onBuy={() => buy('ambientFire', t('shop.buyNames.ambientFire'))}
+        />
+        <ShopRow
+          icon={<Music size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientCafe.name')}
+          desc={t('shop.items.ambientCafe.desc')}
+          price={AMBIENT_CAFE_PRICE}
+          owned={wallet.ambientCafe ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientCafe && wallet.coins >= AMBIENT_CAFE_PRICE}
+          onBuy={() => buy('ambientCafe', t('shop.buyNames.ambientCafe'))}
+        />
+        <ShopRow
+          icon={<Zap size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientStorm.name')}
+          desc={t('shop.items.ambientStorm.desc')}
+          price={AMBIENT_STORM_PRICE}
+          owned={wallet.ambientStorm ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientStorm && wallet.coins >= AMBIENT_STORM_PRICE}
+          onBuy={() => buy('ambientStorm', t('shop.buyNames.ambientStorm'))}
+        />
+        <ShopRow
+          icon={<Snowflake size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientOcean.name')}
+          desc={t('shop.items.ambientOcean.desc')}
+          price={AMBIENT_OCEAN_PRICE}
+          owned={wallet.ambientOcean ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientOcean && wallet.coins >= AMBIENT_OCEAN_PRICE}
+          onBuy={() => buy('ambientOcean', t('shop.buyNames.ambientOcean'))}
+        />
+        <ShopRow
+          icon={<Shield size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientForest.name')}
+          desc={t('shop.items.ambientForest.desc')}
+          price={AMBIENT_FOREST_PRICE}
+          owned={wallet.ambientForest ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientForest && wallet.coins >= AMBIENT_FOREST_PRICE}
+          onBuy={() => buy('ambientForest', t('shop.buyNames.ambientForest'))}
+        />
+        <ShopRow
+          icon={<Eye size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientLibrary.name')}
+          desc={t('shop.items.ambientLibrary.desc')}
+          price={AMBIENT_LIBRARY_PRICE}
+          owned={wallet.ambientLibrary ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientLibrary && wallet.coins >= AMBIENT_LIBRARY_PRICE}
+          onBuy={() => buy('ambientLibrary', t('shop.buyNames.ambientLibrary'))}
+        />
+        <ShopRow
+          icon={<Gift size={26} />}
+          cls="cat-ambient"
+          name={t('shop.items.ambientSnow.name')}
+          desc={t('shop.items.ambientSnow.desc')}
+          price={AMBIENT_SNOW_PRICE}
+          owned={wallet.ambientSnow ? t('shop.unlocked') : t('shop.locked')}
+          canBuy={!wallet.ambientSnow && wallet.coins >= AMBIENT_SNOW_PRICE}
+          onBuy={() => buy('ambientSnow', t('shop.buyNames.ambientSnow'))}
         />
       </div>
     </>

@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, Medal, Swords, Trophy, X } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import {
@@ -13,10 +14,15 @@ import {
   type GameStat,
 } from '../store/stats'
 import { ACHIEVEMENTS, evaluateAchievements } from '../store/achievements'
+import i18n from '../i18n'
+import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges'
 
+const locale = () => i18n.resolvedLanguage || i18n.language || 'tr'
+
 export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; streak?: number; onNav: (n: Nav) => void }) {
+  const { t } = useTranslation()
   const total = useMemo(() => stats.reduce((a, s) => a + s.score, 0), [stats])
   const max = useMemo(() => calcMaxStreak(stats), [stats])
   // Başlıktaki seri ile aynı olması için (dondurma hakkı kullanılmışsa o kazanır) dışarıdan gelen değeri tercih ederiz.
@@ -26,12 +32,12 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
     <>
       <header className="topbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-          <button className="icon-btn" onClick={() => onNav('game')} title="Geri">
+          <button className="icon-btn" onClick={() => onNav('game')} title={t('common.back')}>
             <ArrowLeft size={20} />
           </button>
           <div>
             <div style={{ color: 'var(--primary)', fontWeight: 800 }}>FOXUDOKU</div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--on-surface-variant)' }}>GEÇMİŞ İSTATİSTİKLER</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--on-surface-variant)' }}>{t('stats.historyTitle')}</div>
           </div>
         </div>
       </header>
@@ -39,22 +45,22 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
       <div className="page">
         {stats.length === 0 ? (
           <div className="center" style={{ padding: 60, color: 'var(--on-surface-variant)' }}>
-            Henüz oyun oynanmadı.
+            {t('stats.noGames')}
           </div>
         ) : (
           <>
             <div className="summary">
-              <div>Toplam Puan</div>
+              <div>{t('stats.totalScore')}</div>
               <div className="total">{total}</div>
-              <div>{stats.length} Oyun Oynandı</div>
+              <div>{t('stats.gamesPlayed', { count: stats.length })}</div>
               <div className="split">
                 <div>
-                  <div style={{ fontSize: 12 }}>Şu Anki Seri</div>
-                  <div style={{ fontWeight: 900, fontSize: 20 }}>{cur} Gün</div>
+                  <div style={{ fontSize: 12 }}>{t('stats.currentStreak')}</div>
+                  <div style={{ fontWeight: 900, fontSize: 20 }}>{t('stats.days', { count: cur })}</div>
                 </div>
                 <div>
-                  <div style={{ fontSize: 12 }}>En Yüksek Seri</div>
-                  <div style={{ fontWeight: 900, fontSize: 20 }}>{max} Gün</div>
+                  <div style={{ fontSize: 12 }}>{t('stats.maxStreak')}</div>
+                  <div style={{ fontWeight: 900, fontSize: 20 }}>{t('stats.days', { count: max })}</div>
                 </div>
               </div>
             </div>
@@ -67,40 +73,40 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
 
             <ActivityHeatmap stats={stats} />
 
-            <h3 style={{ margin: '4px 4px 0' }}>Oyun Geçmişi</h3>
+            <h3 style={{ margin: '4px 4px 0' }}>{t('stats.history')}</h3>
             {stats.map((s) => (
               <div key={s.id} className="stat-card">
                 <div className="top">
                   <b style={{ color: 'var(--on-bg)' }}>
-                    {s.gridSize}x{s.gridSize} - {s.difficulty}
+                    {s.gridSize}x{s.gridSize} - {difficultyLabel(s.difficulty, t)}
                     {s.mode === 'duel' && (
                       <span className="duel-tag">
-                        <Swords size={11} /> DÜELLO{s.duelRound ? ` • TUR ${s.duelRound}` : ''}
+                        <Swords size={11} /> {t('stats.duelTag')}{s.duelRound ? ` • ${t('stats.duelRound', { round: s.duelRound })}` : ''}
                       </span>
                     )}
                   </b>
-                  <span className="pts">{s.score} Puan</span>
+                  <span className="pts">{t('stats.points', { score: s.score })}</span>
                 </div>
                 {s.mode === 'duel' && (
                   <div className="duel-history-sub">
-                    {s.opponent ? `Rakip: ${s.opponent}` : 'Rakip: —'}
-                    {s.duelResult ? ` • ${duelKindLabel(s.duelResult)}` : ''}
+                    {s.opponent ? `${t('stats.opponent')}: ${s.opponent}` : `${t('stats.opponent')}: —`}
+                    {s.duelResult ? ` • ${duelKindLabel(s.duelResult, t)}` : ''}
                   </div>
                 )}
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8 }}>
-                  <span>Süre: {formatTime(s.timeTakenSeconds)}</span>
-                  <span>İpucu: {s.hintsUsed}</span>
+                  <span>{t('stats.durationLabel', { time: formatTime(s.timeTakenSeconds) })}</span>
+                  <span>{t('stats.hintsLabel', { hints: s.hintsUsed })}</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 12 }}>
                   {s.badge ? (
-                    <span className={s.badge === 'Başarısız' ? 'badge-pill bad' : 'badge-pill'} style={{ marginTop: 0 }}>
-                      {s.badge === 'Başarısız' ? <X size={13} /> : <Medal size={13} />} {s.badge}
+                    <span className={isFailedRating(s.badge) ? 'badge-pill bad' : 'badge-pill'} style={{ marginTop: 0 }}>
+                      {isFailedRating(s.badge) ? <X size={13} /> : <Medal size={13} />} {ratingLabel(s.badge, t)}
                     </span>
                   ) : (
                     <span />
                   )}
                   <span style={{ fontSize: 12, color: 'var(--on-surface-variant)' }}>
-                    {new Date(s.timestamp).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
+                    {new Date(s.timestamp).toLocaleString(locale(), { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </span>
                 </div>
               </div>
@@ -112,18 +118,18 @@ export function StatsScreen({ stats, streak, onNav }: { stats: GameStat[]; strea
   )
 }
 
-function duelKindLabel(k: DuelResultKind | null | undefined): string {
+function duelKindLabel(k: DuelResultKind | null | undefined, t: (key: string) => string): string {
   switch (k) {
     case 'solved':
-      return 'çözerek kazandın'
+      return t('stats.kindSolved')
     case 'opponent-failed':
-      return 'rakip 3 hata yaptı'
+      return t('stats.kindOppFailed')
     case 'walkover':
-      return 'hükmen'
+      return t('stats.kindWalkover')
     case 'lost':
-      return 'kaybettin'
+      return t('stats.kindLost')
     case 'draw':
-      return 'berabere'
+      return t('stats.kindDraw')
     default:
       return '—'
   }
@@ -131,34 +137,35 @@ function duelKindLabel(k: DuelResultKind | null | undefined): string {
 
 /** İstatistiklerdeki ayrı "Düello Karnesi" bölümü (hiç düello yoksa görünmez). */
 function DuelCard({ stats }: { stats: GameStat[] }) {
+  const { t } = useTranslation()
   const d = useMemo(() => duelSummary(stats), [stats])
   if (d.total === 0) return null
   return (
     <div className="card duel-summary">
       <h3>
-        <Swords size={16} /> Düello Karnesi
+        <Swords size={16} /> {t('stats.duelRecord')}
       </h3>
       <div className="duel-sum-cols">
         <div className="duel-sum-cell win">
           <b>{d.wins}</b>
-          <span>Galibiyet</span>
+          <span>{t('stats.win')}</span>
         </div>
         <div className="duel-sum-cell lose">
           <b>{d.losses}</b>
-          <span>Yenilgi</span>
+          <span>{t('stats.loss')}</span>
         </div>
         <div className="duel-sum-cell draw">
           <b>{d.draws}</b>
-          <span>Berabere</span>
+          <span>{t('stats.draw')}</span>
         </div>
       </div>
       <div className="duel-sum-meta">
-        <span>{d.total} tur oynandı</span>
+        <span>{t('stats.roundsPlayed', { count: d.total })}</span>
         <span>
-          {d.solvedWins} çözerek • {d.walkoverWins} hükmen
+          {t('stats.solvedWalkover', { solved: d.solvedWins, walkover: d.walkoverWins })}
         </span>
-        {d.fastestSeconds !== null && <span>En hızlı çözüm: {formatTime(d.fastestSeconds)}</span>}
-        {d.bestScore > 0 && <span>En yüksek puan: {d.bestScore}</span>}
+        {d.fastestSeconds !== null && <span>{t('stats.fastestSolve', { time: formatTime(d.fastestSeconds) })}</span>}
+        {d.bestScore > 0 && <span>{t('stats.bestScore', { score: d.bestScore })}</span>}
       </div>
       <div className="duel-sum-list">
         {d.recent.map((s) => {
@@ -167,10 +174,10 @@ function DuelCard({ stats }: { stats: GameStat[] }) {
           return (
             <div key={s.id} className="duel-sum-row">
               <span className={draw ? 'duel-res draw' : win ? 'duel-res win' : 'duel-res lose'}>
-                {draw ? 'B' : win ? 'G' : 'Y'}
+                {draw ? t('stats.resDraw') : win ? t('stats.resWin') : t('stats.resLoss')}
               </span>
-              <span className="duel-sum-opp">{s.opponent ?? 'Rakip'}</span>
-              <span className="duel-sum-kind">{duelKindLabel(s.duelResult)}</span>
+              <span className="duel-sum-opp">{s.opponent ?? t('stats.opponent')}</span>
+              <span className="duel-sum-kind">{duelKindLabel(s.duelResult, t)}</span>
               <span className="duel-sum-time">
                 {s.duelResult === 'solved' ? formatTime(s.timeTakenSeconds) : '—'}
               </span>
@@ -183,15 +190,16 @@ function DuelCard({ stats }: { stats: GameStat[] }) {
 }
 
 function WeeklyChart({ stats }: { stats: GameStat[] }) {
+  const { t } = useTranslation()
   const today = todayIndex()
   const days = Array.from({ length: 7 }, (_, k) => {
     const idx = today - (6 - k)
     const sum = stats.filter((s) => dayIndex(s.timestamp) === idx).reduce((a, s) => a + s.score, 0)
     const label =
       k === 6
-        ? 'Bugün'
+        ? t('stats.today')
         : dayIndexToNoon(idx)
-            .toLocaleDateString('tr-TR', { weekday: 'short' })
+            .toLocaleDateString(locale(), { weekday: 'short' })
             .replace('.', '')
             .slice(0, 3)
     return { label, sum }
@@ -201,7 +209,7 @@ function WeeklyChart({ stats }: { stats: GameStat[] }) {
 
   return (
     <div className="card">
-      <h3>Son 7 Günlük Puan</h3>
+      <h3>{t('stats.chartTitle')}</h3>
       <div className="chart">
         {days.map((d, i) => (
           <div key={i} className="bar-col">
@@ -228,14 +236,15 @@ function WeeklyChart({ stats }: { stats: GameStat[] }) {
 }
 
 const HEAT_WEEKS = 26
-const MONTHS_TR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara']
 
 function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
+  const { t } = useTranslation()
   const MS = 1000 * 60 * 60 * 24
   const now = new Date()
   now.setHours(12, 0, 0, 0)
   const todayIdx = (now.getDay() + 6) % 7 // Pazartesi=0
   const start = new Date(now.getTime() - ((HEAT_WEEKS - 1) * 7 + todayIdx) * MS)
+  const monthLabel = (m: number) => new Date(2021, m, 1).toLocaleDateString(locale(), { month: 'short' })
 
   const byDay = new Map<number, { games: number; score: number }>()
   for (const s of stats) {
@@ -271,9 +280,9 @@ function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
 
   return (
     <div className="card">
-      <h3>Aktivite</h3>
+      <h3>{t('stats.activity')}</h3>
       <div style={{ fontSize: 12, color: 'var(--on-surface-variant)', marginBottom: 12 }}>
-        Son 6 ay: {totalGames} oyun • {totalScore} puan
+        {t('stats.last6months', { games: totalGames, score: totalScore })}
       </div>
       <div className="heat-scroll">
         <div className="heat">
@@ -283,7 +292,7 @@ function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
             lastMonth = m
             return (
               <div key={w} className="heat-week">
-                <div className="heat-month">{showMonth ? MONTHS_TR[m] : ''}</div>
+                <div className="heat-month">{showMonth ? monthLabel(m) : ''}</div>
                 {days.map((d, i) => (
                   <div
                     key={i}
@@ -291,8 +300,9 @@ function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
                     title={
                       d.future
                         ? ''
-                        : `${d.date.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })}: ` +
-                          (d.games > 0 ? `${d.games} oyun, ${d.score} puan` : 'oynanmadı')
+                        : d.date.toLocaleDateString(locale(), { day: 'numeric', month: 'long' }) +
+                          ': ' +
+                          (d.games > 0 ? t('stats.heatGames', { games: d.games, score: d.score }) : t('stats.heatNoGames'))
                     }
                   />
                 ))}
@@ -302,17 +312,18 @@ function ActivityHeatmap({ stats }: { stats: GameStat[] }) {
         </div>
       </div>
       <div className="heat-legend">
-        <span>Az</span>
+        <span>{t('stats.less')}</span>
         {[0, 1, 2, 3, 4].map((l) => (
           <span key={l} className={`heat-cell lv${l}`} />
         ))}
-        <span>Çok</span>
+        <span>{t('stats.more')}</span>
       </div>
     </div>
   )
 }
 
 function BadgeTeaser({ stats, onNav }: { stats: GameStat[]; onNav: (n: 'game' | 'streak' | 'stats' | 'settings' | 'badges') => void }) {
+  const { t } = useTranslation()
   const unlocked = evaluateAchievements(stats).filter((e) => e.unlocked).length
   return (
     <button className="stat-card badge-teaser" onClick={() => onNav('badges')}>
@@ -320,8 +331,8 @@ function BadgeTeaser({ stats, onNav }: { stats: GameStat[]; onNav: (n: 'game' | 
         <Trophy size={24} />
       </span>
       <span style={{ flex: 1, textAlign: 'left' }}>
-        <b style={{ display: 'block', color: 'var(--on-bg)' }}>Rozetlerim</b>
-        <span style={{ fontSize: 12 }}>{unlocked}/{ACHIEVEMENTS.length} açıldı</span>
+        <b style={{ display: 'block', color: 'var(--on-bg)' }}>{t('stats.badgesMine')}</b>
+        <span style={{ fontSize: 12 }}>{t('stats.badgesUnlocked', { unlocked, total: ACHIEVEMENTS.length })}</span>
       </span>
       <span style={{ color: 'var(--primary)', fontWeight: 900 }}>→</span>
     </button>

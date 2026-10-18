@@ -50,7 +50,7 @@ export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: N
               className={cat === c.key ? 'chip sel' : 'chip'}
               onClick={() => setCat(c.key)}
             >
-              {c.label}
+              {t(`badges.categories.${c.key}`)}
             </button>
           ))}
         </div>
@@ -68,8 +68,8 @@ export function BadgesScreen({ stats, onNav }: { stats: GameStat[]; onNav: (n: N
                     </span>
                   )}
                 </div>
-                <b>{def.name}</b>
-                <span>{def.desc}</span>
+                <b>{t(`badges.defs.${def.id}.name`)}</b>
+                <span>{t(`badges.defs.${def.id}.desc`)}</span>
                 {def.target > 1 && !unlocked && (
                   <div className="badge-prog">
                     <div className="badge-prog-fill" style={{ width: `${(progress / def.target) * 100}%` }} />

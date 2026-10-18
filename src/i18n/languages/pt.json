@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
     "offline": "Você está offline — as pontuações ficam salvas neste dispositivo e sincronizam quando a internet voltar."
   },
-  "nav": {
-    "game": "Jogo",
-    "streak": "Sequência",
-    "stats": "Estatísticas",
-    "settings": "Configurações",
-    "badges": "Conquistas",
-    "shop": "Loja",
-    "duel": "Duelo"
-  },
+  "nav": {},
   "common": {
     "back": "Voltar",
-    "cancel": "Cancelar",
-    "save": "Salvar",
-    "delete": "Excluir",
     "loading": "Carregando…",
-    "error": "Erro",
-    "retry": "Tentar de novo",
-    "close": "Fechar",
     "copy": "Copiar",
-    "copied": "Copiado",
     "share": "Compartilhar",
-    "yes": "Sim",
-    "no": "Não",
-    "ok": "Ok"
+    "load": "Carregar"
+  },
+  "auth": {
+    "signIn": "Entrar com Google",
+    "googleUser": "Usuário do Google",
+    "defaultUser": "Usuário"
+  },
+  "sync": {
+    "syncing": "Sincronizando com a nuvem…",
+    "done": "Sincronização concluída ({{uploaded}} enviados, {{downloaded}} baixados).",
+    "walletMerged": "carteira combinada com a nuvem",
+    "settingsAdopted": "configurações obtidas da nuvem",
+    "backedUp": "Carteira e configurações salvas na nuvem.",
+    "error": "Erro de sincronização.",
+    "notConfigured": "O Firebase não está configurado. Adicione sua configuração web ao arquivo `.env` (veja o README).",
+    "signingIn": "Entrando com o Google…",
+    "signInSuccess": "Login com o Google concluído!",
+    "signInFailed": "Falha no login.",
+    "signedOut": "Sessão encerrada."
+  },
+  "difficulty": {
+    "KOLAY": "Fácil",
+    "ORTA": "Médio",
+    "ZOR": "Difícil"
+  },
+  "rating": {
+    "fast": "Mente Rápida",
+    "perfect": "Escolha Impecável",
+    "master": "Mestre do Sudoku",
+    "completed": "Concluído",
+    "failed": "Fracasso",
+    "streak3": "Sequência de 3 Dias: Vontade",
+    "streak7": "Sequência de 7 Dias: Persistência",
+    "streak30": "Sequência de 30 Dias: Lenda do Sudoku"
   },
   "settings": {
     "title": "CONFIGURAÇÕES",
     "theme": "Tema",
     "themeMode": "Modo do tema",
     "themeColor": "Cor do tema",
-    "sound": "Som",
+    "themeSystem": "Sistema",
+    "themeLight": "Claro",
+    "themeDark": "Escuro",
     "vibration": "Vibração",
     "language": "Idioma",
+    "languageTitle": "IDIOMA",
+    "interfaceLanguage": "Idioma da interface",
+    "languageNote": "Sua escolha fica salva neste dispositivo. O idioma padrão é o turco.",
     "difficulty": "Dificuldade",
     "hardcore": "Modo hardcore",
     "relaxation": "Modo relaxamento",
     "sync": "Sincronização",
     "signIn": "Entrar com Google",
     "signOut": "Sair",
-    "syncNow": "Sincronizar agora",
     "syncing": "Sincronizando…",
-    "deleteData": "Excluir dados",
-    "deleteConfirm": "Todas as suas estatísticas deste dispositivo serão excluídas permanentemente.",
-    "stats": "Ver estatísticas",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "NUVEM E CONTA GOOGLE",
+    "appearance": "APARÊNCIA",
+    "scanFromPhone": "ESCANEIE PELO SEU CELULAR!",
+    "howToPlay": "COMO JOGAR?",
+    "scoring": "SISTEMA DE PONTUAÇÃO",
+    "cloudOff": "Backup na nuvem desativado",
+    "cloudOffDesc": "Para entrar com o Google é preciso configurar o Firebase. Crie um arquivo `.env` na raiz do projeto e adicione seus valores `VITE_FIREBASE_*` (detalhes no README).",
+    "cloudOffHint": "Você pode jogar sem configuração — seu progresso fica salvo neste dispositivo.",
+    "cloudActive": "Sincronização com o Firebase Cloud ativa",
+    "cloudDesc": "Suas pontuações, sua sequência, as moedas da raposa, suas compras da loja (congelamentos, turbos, temas) e suas configurações ficam vinculadas à sua conta. Se você entrar com o Google em outro dispositivo, tudo volta.",
+    "syncBtn": "Sincronizar",
+    "signingIn": "Entrando…",
+    "signInBtn": "Entrar com Google",
+    "backupTitle": "Faça backup do seu progresso na nuvem",
+    "backupDesc": "Ao entrar com sua conta do Google, você pode guardar seu histórico de jogos, pontuações, sequências, conquistas, moedas da raposa, compras da loja e configurações na nuvem do Firebase. Mesmo trocando de dispositivo, nada se perde.",
+    "themeColorTitle": "COR DO TEMA",
+    "themeLocked": "Desbloqueia na loja ({{price}} moedas)",
+    "themeLockedNote": "Os temas Dourado e Rosa são desbloqueados na loja.",
+    "relaxationTitle": "Modo Relaxamento",
+    "relaxationSub": "Esconde o tempo, mas continua contando em segundo plano.",
+    "ambientTitle": "Sons ambiente",
+    "ambientSub": "Sons de chuva / lareira / café tocam suavemente durante o jogo (com o Modo Relaxamento).",
+    "ambientVolume": "Volume: {{percent}}%",
+    "hapticTitle": "Resposta tátil",
+    "hapticSub": "Vibração no celular e um clique leve no Mac.",
+    "hardcoreTitle": "Modo Hardcore",
+    "hardcoreSub": "Esconde o contador de erros e a cor das células erradas. A regra dos 3 erros continua valendo.",
+    "notificationsTitle": "Notificações",
+    "notificationsSub": "Os lembretes diários chegam em breve na versão web. Sua preferência fica salva.",
+    "viewStats": "VER ESTATÍSTICAS",
+    "deleteProgress": "EXCLUIR PROGRESSO",
+    "installTitle": "INSTALAR COMO APP",
+    "installed": "O FOXUDOKU está instalado. Bons jogos!",
+    "installDesc": "Adicione o FOXUDOKU à tela inicial: jogue offline e abra com um toque.",
+    "installBtn": "INSTALAR",
+    "installIos": "iPhone / iPad (Safari): Compartilhar → Adicionar à Tela de Início.",
+    "installAndroid": "Android (Chrome): menu → Instalar aplicativo.",
+    "installMac": "Mac (Chrome/Edge): o ícone de instalação na barra de endereços.",
+    "qrAlt": "Código QR do FOXUDOKU",
+    "qrHeading": "Para o momento de “o que você está jogando?”.",
+    "qrDesc": "Se alguém por perto ficar curioso, é só abrir a câmera: a raposa chega ao celular dela em 2 segundos.",
+    "htp1": "Os dígitos não podem se repetir em nenhuma linha, coluna ou caixa 3x3 ou 2x3.",
+    "htp2": "Você pode cometer no máximo 3 erros por jogo; no terceiro, você perde.",
+    "htp3": "Use uma dica quando travar. Você tem 3 dicas por jogo.",
+    "htp4": "Complete um quebra-cabeça por dia para manter sua sequência!",
+    "scoringWin": "Pontuação por vitória (fórmula: base - tempo - dicas)",
+    "scoringBase1": "Pontuação base: 6x6: Fácil (500), Médio (1000), Difícil (1500)",
+    "scoringBase2": "9x9: Fácil (1000), Médio (2000), Difícil (3000)",
+    "scoringTime": "Penalidade de tempo: -2 pontos por segundo",
+    "scoringHint": "Penalidade por dica: -15 pontos por dica, mínimo 100",
+    "scoringLose": "Penalidade por derrota",
+    "scoringLose1": "6x6: Fácil (-300), Médio (-150), Difícil (-50)",
+    "scoringLose2": "9x9: Fácil (-200), Médio (-100), Difícil (-25)",
+    "adminPanel": "Painel de administração",
+    "copyright": "© 2026 FOXUDOKU • Todos os direitos reservados",
+    "footerCloud": "sincronização na nuvem ativa",
+    "footerLocal": "Versão web • se você não estiver conectado, os dados ficam salvos neste navegador",
+    "deleteTitle": "Tem certeza?",
+    "deleteBody": "Todas as suas estatísticas neste dispositivo (jogos, pontuações, sequências, conquistas) serão excluídas permanentemente.",
+    "deleteBodyCloud": "A cópia na nuvem não é afetada.",
+    "deleteBtn": "EXCLUIR",
+    "cancelBtn": "CANCELAR",
+    "adminGateTitle": "Acesso do administrador",
+    "adminGateDesc": "Esta área é exclusiva do administrador. Digite a senha de administrador para continuar.",
+    "adminPwPlaceholder": "Senha",
+    "adminEnter": "ENTRAR",
+    "adminDefault": "Senha padrão: foxu (pode ser alterada no código).",
+    "adminErrAccount": "Você precisa entrar com a conta Google de administrador.",
+    "adminErrPw": "Senha incorreta."
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "Toque para descobrir uma curiosidade",
+    "foxInfo": "Curiosidade da raposa",
+    "foxSays": "A raposa diz",
+    "streaksTitle": "Sequência",
+    "shopTitle": "Loja",
+    "myAccount": "Minha conta",
+    "googleSignIn": "Entrar com Google",
+    "newGameTitle": "Iniciar um novo jogo",
+    "settingsTitle": "Configurações",
+    "mistakesProgress": "ERROS: {{mistakes}}/{{limit}}",
+    "armorActive": "Armadura ativa",
+    "goldenDice": "Dado dourado",
+    "freeHint": "Dica grátis",
+    "cellAria": "célula {{row}}-{{col}}",
+    "kbKeyboard": "Teclado:",
+    "kbType": "digitar",
+    "kbSelect": "selecionar",
+    "kbErase": "apagar",
+    "kbUndo": "desfazer",
+    "kbHint": "dica",
+    "duelButton": "DUELO",
+    "duelTitle": "Duelo",
+    "wonTitle": "Parabéns, você venceu!",
+    "lostTitle": "Fim de jogo. Você perdeu.",
+    "timeLabel": "Tempo",
+    "scoreLabel": "Pontuação",
     "newGame": "Novo jogo",
-    "mistakes": "Erros",
-    "time": "Tempo",
-    "hints": "Dicas",
-    "undo": "Desfazer",
-    "erase": "Apagar",
-    "hint": "Dica",
-    "won": "Você venceu!",
-    "lost": "Você perdeu",
-    "score": "Pontuação",
-    "duel": "DUELO"
+    "stats": "Estatísticas",
+    "streak": "Sequência",
+    "newBadgeTitle": "Você ganhou uma nova conquista!",
+    "unlockSuccess": "Ótimo!",
+    "allBadges": "Todas as conquistas",
+    "copyDone": "Copiado!",
+    "shareScore": "Compartilhar pontuação",
+    "shareTitle": "Minha pontuação no FOXUDOKU",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} pontos, tempo {{time}}, dicas {{hints}}. Jogue também: https://foxudoku.web.app",
+    "shareBadge": ", conquista: {{badge}}"
+  },
+  "controls": {
+    "undo": "DESFAZER",
+    "erase": "APAGAR",
+    "hint": "DICA"
+  },
+  "onboarding": {
+    "step1Title": "Toque no tabuleiro e digite o número",
+    "step1Text": "Toque em uma célula vazia e escolha um dígito embaixo. Cada linha, coluna e caixa contém cada dígito uma vez. Se você tiver teclado, as teclas 1-9 também funcionam.",
+    "step2Title": "3 erros, 3 dicas",
+    "step2Text": "3 erros encerram o jogo, mas desfazer é ilimitado. Use uma dica se travar; cada quebra-cabeça que você termina rende moedas e conquistas.",
+    "step3Title": "Jogue todos os dias e aumente sua sequência",
+    "step3Text": "Uma vitória por dia mantém sua sequência. Se você perder um dia, um congelamento a salva — não esqueça de comprar um na loja. Bons jogos, a raposa está com você!",
+    "back": "Voltar",
+    "next": "Avançar",
+    "skip": "Pular",
+    "done": "Começar a jogar"
+  },
+  "stats": {
+    "title": "ESTATÍSTICAS",
+    "historyTitle": "ESTATÍSTICAS ANTERIORES",
+    "games": "Jogos",
+    "totalScore": "Pontuação total",
+    "duelRecord": "Histórico de duelos",
+    "noGames": "Nenhum jogo disputado ainda.",
+    "gamesPlayed": "{{count}} jogos disputados",
+    "currentStreak": "Sequência atual",
+    "maxStreak": "Maior sequência",
+    "days": "{{count}} dias",
+    "history": "Histórico de jogos",
+    "duelTag": "DUELO",
+    "duelRound": "RODADA {{round}}",
+    "points": "{{score}} pontos",
+    "opponent": "Oponente",
+    "durationLabel": "Tempo: {{time}}",
+    "hintsLabel": "Dicas: {{hints}}",
+    "win": "Vitória",
+    "loss": "Derrota",
+    "draw": "Empate",
+    "roundsPlayed": "{{count}} rodadas disputadas",
+    "solvedWalkover": "{{solved}} resolvendo • {{walkover}} por W.O.",
+    "fastestSolve": "Resolução mais rápida: {{time}}",
+    "bestScore": "Melhor pontuação: {{score}}",
+    "chartTitle": "Pontuação dos últimos 7 dias",
+    "today": "Hoje",
+    "activity": "Atividade",
+    "last6months": "Últimos 6 meses: {{games}} jogos • {{score}} pontos",
+    "less": "Menos",
+    "more": "Mais",
+    "heatNoGames": "sem jogos",
+    "heatGames": "{{games}} jogos, {{score}} pontos",
+    "badgesMine": "Minhas conquistas",
+    "badgesUnlocked": "{{unlocked}}/{{total}} desbloqueadas",
+    "kindSolved": "venceu resolvendo",
+    "kindOppFailed": "o oponente cometeu 3 erros",
+    "kindWalkover": "por W.O.",
+    "kindLost": "você perdeu",
+    "kindDraw": "empate",
+    "resWin": "V",
+    "resLoss": "D",
+    "resDraw": "E"
+  },
+  "streak": {
+    "title": "Sequências",
+    "currentStreak": "Sua sequência atual",
+    "howItWorks": "Como funciona a sequência?",
+    "howItWorksDetail": "Sua sequência só avança no dia em que você completa um quebra-cabeça de Sudoku. Não esqueça de jogar todos os dias para não perder a sequência atual!",
+    "days": "{{count}} dias",
+    "coinsFreezes": "{{coins}} moedas • {{freezes}} congelamentos",
+    "viewStats": "VER ESTATÍSTICAS"
+  },
+  "badges": {
+    "title": "Conquistas",
+    "unlocked": "Conquistadas",
+    "all": "Todas",
+    "back": "Voltar",
+    "categories": {
+      "oyun": "Jogabilidade",
+      "seri": "Sequência",
+      "skor": "Pontuação",
+      "hiz": "Velocidade",
+      "ustalik": "Maestria",
+      "zorluk": "Dificuldade",
+      "tahta": "Tabuleiro",
+      "rozet": "Conquistas",
+      "ozel": "Especiais"
+    },
+    "defs": {
+      "first-win": {
+        "name": "Aquecimento",
+        "desc": "Complete seu primeiro quebra-cabeça"
+      },
+      "wins-5": {
+        "name": "Jogador assíduo",
+        "desc": "Complete 5 quebra-cabeças"
+      },
+      "wins-10": {
+        "name": "Determinado",
+        "desc": "Complete 10 quebra-cabeças"
+      },
+      "wins-25": {
+        "name": "Maratonista",
+        "desc": "Complete 25 quebra-cabeças"
+      },
+      "wins-50": {
+        "name": "Corredor",
+        "desc": "Complete 50 quebra-cabeças"
+      },
+      "wins-100": {
+        "name": "Lenda do Sudoku",
+        "desc": "Complete 100 quebra-cabeças"
+      },
+      "streak-2": {
+        "name": "Faísca",
+        "desc": "Alcance uma sequência de 2 dias"
+      },
+      "streak-3": {
+        "name": "Acendendo",
+        "desc": "Alcance uma sequência de 3 dias"
+      },
+      "streak-7": {
+        "name": "Uma semana",
+        "desc": "Alcance uma sequência de 7 dias"
+      },
+      "streak-14": {
+        "name": "Duas semanas",
+        "desc": "Alcance uma sequência de 14 dias"
+      },
+      "streak-30": {
+        "name": "Um mês",
+        "desc": "Alcance uma sequência de 30 dias"
+      },
+      "streak-100": {
+        "name": "Cem dias",
+        "desc": "Alcance uma sequência de 100 dias"
+      },
+      "total-1k": {
+        "name": "Mil",
+        "desc": "Acumule 1.000 pontos no total"
+      },
+      "total-10k": {
+        "name": "Dez mil",
+        "desc": "Acumule 10.000 pontos no total"
+      },
+      "total-50k": {
+        "name": "Cinquenta mil",
+        "desc": "Acumule 50.000 pontos no total"
+      },
+      "total-100k": {
+        "name": "Cem mil",
+        "desc": "Acumule 100.000 pontos no total"
+      },
+      "single-2500": {
+        "name": "Voo alto",
+        "desc": "Faça 2.500 pontos ou mais em um jogo"
+      },
+      "single-2900": {
+        "name": "Quase perfeito",
+        "desc": "Faça 2.900 pontos ou mais em um jogo"
+      },
+      "fast-5": {
+        "name": "Apressado",
+        "desc": "Termine em menos de 5 minutos"
+      },
+      "fast-3": {
+        "name": "Vento",
+        "desc": "Termine em menos de 3 minutos"
+      },
+      "fast-2": {
+        "name": "Raio",
+        "desc": "Termine em menos de 2 minutos"
+      },
+      "mini-90": {
+        "name": "Foguete pequeno",
+        "desc": "Termine o 6x6 em menos de 90 segundos"
+      },
+      "nohint-1": {
+        "name": "Sozinho",
+        "desc": "Termine um quebra-cabeça sem dicas"
+      },
+      "nohint-10": {
+        "name": "Independente",
+        "desc": "Termine 10 quebra-cabeças sem dicas"
+      },
+      "nohint-25": {
+        "name": "Mente pura",
+        "desc": "Termine 25 quebra-cabeças sem dicas"
+      },
+      "all-hints": {
+        "name": "Tente todos os caminhos",
+        "desc": "Vença usando as três dicas"
+      },
+      "easy-first": {
+        "name": "Caçador de fáceis",
+        "desc": "Vença no nível FÁCIL"
+      },
+      "medium-first": {
+        "name": "Meio-termo",
+        "desc": "Vença no nível MÉDIO"
+      },
+      "hard-first": {
+        "name": "Amante do difícil",
+        "desc": "Vença no nível DIFÍCIL"
+      },
+      "medium-10": {
+        "name": "Mestre do nível médio",
+        "desc": "Vença 10 jogos no nível MÉDIO"
+      },
+      "hard-10": {
+        "name": "Mestre do nível difícil",
+        "desc": "Vença 10 jogos no nível DIFÍCIL"
+      },
+      "hard-25": {
+        "name": "Mestre",
+        "desc": "Vença 25 jogos no nível DIFÍCIL"
+      },
+      "all-diff": {
+        "name": "Colecionador",
+        "desc": "Vença nos três níveis"
+      },
+      "board6": {
+        "name": "Seis",
+        "desc": "Vença em um tabuleiro 6x6"
+      },
+      "board9": {
+        "name": "Nove",
+        "desc": "Vença em um tabuleiro 9x9"
+      },
+      "board6-25": {
+        "name": "Especialista mini",
+        "desc": "Vença 25 vezes no 6x6"
+      },
+      "board9-25": {
+        "name": "Especialista clássico",
+        "desc": "Vença 25 vezes no 9x9"
+      },
+      "b-hizli": {
+        "name": "Conquista de velocidade",
+        "desc": "Ganhe a conquista “Mente Rápida”"
+      },
+      "b-kusursuz": {
+        "name": "Conquista impecável",
+        "desc": "Ganhe a conquista “Escolha Impecável”"
+      },
+      "b-usta": {
+        "name": "Conquista de mestre",
+        "desc": "Ganhe a conquista “Mestre do Sudoku”"
+      },
+      "b-tamam": {
+        "name": "Finalizador",
+        "desc": "Ganhe a conquista “Concluído”"
+      },
+      "b-3": {
+        "name": "Conquista de sequência: vontade",
+        "desc": "Ganhe a conquista de sequência de 3 dias"
+      },
+      "b-7": {
+        "name": "Conquista de sequência: persistência",
+        "desc": "Ganhe a conquista de sequência de 7 dias"
+      },
+      "b-30": {
+        "name": "Conquista de sequência: lenda",
+        "desc": "Ganhe a conquista de sequência de 30 dias"
+      },
+      "b-seven": {
+        "name": "Coleção de sete",
+        "desc": "Junte 7 conquistas de jogo diferentes"
+      },
+      "first-loss": {
+        "name": "Lição um",
+        "desc": "Perca seu primeiro jogo (todo mundo perde!)"
+      },
+      "loss-10": {
+        "name": "Inabalável",
+        "desc": "Perca 10 vezes sem desistir"
+      },
+      "comeback": {
+        "name": "Virada",
+        "desc": "Vença logo depois de um jogo que você perdeu"
+      },
+      "exact-100": {
+        "name": "No limite",
+        "desc": "Vença com exatamente 100 pontos"
+      },
+      "night": {
+        "name": "Coruja",
+        "desc": "Vença entre 00:00 e 05:00"
+      },
+      "early": {
+        "name": "Madrugador",
+        "desc": "Vença entre 05:00 e 08:00"
+      },
+      "weekend-5": {
+        "name": "Guerreiro de fim de semana",
+        "desc": "Vença 5 vezes em um fim de semana"
+      },
+      "monday": {
+        "name": "Motivação de segunda",
+        "desc": "Vença em uma segunda-feira"
+      },
+      "hints-100": {
+        "name": "Visita guiada",
+        "desc": "Use 100 dicas no total"
+      }
+    }
+  },
+  "shop": {
+    "title": "Loja",
+    "buy": "Comprar",
+    "intro1Prefix": "Você também ganha 10 + pontuação/100 ao final de cada rodada.",
+    "intro1Suffix": "",
+    "intro2": "Os itens da loja podem ser comprados como presente ou com moedas.",
+    "bought": "{{name}} comprado.",
+    "insufficient": "Saldo insuficiente!",
+    "useNext": "Usar o próximo",
+    "locked": "Bloqueado",
+    "unlocked": "Desbloqueado",
+    "buyNames": {
+      "freeze": "Congelamento",
+      "shield": "Escudo",
+      "hint": "Dica",
+      "mult": "Dado dourado",
+      "freehint": "Dica grátis",
+      "opener": "Abertura automática",
+      "gold": "Tema dourado",
+      "rose": "Tema rosa",
+      "ambientRain": "Chuva",
+      "ambientFire": "Lareira",
+      "ambientCafe": "Café",
+      "ambientStorm": "Tempestade",
+      "ambientOcean": "Oceano",
+      "ambientForest": "Floresta",
+      "ambientLibrary": "Biblioteca",
+      "ambientSnow": "Neve"
+    },
+    "items": {
+      "freeze": {
+        "name": "Congelamento (150 moedas)",
+        "desc": "2 congelamentos para não perder sua sequência. Se você perder um dia, a sequência é salva."
+      },
+      "shield": {
+        "name": "Escudo (60 moedas)",
+        "desc": "3 escudos. Permite +1 erro em uma rodada (armadura)."
+      },
+      "hint": {
+        "name": "Dica (40 moedas)",
+        "desc": "Dicas ilimitadas. Você tem 3 dicas por rodada."
+      },
+      "mult": {
+        "name": "Dado dourado (100 moedas)",
+        "desc": "3 dados. Multiplica sua pontuação por 1,5 em uma rodada."
+      },
+      "freehint": {
+        "name": "Dica grátis (80 moedas)",
+        "desc": "Dicas grátis ilimitadas. Use uma dica sem perder pontos."
+      },
+      "opener": {
+        "name": "Abertura automática (50 moedas)",
+        "desc": "3 usos. Revela uma célula automaticamente em um novo jogo."
+      },
+      "gold": {
+        "name": "Tema dourado (300 moedas)",
+        "desc": "Desbloqueia o tema na cor dourada."
+      },
+      "rose": {
+        "name": "Tema rosa (300 moedas)",
+        "desc": "Desbloqueia o tema na cor rosa."
+      },
+      "ambientRain": {
+        "name": "Chuva (150 moedas)",
+        "desc": "Som suave de chuva durante o jogo."
+      },
+      "ambientFire": {
+        "name": "Lareira (150 moedas)",
+        "desc": "Som suave de lareira durante o jogo."
+      },
+      "ambientCafe": {
+        "name": "Café (200 moedas)",
+        "desc": "Som suave de café durante o jogo."
+      },
+      "ambientStorm": {
+        "name": "Tempestade (150 moedas)",
+        "desc": "Som suave de tempestade durante o jogo."
+      },
+      "ambientOcean": {
+        "name": "Oceano (150 moedas)",
+        "desc": "Som suave de oceano durante o jogo."
+      },
+      "ambientForest": {
+        "name": "Floresta (150 moedas)",
+        "desc": "Som suave de floresta durante o jogo."
+      },
+      "ambientLibrary": {
+        "name": "Biblioteca (100 moedas)",
+        "desc": "Ambiente silencioso e suave durante o jogo."
+      },
+      "ambientSnow": {
+        "name": "Neve (150 moedas)",
+        "desc": "Som suave de neve durante o jogo."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Algo deu errado.",
+    "notConfigured": "O Firebase não está configurado. Adicione sua configuração web ao arquivo `.env` (veja o README).",
+    "firebaseInit": "O Firebase não está configurado.",
+    "signInCancelled": "O login foi cancelado.",
+    "popupBlocked": "A janela pop-up foi bloqueada. Permita no navegador e tente de novo.",
+    "domainNotAuthorized": "Este endereço não está autorizado no Firebase. Adicione-o em Console → Authentication → Authorized domains.",
+    "offlineSignIn": "Sem conexão com a internet. Não é possível entrar offline, mas você pode jogar.",
+    "signInFailed": "Falha no login com o Google.",
+    "duelNoCloud": "Sem conexão com a nuvem. O duelo precisa de internet e login com o Google.",
+    "duelEmptyCode": "Nenhum código de sala livre encontrado, tente de novo.",
+    "duelRoomNotFound": "Sala não encontrada. Confira o código.",
+    "duelRoomUnreadable": "Não foi possível ler a sala.",
+    "duelRoomFull": "A sala está cheia."
   },
   "duel": {
-    "title": "DUELO",
     "createRoom": "Criar sala",
     "joinRoom": "Entrar na sala",
     "roomCode": "Código da sala",
     "waiting": "Aguardando oponente…",
-    "startIn": "O jogo está começando…",
     "round": "Rodada",
     "you": "VOCÊ",
     "opponent": "OPONENTE",
@@ -81,44 +607,158 @@
     "newRoom": "NOVA SALA",
     "home": "INÍCIO",
     "opponentOffline": "Oponente offline",
-    "opponentPlaying": "Oponente jogando",
-    "connectionPending": "Aguardando conexão…",
+    "opponentPlaying": "Oponente em jogo",
+    "connectionPending": "Conectando…",
     "connectionError": "Não foi possível conectar à sala — verifique sua internet.",
-    "sameAccount": "Esta conta já criou a sala. Não dá para usar duas contas no mesmo navegador: para o segundo dispositivo, abra uma janela anônima (ou outro navegador).",
-    "random": "ALEATÓRIO"
+    "sameAccount": "Esta conta já criou a sala. Não dá para usar duas contas no mesmo navegador: abra uma janela anônima (ou outro navegador) para o segundo dispositivo.",
+    "random": "ALEATÓRIO",
+    "noteSetup": "Ao criar uma sala você recebe um código de 4 letras; compartilhe-o e a outra pessoa digita.",
+    "notePayShare": "Peça para o oponente escanear este código",
+    "notePremature": "Seu oponente cometeu 3 erros — a rodada é sua.",
+    "noteWalkoverYou": "Seu oponente se desconectou — você venceu por W.O.",
+    "noteWalkoverOpp": "Você se desconectou — a rodada vai para o oponente.",
+    "note3Hata": "Você cometeu 3 erros.",
+    "noteOppFaster": "Seu oponente foi mais rápido ({{time}}).",
+    "noteDraw": "Nenhum de vocês terminou a rodada.",
+    "noteResultYou": "Você resolveu o quebra-cabeça, a rodada é sua.",
+    "noteResultOpp": "Seu oponente resolveu o quebra-cabeça.",
+    "noteResultDraw": "Empate",
+    "online": "online",
+    "chipDone": "pronto • {{time}}",
+    "threeMistakes": "3 erros",
+    "cells": "células",
+    "mistakesUnit": "erros",
+    "finishSaveError": "Não foi possível salvar o resultado — verifique sua conexão com a internet.",
+    "enterRoomCode": "Digite o código da sala (4 letras).",
+    "rematchSendError": "Não foi possível enviar o pedido de revanche.",
+    "rematchStartError": "Não foi possível iniciar a revanche.",
+    "shareText": "Duelo FOXUDOKU! Código da sala: {{code}} — {{link}}",
+    "shareTitle": "Duelo FOXUDOKU",
+    "signinIntro1": "Resolva o mesmo quebra-cabeça em dois dispositivos; quem terminar primeiro vence. Quem cometer 3 erros perde a rodada.",
+    "signinIntro2": "Quando uma rodada termina, você pode pedir revanche: se o outro aceitar, uma nova rodada começa para os dois ao mesmo tempo.",
+    "signinIntro3": "Para duelar você precisa entrar com o Google (endereço de pareamento).",
+    "boardLabel": "TABULEIRO",
+    "join": "ENTRAR",
+    "lobbyNote": "As rodadas que você resolve em um duelo contam para sua pontuação e sua sequência; as rodadas que você vence porque o oponente errou são registradas como “W.O.” (sem pontos e sem sequência).",
+    "roomClosed": "Sala fechada",
+    "roomClosedNote": "A sala não foi encontrada ou o criador a fechou.",
+    "goBack": "VOLTAR",
+    "preparingRound": "Preparando um novo quebra-cabeça — a contagem regressiva começa já…",
+    "qrAlt": "Código QR da sala",
+    "youSuffix": "(você)",
+    "opponentHere": "O oponente está aqui — o jogo começa já…",
+    "waitingShareNote": "Aguardando o oponente. Compartilhe o código da sala e peça para digitar em “Entrar na sala”.",
+    "mistakesLabel": "ERROS:",
+    "loadingBoard": "Preparando o quebra-cabeça…",
+    "noteYouFaster": "Você foi mais rápido — o oponente levou {{time}}.",
+    "resultWin": "VOCÊ VENCEU A RODADA!",
+    "resultLoss": "VOCÊ PERDEU A RODADA",
+    "roundMatchScore": "RODADA {{round}} • PLACAR",
+    "drawCount": "{{count}} empates",
+    "opponentLeft": "Seu oponente saiu — crie uma nova sala para continuar.",
+    "rematchExpired": "O pedido de revanche expirou.",
+    "rematchWants": "quer revanche!",
+    "requestUnanswered": "O pedido não foi respondido.",
+    "requestAgain": "PEDIR DE NOVO",
+    "rematchSent": "Pedido de revanche enviado — aguardando aprovação…",
+    "cancelRequest": "CANCELAR PEDIDO",
+    "rematchRejected": "Seu pedido de revanche foi recusado."
   },
-  "stats": {
-    "title": "ESTATÍSTICAS",
-    "games": "Jogos",
-    "wins": "Vitórias",
-    "losses": "Derrotas",
-    "bestTime": "Melhor tempo",
-    "averageTime": "Tempo médio",
-    "totalScore": "Pontuação total",
-    "streak": "Sequência",
-    "duelRecord": "Histórico de duelos"
-  },
-  "badges": {
-    "title": "CONQUISTAS"
-  },
-  "shop": {
-    "title": "LOJA",
-    "coins": "Moedas da Raposa",
-    "buy": "Comprar",
-    "owned": "Possuído"
-  },
-  "onboarding": {
-    "next": "Próximo",
-    "skip": "Pular",
-    "done": "Começar"
-  },
-  "auth": {
-    "signIn": "Entrar com Google",
-    "signOut": "Sair",
-    "notSignedIn": "Não conectado"
-  },
-  "errors": {
-    "generic": "Algo deu errado.",
-    "network": "Verifique sua conexão com a internet."
+  "admin": {
+    "title": "PAINEL DE ADMINISTRAÇÃO",
+    "role": "ADMINISTRADOR",
+    "back": "VOLTAR",
+    "refresh": "Atualizar",
+    "load": "Carregar",
+    "exportCsv": "Baixar CSV",
+    "exportError": "Erro ao exportar: {{message}}",
+    "error": "Erro: {{message}}",
+    "unknownError": "desconhecido",
+    "unnamed": "(sem nome)",
+    "noRecords": "Nenhum registro.",
+    "accessDenied": "Acesso negado",
+    "accessDeniedNote": "Este painel só pode ser acessado com a conta de administrador. Você precisa estar conectado com a conta Google de administrador ({{email}}).",
+    "tab": {
+      "general": "Geral",
+      "announcement": "Anúncio",
+      "player": "Jogador",
+      "rooms": "Salas",
+      "features": "Recursos",
+      "self": "Eu",
+      "leaderboard": "Ranking",
+      "log": "Log"
+    },
+    "stats": {
+      "title": "Estatísticas gerais",
+      "players": "JOGADORES",
+      "rooms": "SALAS (total)",
+      "activeRooms": "SALAS ATIVAS",
+      "notePrefix": "Obs.: o número de jogadores é lido da coleção",
+      "noteSuffix": " do Firestore. Os jogadores precisam estar conectados para que o documento meta seja gravado."
+    },
+    "announcement": {
+      "title": "Publicar anúncio",
+      "note": "Se você salvar um texto vazio, o anúncio é removido. Exibido para todos os jogadores.",
+      "placeholder": "Texto do anúncio…",
+      "publish": "PUBLICAR",
+      "publishing": "Salvando…",
+      "clear": "LIMPAR",
+      "saved": "Salvo."
+    },
+    "player": {
+      "title": "Busca de jogadores",
+      "searchPlaceholder": "Busque por e-mail, nome ou UID…",
+      "empty": "Nenhum registro ou resultado de busca vazio.",
+      "meta": "Jogos: {{games}} • Pontuação: {{score}} • UID: {{uid}}…",
+      "detail": "Detalhes",
+      "ban": "Bloquear",
+      "unban": "Desbloquear",
+      "notePrefix": "A lista de jogadores é lida da coleção",
+      "noteSuffix": " do Firestore (somente administradores)."
+    },
+    "rooms": {
+      "title": "Salas de duelo ao vivo",
+      "cleanup": "Excluir salas com 24h+ / encerradas",
+      "cleaning": "Limpando…",
+      "cleanupDone": "{{total}} salas excluídas (com mais de 24 horas ou encerradas).",
+      "cleanupLog": "{{total}} salas",
+      "empty": "Nenhuma sala.",
+      "round": "RODADA {{round}}"
+    },
+    "features": {
+      "title": "Chaves de recursos",
+      "note": "As alterações são salvas na hora. São lidas e aplicadas no cliente.",
+      "on": "ATIVADO",
+      "off": "DESATIVADO",
+      "labels": {
+        "duel": "Modo duelo",
+        "shop": "Loja",
+        "stats": "Estatísticas",
+        "onboarding": "Boas-vindas (onboarding)",
+        "maintenance": "Modo manutenção"
+      }
+    },
+    "leaderboard": {
+      "title": "Ranking",
+      "games": "{{total}} jogos"
+    },
+    "log": {
+      "title": "Log de administração"
+    },
+    "self": {
+      "title": "Me dar moedas / dicas ilimitadas",
+      "note": "Enche sua carteira ao máximo (999999 moedas da raposa, 99 dicas, 99 dicas grátis, todos os turbos e temas desbloqueados). Também sincroniza com a nuvem.",
+      "grant": "MAXIMIZAR",
+      "current": "Atual: {{coins}} moedas da raposa • {{hints}} dicas • {{freeHints}} dicas grátis"
+    },
+    "detail": {
+      "games": "Número de jogos: {{total}} (rodadas registradas)",
+      "totalScore": "Pontuação total: {{score}}",
+      "metaGames": "Jogos registrados (meta): {{games}}",
+      "status": "Status: {{status}}",
+      "banned": "BLOQUEADO",
+      "active": "Ativo",
+      "close": "FECHAR"
+    }
   }
 }

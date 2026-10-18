@@ -18,6 +18,14 @@ export interface Wallet {
   useOpenerNext: boolean
   goldUnlocked: boolean
   roseUnlocked: boolean
+  ambientRain: boolean
+  ambientFire: boolean
+  ambientCafe: boolean
+  ambientStorm: boolean
+  ambientOcean: boolean
+  ambientForest: boolean
+  ambientLibrary: boolean
+  ambientSnow: boolean
   freezeLog: Record<string, true>
 }
 
@@ -29,6 +37,14 @@ export const FREEHINT_PRICE = 80
 export const OPENER_PRICE = 50
 export const GOLD_PRICE = 300
 export const ROSE_PRICE = 300
+export const AMBIENT_RAIN_PRICE = 150
+export const AMBIENT_FIRE_PRICE = 150
+export const AMBIENT_CAFE_PRICE = 200
+export const AMBIENT_STORM_PRICE = 150
+export const AMBIENT_OCEAN_PRICE = 150
+export const AMBIENT_FOREST_PRICE = 150
+export const AMBIENT_LIBRARY_PRICE = 100
+export const AMBIENT_SNOW_PRICE = 150
 export const MAX_FREEZES = 2
 export const MAX_BUFFS = 3
 
@@ -50,6 +66,14 @@ const DEFAULTS: Wallet = {
   useOpenerNext: false,
   goldUnlocked: false,
   roseUnlocked: false,
+  ambientRain: false,
+  ambientFire: false,
+  ambientCafe: false,
+  ambientStorm: false,
+  ambientOcean: false,
+  ambientForest: false,
+  ambientLibrary: false,
+  ambientSnow: false,
   freezeLog: {},
 }
 
@@ -93,6 +117,14 @@ export function parseWallet(raw: unknown): Wallet {
     useOpenerNext: b(v.useOpenerNext),
     goldUnlocked: b(v.goldUnlocked),
     roseUnlocked: b(v.roseUnlocked),
+    ambientRain: b(v.ambientRain),
+    ambientFire: b(v.ambientFire),
+    ambientCafe: b(v.ambientCafe),
+    ambientStorm: b(v.ambientStorm),
+    ambientOcean: b(v.ambientOcean),
+    ambientForest: b(v.ambientForest),
+    ambientLibrary: b(v.ambientLibrary),
+    ambientSnow: b(v.ambientSnow),
     freezeLog: typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
   }
 }
@@ -120,6 +152,14 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     useOpenerNext: a.useOpenerNext || b.useOpenerNext,
     goldUnlocked: a.goldUnlocked || b.goldUnlocked,
     roseUnlocked: a.roseUnlocked || b.roseUnlocked,
+    ambientRain: a.ambientRain || b.ambientRain,
+    ambientFire: a.ambientFire || b.ambientFire,
+    ambientCafe: a.ambientCafe || b.ambientCafe,
+    ambientStorm: a.ambientStorm || b.ambientStorm,
+    ambientOcean: a.ambientOcean || b.ambientOcean,
+    ambientForest: a.ambientForest || b.ambientForest,
+    ambientLibrary: a.ambientLibrary || b.ambientLibrary,
+    ambientSnow: a.ambientSnow || b.ambientSnow,
     freezeLog: { ...a.freezeLog, ...b.freezeLog },
   }
   // Stoğu kalmayan "sonraki oyunda kullan" bayrağını temizle
@@ -139,7 +179,7 @@ export function earnForGame(won: boolean, score: number): Wallet {
   return w
 }
 
-export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose'
+export type ShopItem = 'freeze' | 'shield' | 'hint' | 'mult' | 'freehint' | 'opener' | 'gold' | 'rose' | 'ambientRain' | 'ambientFire' | 'ambientCafe' | 'ambientStorm' | 'ambientOcean' | 'ambientForest' | 'ambientLibrary' | 'ambientSnow'
 
 export function buyItem(item: ShopItem): Wallet {
   const w = loadWallet()
@@ -167,6 +207,30 @@ export function buyItem(item: ShopItem): Wallet {
   } else if (item === 'rose' && w.coins >= ROSE_PRICE && !w.roseUnlocked) {
     w.coins -= ROSE_PRICE
     w.roseUnlocked = true
+  } else if (item === 'ambientRain' && w.coins >= AMBIENT_RAIN_PRICE && !w.ambientRain) {
+    w.coins -= AMBIENT_RAIN_PRICE
+    w.ambientRain = true
+  } else if (item === 'ambientFire' && w.coins >= AMBIENT_FIRE_PRICE && !w.ambientFire) {
+    w.coins -= AMBIENT_FIRE_PRICE
+    w.ambientFire = true
+  } else if (item === 'ambientCafe' && w.coins >= AMBIENT_CAFE_PRICE && !w.ambientCafe) {
+    w.coins -= AMBIENT_CAFE_PRICE
+    w.ambientCafe = true
+  } else if (item === 'ambientStorm' && w.coins >= AMBIENT_STORM_PRICE && !w.ambientStorm) {
+    w.coins -= AMBIENT_STORM_PRICE
+    w.ambientStorm = true
+  } else if (item === 'ambientOcean' && w.coins >= AMBIENT_OCEAN_PRICE && !w.ambientOcean) {
+    w.coins -= AMBIENT_OCEAN_PRICE
+    w.ambientOcean = true
+  } else if (item === 'ambientForest' && w.coins >= AMBIENT_FOREST_PRICE && !w.ambientForest) {
+    w.coins -= AMBIENT_FOREST_PRICE
+    w.ambientForest = true
+  } else if (item === 'ambientLibrary' && w.coins >= AMBIENT_LIBRARY_PRICE && !w.ambientLibrary) {
+    w.coins -= AMBIENT_LIBRARY_PRICE
+    w.ambientLibrary = true
+  } else if (item === 'ambientSnow' && w.coins >= AMBIENT_SNOW_PRICE && !w.ambientSnow) {
+    w.coins -= AMBIENT_SNOW_PRICE
+    w.ambientSnow = true
   }
   saveWallet(w)
   return w

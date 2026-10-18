@@ -813,3 +813,19 @@ kbd {
   .admin-sidebar .btn { width: 100%; justify-content: flex-start; text-align: left; }
   .admin-content { max-width: none; }
 }
+
+/* ── Arapça / RTL ince ayarları ─────────────────────────────────────────────
+   Sayfa yönü <html dir="rtl"> ile değişir (bkz. App.tsx). Bu blok yalnızca
+   RTL'de ters düşebilecek yönlü öğeleri düzeltir. */
+[dir="rtl"] .switch::after { left: auto; right: 3px; transition: right .15s; }
+[dir="rtl"] .switch.on::after { left: auto; right: 25px; }
+[dir="rtl"] .switch.sm.on::after { left: auto; right: 19px; }
+[dir="rtl"] .owned-pill { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .footer-note,
+[dir="rtl"] .settings .center,
+[dir="rtl"] .qr-card,
+[dir="rtl"] .unlock-item { text-align: right; }
+[dir="rtl"] .admin-sidebar .btn { justify-content: flex-end; }
+/* Sudoku tahtası ve sayı tuşları her zaman soldan sağa kalır (puzzle yönü). */
+[dir="rtl"] .board,
+[dir="rtl"] .pad2 { direction: ltr; }

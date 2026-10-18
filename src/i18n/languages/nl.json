@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
     "offline": "Je bent offline — scores worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent."
   },
-  "nav": {
-    "game": "Spel",
-    "streak": "Streak",
-    "stats": "Statistieken",
-    "settings": "Instellingen",
-    "badges": "Badges",
-    "shop": "Winkel",
-    "duel": "Duel"
-  },
+  "nav": {},
   "common": {
     "back": "Terug",
-    "cancel": "Annuleren",
-    "save": "Opslaan",
-    "delete": "Verwijderen",
     "loading": "Laden…",
-    "error": "Fout",
-    "retry": "Opnieuw proberen",
-    "close": "Sluiten",
     "copy": "Kopiëren",
-    "copied": "Gekopieerd",
     "share": "Delen",
-    "yes": "Ja",
-    "no": "Nee",
-    "ok": "Oké"
+    "load": "Laden"
+  },
+  "auth": {
+    "signIn": "Inloggen met Google",
+    "googleUser": "Google-gebruiker",
+    "defaultUser": "Gebruiker"
+  },
+  "sync": {
+    "syncing": "Synchroniseren met de cloud…",
+    "done": "Synchronisatie voltooid ({{uploaded}} geüpload, {{downloaded}} gedownload).",
+    "walletMerged": "portemonnee samengevoegd met de cloud",
+    "settingsAdopted": "instellingen overgenomen uit de cloud",
+    "backedUp": "Portemonnee en instellingen geback-upt naar de cloud.",
+    "error": "Synchronisatiefout.",
+    "notConfigured": "Firebase is niet geconfigureerd. Voeg je webconfiguratie toe aan het `.env`-bestand (zie de README).",
+    "signingIn": "Inloggen met Google…",
+    "signInSuccess": "Succesvol ingelogd met Google!",
+    "signInFailed": "Inloggen mislukt.",
+    "signedOut": "Uitgelogd."
+  },
+  "difficulty": {
+    "KOLAY": "Makkelijk",
+    "ORTA": "Gemiddeld",
+    "ZOR": "Moeilijk"
+  },
+  "rating": {
+    "fast": "Snelle Denker",
+    "perfect": "Perfecte Keuze",
+    "master": "Sudoku-Meester",
+    "completed": "Voltooid",
+    "failed": "Mislukt",
+    "streak3": "3-Daagse Reeks: Wilskracht",
+    "streak7": "7-Daagse Reeks: Doorzettingsvermogen",
+    "streak30": "30-Daagse Reeks: Sudoku-Legende"
   },
   "settings": {
     "title": "INSTELLINGEN",
     "theme": "Thema",
     "themeMode": "Themamodus",
     "themeColor": "Themakleur",
-    "sound": "Geluid",
+    "themeSystem": "Systeem",
+    "themeLight": "Licht",
+    "themeDark": "Donker",
     "vibration": "Trilling",
     "language": "Taal",
+    "languageTitle": "TAAL",
+    "interfaceLanguage": "Interfacetaal",
+    "languageNote": "Je keuze wordt op dit apparaat opgeslagen. De standaardtaal is Turks.",
     "difficulty": "Moeilijkheid",
     "hardcore": "Hardcore-modus",
     "relaxation": "Ontspanningsmodus",
     "sync": "Synchronisatie",
     "signIn": "Inloggen met Google",
     "signOut": "Uitloggen",
-    "syncNow": "Nu synchroniseren",
     "syncing": "Synchroniseren…",
-    "deleteData": "Gegevens verwijderen",
-    "deleteConfirm": "Al je statistieken op dit apparaat worden permanent verwijderd.",
-    "stats": "Statistieken bekijken",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "CLOUD & GOOGLE-ACCOUNT",
+    "appearance": "UITERLIJK",
+    "scanFromPhone": "SCAN MET JE TELEFOON!",
+    "howToPlay": "HOE SPEEL JE?",
+    "scoring": "PUNTENSYSTEEM",
+    "cloudOff": "Cloudback-up staat uit",
+    "cloudOffDesc": "Voor inloggen met Google is een Firebase-configuratie nodig. Maak een `.env`-bestand in de projectmap en vul je `VITE_FIREBASE_*`-waarden in (details in de README).",
+    "cloudOffHint": "Je kunt ook zonder configuratie spelen — je voortgang wordt op dit apparaat opgeslagen.",
+    "cloudActive": "Firebase-cloudsynchronisatie actief",
+    "cloudDesc": "Je scores, reeks, vosmunten, winkelitems (bevriezingen, power-ups, thema's) en instellingen zijn aan je account gekoppeld. Log op een ander apparaat in met Google en alles komt terug.",
+    "syncBtn": "Synchroniseren",
+    "signingIn": "Inloggen…",
+    "signInBtn": "Inloggen met Google",
+    "backupTitle": "Back-up je voortgang naar de cloud",
+    "backupDesc": "Door in te loggen met je Google-account kun je je spelgeschiedenis, scores, reeksen, badges, vosmunten, winkelaankopen en instellingen opslaan in de Firebase-cloud. Zelfs als je van apparaat wisselt, raak je niets kwijt.",
+    "themeColorTitle": "THEMAKLEUR",
+    "themeLocked": "Vrij te spelen in de winkel ({{price}} munten)",
+    "themeLockedNote": "De thema's Goud en Roos komen vrij in de winkel.",
+    "relaxationTitle": "Ontspanningsmodus",
+    "relaxationSub": "Verbergt de tijd, maar telt op de achtergrond door.",
+    "ambientTitle": "Omgevingsgeluiden",
+    "ambientSub": "Regen / open haard / café klinken zacht tijdens het spelen (met Ontspanningsmodus).",
+    "ambientVolume": "Volume: {{percent}}%",
+    "hapticTitle": "Haptische feedback",
+    "hapticSub": "Trilling op mobiel, een lichte klik op de Mac.",
+    "hardcoreTitle": "Hardcore-modus",
+    "hardcoreSub": "Verbergt het aantal fouten en de kleur van foutieve cellen. De 3-foutenregel geldt nog steeds.",
+    "notificationsTitle": "Meldingen",
+    "notificationsSub": "Dagelijkse herinneringen komen binnenkort op het web. Je voorkeur wordt opgeslagen.",
+    "viewStats": "STATISTIEKEN BEKIJKEN",
+    "deleteProgress": "VOORTGANG VERWIJDEREN",
+    "installTitle": "ALS APP INSTALLEREN",
+    "installed": "FOXUDOKU is geïnstalleerd. Veel plezier!",
+    "installDesc": "Voeg FOXUDOKU toe aan je beginscherm: offline spelen, met één tik openen.",
+    "installBtn": "INSTALLEREN",
+    "installIos": "iPhone / iPad (Safari): Deel → Zet op beginscherm.",
+    "installAndroid": "Android (Chrome): menu → App installeren.",
+    "installMac": "Mac (Chrome/Edge): het installatiepictogram in de adresbalk.",
+    "qrAlt": "FOXUDOKU QR-code",
+    "qrHeading": "Voor het moment „Wat speel jij nou?“",
+    "qrDesc": "Als iemand naast je nieuwsgierig is, laat de camera openen — de vos staat binnen 2 seconden op hun telefoon.",
+    "htp1": "Cijfers mogen niet worden herhaald in een rij, kolom of 3x3- of 2x3-vak.",
+    "htp2": "Je mag maximaal 3 fouten maken per spel; bij de 3e verlies je.",
+    "htp3": "Gebruik een hint als je vastloopt. Je hebt 3 hints per spel.",
+    "htp4": "Los elke dag een puzzel op om je reeks te behouden!",
+    "scoringWin": "Winstscore (Formule: Basis - Tijd - Hints)",
+    "scoringBase1": "Basisscore: 6x6: Makkelijk (500), Gemiddeld (1000), Moeilijk (1500)",
+    "scoringBase2": "9x9: Makkelijk (1000), Gemiddeld (2000), Moeilijk (3000)",
+    "scoringTime": "Tijdstraf: -2 punten per seconde",
+    "scoringHint": "Hintstraf: -15 punten per hint, minimaal 100",
+    "scoringLose": "Verliesstraf",
+    "scoringLose1": "6x6: Makkelijk (-300), Gemiddeld (-150), Moeilijk (-50)",
+    "scoringLose2": "9x9: Makkelijk (-200), Gemiddeld (-100), Moeilijk (-25)",
+    "adminPanel": "Beheerpaneel",
+    "copyright": "© 2026 FOXUDOKU • Alle rechten voorbehouden",
+    "footerCloud": "cloudsync aan",
+    "footerLocal": "Webversie • als je niet bent ingelogd, worden gegevens in deze browser opgeslagen",
+    "deleteTitle": "Weet je het zeker?",
+    "deleteBody": "Al je statistieken op dit apparaat (spellen, scores, reeksen, badges) worden permanent verwijderd.",
+    "deleteBodyCloud": "De kopie in de cloud blijft ongewijzigd.",
+    "deleteBtn": "VERWIJDEREN",
+    "cancelBtn": "ANNULEREN",
+    "adminGateTitle": "Beheerderstoegang",
+    "adminGateDesc": "Dit gebied is alleen voor beheerders. Voer het beheerderswachtwoord in om door te gaan.",
+    "adminPwPlaceholder": "Wachtwoord",
+    "adminEnter": "INVOEREN",
+    "adminDefault": "Standaardwachtwoord: foxu (aanpasbaar in de code).",
+    "adminErrAccount": "Je moet inloggen met het beheerders-Google-account.",
+    "adminErrPw": "Onjuist wachtwoord."
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "Tik voor een weetje",
+    "foxInfo": "Vossenweetje",
+    "foxSays": "De vos zegt",
+    "streaksTitle": "Reeks",
+    "shopTitle": "Winkel",
+    "myAccount": "Mijn account",
+    "googleSignIn": "Inloggen met Google",
+    "newGameTitle": "Nieuw spel starten",
+    "settingsTitle": "Instellingen",
+    "mistakesProgress": "FOUTEN: {{mistakes}}/{{limit}}",
+    "armorActive": "Schild actief",
+    "goldenDice": "Gouden dobbelsteen",
+    "freeHint": "Gratis hint",
+    "cellAria": "cel {{row}}-{{col}}",
+    "kbKeyboard": "Toetsenbord:",
+    "kbType": "typen",
+    "kbSelect": "selecteren",
+    "kbErase": "wissen",
+    "kbUndo": "ongedaan maken",
+    "kbHint": "hint",
+    "duelButton": "DUEL",
+    "duelTitle": "Duel",
+    "wonTitle": "Gefeliciteerd, je hebt gewonnen!",
+    "lostTitle": "Spel voorbij. Je hebt verloren.",
+    "timeLabel": "Tijd",
+    "scoreLabel": "Score",
     "newGame": "Nieuw spel",
-    "mistakes": "Fouten",
-    "time": "Tijd",
-    "hints": "Hints",
-    "undo": "Ongedaan maken",
-    "erase": "Wissen",
-    "hint": "Hint",
-    "won": "Gewonnen!",
-    "lost": "Verloren",
-    "score": "Score",
-    "duel": "DUEL"
+    "stats": "Statistieken",
+    "streak": "Reeks",
+    "newBadgeTitle": "Nieuwe badge ontgrendeld!",
+    "unlockSuccess": "Geweldig!",
+    "allBadges": "Alle badges",
+    "copyDone": "Gekopieerd!",
+    "shareScore": "Score delen",
+    "shareTitle": "Mijn FOXUDOKU-score",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} punten, tijd {{time}}, hints {{hints}}. Speel ook mee: https://foxudoku.web.app",
+    "shareBadge": ", badge: {{badge}}"
+  },
+  "controls": {
+    "undo": "ONGEDAAN MAKEN",
+    "erase": "WISSEN",
+    "hint": "HINT"
+  },
+  "onboarding": {
+    "step1Title": "Tik op het bord en typ het cijfer",
+    "step1Text": "Tik op een leeg vakje en kies hieronder een cijfer. In elke rij, kolom en elk vak komt elk cijfer één keer voor. Met een toetsenbord werken de toetsen 1-9 ook.",
+    "step2Title": "3 fouten, 3 hints",
+    "step2Text": "Bij 3 fouten is het spel voorbij, maar ongedaan maken is onbeperkt. Gebruik een hint als je vastloopt; elke puzzel die je afmaakt levert munten en badges op.",
+    "step3Title": "Speel elke dag, laat je reeks groeien",
+    "step3Text": "Eén overwinning per dag houdt je reeks in stand. Als je een dag mist, redt een bevriezing je — vergeet er niet een in de winkel te halen. Veel plezier, de vos is bij je!",
+    "back": "Terug",
+    "next": "Volgende",
+    "skip": "Overslaan",
+    "done": "Starten met spelen"
+  },
+  "stats": {
+    "title": "STATISTIEKEN",
+    "historyTitle": "EERDERE STATISTIEKEN",
+    "games": "Spellen",
+    "totalScore": "Totale score",
+    "duelRecord": "Duelrecord",
+    "noGames": "Nog geen spellen gespeeld.",
+    "gamesPlayed": "{{count}} spellen gespeeld",
+    "currentStreak": "Huidige reeks",
+    "maxStreak": "Langste reeks",
+    "days": "{{count}} dagen",
+    "history": "Spelgeschiedenis",
+    "duelTag": "DUEL",
+    "duelRound": "RONDE {{round}}",
+    "points": "{{score}} punten",
+    "opponent": "Tegenstander",
+    "durationLabel": "Tijd: {{time}}",
+    "hintsLabel": "Hints: {{hints}}",
+    "win": "Winst",
+    "loss": "Verlies",
+    "draw": "Gelijkspel",
+    "roundsPlayed": "{{count}} rondes gespeeld",
+    "solvedWalkover": "{{solved}} door op te lossen • {{walkover}} door walkover",
+    "fastestSolve": "Snelste oplossing: {{time}}",
+    "bestScore": "Beste score: {{score}}",
+    "chartTitle": "Score van de laatste 7 dagen",
+    "today": "Vandaag",
+    "activity": "Activiteit",
+    "last6months": "Laatste 6 maanden: {{games}} spellen • {{score}} punten",
+    "less": "Minder",
+    "more": "Meer",
+    "heatNoGames": "geen spellen",
+    "heatGames": "{{games}} spellen, {{score}} punten",
+    "badgesMine": "Mijn badges",
+    "badgesUnlocked": "{{unlocked}}/{{total}} ontgrendeld",
+    "kindSolved": "gewonnen door op te lossen",
+    "kindOppFailed": "tegenstander maakte 3 fouten",
+    "kindWalkover": "walkover",
+    "kindLost": "je verloor",
+    "kindDraw": "gelijkspel",
+    "resWin": "W",
+    "resLoss": "V",
+    "resDraw": "G"
+  },
+  "streak": {
+    "title": "Reeksen",
+    "currentStreak": "Je huidige reeks",
+    "howItWorks": "Hoe werkt de reeks?",
+    "howItWorksDetail": "Je reeks groeit alleen als je op een dag een sudokupuzzel oplost. Vergeet niet elke dag te spelen om je huidige reeks te behouden!",
+    "days": "{{count}} dagen",
+    "coinsFreezes": "{{coins}} munten • {{freezes}} bevriezingen",
+    "viewStats": "STATISTIEKEN BEKIJKEN"
+  },
+  "badges": {
+    "title": "Badges",
+    "unlocked": "Ontgrendeld",
+    "all": "Alles",
+    "back": "Terug",
+    "categories": {
+      "oyun": "Spelverloop",
+      "seri": "Reeks",
+      "skor": "Score",
+      "hiz": "Snelheid",
+      "ustalik": "Beheersing",
+      "zorluk": "Moeilijkheid",
+      "tahta": "Bord",
+      "rozet": "Badges",
+      "ozel": "Speciaal"
+    },
+    "defs": {
+      "first-win": {
+        "name": "Warming-up",
+        "desc": "Los je eerste puzzel op"
+      },
+      "wins-5": {
+        "name": "Vaste speler",
+        "desc": "Los 5 puzzels op"
+      },
+      "wins-10": {
+        "name": "Vastberaden",
+        "desc": "Los 10 puzzels op"
+      },
+      "wins-25": {
+        "name": "Marathonloper",
+        "desc": "Los 25 puzzels op"
+      },
+      "wins-50": {
+        "name": "Racer",
+        "desc": "Los 50 puzzels op"
+      },
+      "wins-100": {
+        "name": "Sudoku-legende",
+        "desc": "Los 100 puzzels op"
+      },
+      "streak-2": {
+        "name": "Vonk",
+        "desc": "Bereik een reeks van 2 dagen"
+      },
+      "streak-3": {
+        "name": "Vlamt op",
+        "desc": "Bereik een reeks van 3 dagen"
+      },
+      "streak-7": {
+        "name": "Een week",
+        "desc": "Bereik een reeks van 7 dagen"
+      },
+      "streak-14": {
+        "name": "Twee weken",
+        "desc": "Bereik een reeks van 14 dagen"
+      },
+      "streak-30": {
+        "name": "Een maand",
+        "desc": "Bereik een reeks van 30 dagen"
+      },
+      "streak-100": {
+        "name": "Honderd dagen",
+        "desc": "Bereik een reeks van 100 dagen"
+      },
+      "total-1k": {
+        "name": "Duizend",
+        "desc": "Verzamel in totaal 1.000 punten"
+      },
+      "total-10k": {
+        "name": "Tienduizend",
+        "desc": "Verzamel in totaal 10.000 punten"
+      },
+      "total-50k": {
+        "name": "Vijftigduizend",
+        "desc": "Verzamel in totaal 50.000 punten"
+      },
+      "total-100k": {
+        "name": "Honderdduizend",
+        "desc": "Verzamel in totaal 100.000 punten"
+      },
+      "single-2500": {
+        "name": "Hoge vlucht",
+        "desc": "Scoor 2.500+ in één spel"
+      },
+      "single-2900": {
+        "name": "Bijna perfect",
+        "desc": "Scoor 2.900+ in één spel"
+      },
+      "fast-5": {
+        "name": "Haastig",
+        "desc": "Finish in minder dan 5 minuten"
+      },
+      "fast-3": {
+        "name": "Wind",
+        "desc": "Finish in minder dan 3 minuten"
+      },
+      "fast-2": {
+        "name": "Bliksem",
+        "desc": "Finish in minder dan 2 minuten"
+      },
+      "mini-90": {
+        "name": "Miniraket",
+        "desc": "Finish 6x6 in minder dan 90 seconden"
+      },
+      "nohint-1": {
+        "name": "Op eigen kracht",
+        "desc": "Los een puzzel op zonder hints"
+      },
+      "nohint-10": {
+        "name": "Onafhankelijk",
+        "desc": "Los 10 puzzels op zonder hints"
+      },
+      "nohint-25": {
+        "name": "Pure geest",
+        "desc": "Los 25 puzzels op zonder hints"
+      },
+      "all-hints": {
+        "name": "Probeer elke weg",
+        "desc": "Win met alle drie de hints"
+      },
+      "easy-first": {
+        "name": "Makkelijk-jager",
+        "desc": "Win op MAKKELIJK"
+      },
+      "medium-first": {
+        "name": "Middenmoot",
+        "desc": "Win op GEMIDDELD"
+      },
+      "hard-first": {
+        "name": "Houdt van moeilijk",
+        "desc": "Win op MOEILIJK"
+      },
+      "medium-10": {
+        "name": "Gemiddeld meester",
+        "desc": "Win 10 GEMIDDELD-spellen"
+      },
+      "hard-10": {
+        "name": "Moeilijk meester",
+        "desc": "Win 10 MOEILIJK-spellen"
+      },
+      "hard-25": {
+        "name": "Meester",
+        "desc": "Win 25 MOEILIJK-spellen"
+      },
+      "all-diff": {
+        "name": "Verzamelaar",
+        "desc": "Win op alle drie de moeilijkheidsgraden"
+      },
+      "board6": {
+        "name": "Zestal",
+        "desc": "Win op een 6x6-bord"
+      },
+      "board9": {
+        "name": "Negental",
+        "desc": "Win op een 9x9-bord"
+      },
+      "board6-25": {
+        "name": "Mini-expert",
+        "desc": "Win 25 keer op 6x6"
+      },
+      "board9-25": {
+        "name": "Klassiek expert",
+        "desc": "Win 25 keer op 9x9"
+      },
+      "b-hizli": {
+        "name": "Snelheidsbadge",
+        "desc": "Verdien de badge „Snelle Denker“"
+      },
+      "b-kusursuz": {
+        "name": "Perfecte badge",
+        "desc": "Verdien de badge „Perfecte Keuze“"
+      },
+      "b-usta": {
+        "name": "Meesterbadge",
+        "desc": "Verdien de badge „Sudoku-Meester“"
+      },
+      "b-tamam": {
+        "name": "Afmaker",
+        "desc": "Verdien de badge „Voltooid“"
+      },
+      "b-3": {
+        "name": "Reeksbadge: Wilskracht",
+        "desc": "Verdien de badge voor een reeks van 3 dagen"
+      },
+      "b-7": {
+        "name": "Reeksbadge: Doorzettingsvermogen",
+        "desc": "Verdien de badge voor een reeks van 7 dagen"
+      },
+      "b-30": {
+        "name": "Reeksbadge: Legende",
+        "desc": "Verdien de badge voor een reeks van 30 dagen"
+      },
+      "b-seven": {
+        "name": "Zevensverzameling",
+        "desc": "Verzamel 7 verschillende spelbadges"
+      },
+      "first-loss": {
+        "name": "Les één",
+        "desc": "Verlies je eerste spel (dat overkomt iedereen!)"
+      },
+      "loss-10": {
+        "name": "Onverstoorbaar",
+        "desc": "Verlies 10 keer zonder op te geven"
+      },
+      "comeback": {
+        "name": "Comeback",
+        "desc": "Win direct na een verloren spel"
+      },
+      "exact-100": {
+        "name": "Op het randje",
+        "desc": "Win met precies 100 punten"
+      },
+      "night": {
+        "name": "Nachtuil",
+        "desc": "Win tussen 00:00–05:00"
+      },
+      "early": {
+        "name": "Vroege vogel",
+        "desc": "Win tussen 05:00–08:00"
+      },
+      "weekend-5": {
+        "name": "Weekendstrijder",
+        "desc": "Win 5 keer in een weekend"
+      },
+      "monday": {
+        "name": "Maandagmotivatie",
+        "desc": "Win op een maandag"
+      },
+      "hints-100": {
+        "name": "Rondleiding",
+        "desc": "Gebruik in totaal 100 hints"
+      }
+    }
+  },
+  "shop": {
+    "title": "Winkel",
+    "buy": "Kopen",
+    "intro1Prefix": "Je verdient ook 10 + score/100 aan het einde van elke ronde.",
+    "intro1Suffix": "",
+    "intro2": "Items kunnen in de winkel als cadeau of met munten worden gekocht.",
+    "bought": "{{name}} gekocht.",
+    "insufficient": "Onvoldoende saldo!",
+    "useNext": "Volgende gebruiken",
+    "locked": "Vergrendeld",
+    "unlocked": "Ontgrendeld",
+    "buyNames": {
+      "freeze": "Bevriezing",
+      "shield": "Schild",
+      "hint": "Hint",
+      "mult": "Gouden dobbelsteen",
+      "freehint": "Gratis hint",
+      "opener": "Automatisch openen",
+      "gold": "Goudthema",
+      "rose": "Rozenthema",
+      "ambientRain": "Regen",
+      "ambientFire": "Open haard",
+      "ambientCafe": "Café",
+      "ambientStorm": "Storm",
+      "ambientOcean": "Oceaan",
+      "ambientForest": "Bos",
+      "ambientLibrary": "Bibliotheek",
+      "ambientSnow": "Sneeuw"
+    },
+    "items": {
+      "freeze": {
+        "name": "Bevriezing (150 munten)",
+        "desc": "2 bevriezingen om je reeks te behouden. Als je een dag mist, redt het de reeks."
+      },
+      "shield": {
+        "name": "Schild (60 munten)",
+        "desc": "3 schilden. Staat +1 fout toe per ronde (pantser)."
+      },
+      "hint": {
+        "name": "Hint (40 munten)",
+        "desc": "Onbeperkt hints te kopen. Je hebt 3 hints per ronde."
+      },
+      "mult": {
+        "name": "Gouden dobbelsteen (100 munten)",
+        "desc": "3 dobbelstenen. Vermenigvuldigt je score in een ronde met 1,5."
+      },
+      "freehint": {
+        "name": "Gratis hint (80 munten)",
+        "desc": "Onbeperkt gratis hints. Gebruik een hint zonder scoreverlies."
+      },
+      "opener": {
+        "name": "Automatisch openen (50 munten)",
+        "desc": "3 stuks. Opent in een nieuw spel automatisch één vakje."
+      },
+      "gold": {
+        "name": "Goudthema (300 munten)",
+        "desc": "Ontgrendelt het goudkleurige thema."
+      },
+      "rose": {
+        "name": "Rozenthema (300 munten)",
+        "desc": "Ontgrendelt het rozenkleurige thema."
+      },
+      "ambientRain": {
+        "name": "Regen (150 munten)",
+        "desc": "Zacht regengeluid tijdens het spel."
+      },
+      "ambientFire": {
+        "name": "Open haard (150 munten)",
+        "desc": "Zacht geluid van een open haard tijdens het spel."
+      },
+      "ambientCafe": {
+        "name": "Café (200 munten)",
+        "desc": "Zacht cafégeluid tijdens het spel."
+      },
+      "ambientStorm": {
+        "name": "Storm (150 munten)",
+        "desc": "Zacht stormgeluid tijdens het spel."
+      },
+      "ambientOcean": {
+        "name": "Oceaan (150 munten)",
+        "desc": "Zacht oceaangeluid tijdens het spel."
+      },
+      "ambientForest": {
+        "name": "Bos (150 munten)",
+        "desc": "Zacht bosgeluid tijdens het spel."
+      },
+      "ambientLibrary": {
+        "name": "Bibliotheek (100 munten)",
+        "desc": "Zachte stilte tijdens het spel."
+      },
+      "ambientSnow": {
+        "name": "Sneeuw (150 munten)",
+        "desc": "Zacht sneeuwgeluid tijdens het spel."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Er ging iets mis.",
+    "notConfigured": "Firebase is niet geconfigureerd. Voeg je webconfiguratie toe aan het `.env`-bestand (zie de README).",
+    "firebaseInit": "Firebase is niet geconfigureerd.",
+    "signInCancelled": "Het inloggen is geannuleerd.",
+    "popupBlocked": "De pop-up werd geblokkeerd. Sta het toe in je browser en probeer het opnieuw.",
+    "domainNotAuthorized": "Dit adres is niet geautoriseerd in Firebase. Voeg het toe onder Console → Authentication → Authorized domains.",
+    "offlineSignIn": "Geen internetverbinding. Offline kun je niet inloggen; spelen kan wel.",
+    "signInFailed": "Inloggen met Google is mislukt.",
+    "duelNoCloud": "Geen cloudverbinding. Voor een duel zijn internet en Google-login nodig.",
+    "duelEmptyCode": "Geen lege kamercode gevonden, probeer opnieuw.",
+    "duelRoomNotFound": "Kamer niet gevonden. Controleer de code.",
+    "duelRoomUnreadable": "Kamer kon niet worden gelezen.",
+    "duelRoomFull": "De kamer is vol."
   },
   "duel": {
-    "title": "DUEL",
     "createRoom": "Kamer maken",
-    "joinRoom": "Kamer joinen",
+    "joinRoom": "Deelnemen aan kamer",
     "roomCode": "Kamercode",
     "waiting": "Wachten op tegenstander…",
-    "startIn": "Spel begint…",
     "round": "Ronde",
     "you": "JIJ",
     "opponent": "TEGENSTANDER",
@@ -82,43 +608,157 @@
     "home": "STARTPAGINA",
     "opponentOffline": "Tegenstander offline",
     "opponentPlaying": "Tegenstander speelt",
-    "connectionPending": "Verbinding wordt gemaakt…",
-    "connectionError": "Kon niet verbinden met de kamer — controleer je internet.",
+    "connectionPending": "Verbinding maken…",
+    "connectionError": "Kon niet met de kamer verbinden — controleer je internet.",
     "sameAccount": "Dit account heeft de kamer al gemaakt. Je kunt niet twee accounts in dezelfde browser gebruiken: open een incognitovenster (of een andere browser) voor het tweede apparaat.",
-    "random": "WILLEKEURIG"
+    "random": "WILLEKEURIG",
+    "noteSetup": "Als je een kamer maakt, krijg je een code van 4 letters; deel die en de ander typt hem in.",
+    "notePayShare": "Laat de tegenstander deze code scannen",
+    "notePremature": "Je tegenstander maakte 3 fouten — de ronde is voor jou.",
+    "noteWalkoverYou": "Je tegenstander verloor de verbinding — je wint door walkover.",
+    "noteWalkoverOpp": "Je verbinding viel weg — de ronde gaat naar je tegenstander.",
+    "note3Hata": "Je maakte 3 fouten.",
+    "noteOppFaster": "Je tegenstander was sneller ({{time}}).",
+    "noteDraw": "Jullie hebben de ronde geen van beiden afgerond.",
+    "noteResultYou": "Je hebt de puzzel opgelost, de ronde is voor jou.",
+    "noteResultOpp": "Je tegenstander heeft de puzzel opgelost.",
+    "noteResultDraw": "Gelijkspel",
+    "online": "online",
+    "chipDone": "klaar • {{time}}",
+    "threeMistakes": "3 fouten",
+    "cells": "vakjes",
+    "mistakesUnit": "fouten",
+    "finishSaveError": "Resultaat kon niet worden opgeslagen — controleer je internetverbinding.",
+    "enterRoomCode": "Voer de kamercode in (4 letters).",
+    "rematchSendError": "Het rematchverzoek kon niet worden verzonden.",
+    "rematchStartError": "De rematch kon niet worden gestart.",
+    "shareText": "FOXUDOKU-duel! Kamercode: {{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU-duel",
+    "signinIntro1": "Los dezelfde puzzel op twee apparaten op; wie het eerst klaar is, wint. 3 fouten en je verliest de ronde.",
+    "signinIntro2": "Als een ronde voorbij is, kun je een rematch aanvragen: als de ander accepteert, begint voor jullie beiden tegelijk een nieuwe ronde.",
+    "signinIntro3": "Voor een duel moet je inloggen met Google (matchmakingadres).",
+    "boardLabel": "BORD",
+    "join": "DEELNEMEN",
+    "lobbyNote": "Rondes die je in een duel oplost, tellen mee voor je score en reeks; rondes die je wint doordat je tegenstander fouten maakt, worden als „walkover“ geregistreerd (geen punten, geen reeks).",
+    "roomClosed": "Kamer gesloten",
+    "roomClosedNote": "De kamer is niet gevonden of de maker heeft hem gesloten.",
+    "goBack": "TERUG",
+    "preparingRound": "Een nieuwe puzzel wordt voorbereid — het aftellen begint zo…",
+    "qrAlt": "QR-code van de kamer",
+    "youSuffix": "(jij)",
+    "opponentHere": "De tegenstander is er — het spel begint zo…",
+    "waitingShareNote": "Wachten op de tegenstander. Deel de kamercode en laat de ander hem invullen bij „Deelnemen aan kamer“.",
+    "mistakesLabel": "FOUTEN:",
+    "loadingBoard": "De puzzel wordt voorbereid…",
+    "noteYouFaster": "Jij was sneller — tijd van de tegenstander {{time}}.",
+    "resultWin": "JE HEBT DE RONDE GEWONNEN!",
+    "resultLoss": "JE HEBT DE RONDE VERLOREN",
+    "roundMatchScore": "RONDE {{round}} • WEDSTRIJDSTAND",
+    "drawCount": "{{count}} keer gelijkspel",
+    "opponentLeft": "De tegenstander is weg — maak een nieuwe kamer om verder te gaan.",
+    "rematchExpired": "Het rematchverzoek is verlopen.",
+    "rematchWants": "wil een rematch!",
+    "requestUnanswered": "Het verzoek werd niet beantwoord.",
+    "requestAgain": "OPNIEUW AANVRAGEN",
+    "rematchSent": "Rematchverzoek verzonden — wachten op goedkeuring…",
+    "cancelRequest": "VERZOEK INTREKKEN",
+    "rematchRejected": "Je rematchverzoek is geweigerd."
   },
-  "stats": {
-    "title": "STATISTIEKEN",
-    "games": "Spellen",
-    "wins": "Gewonnen",
-    "losses": "Verloren",
-    "bestTime": "Beste tijd",
-    "averageTime": "Gemiddelde tijd",
-    "totalScore": "Totale score",
-    "streak": "Streak",
-    "duelRecord": "Duelrecord"
-  },
-  "badges": {
-    "title": "BADGES"
-  },
-  "shop": {
-    "title": "WINKEL",
-    "coins": "Vosmunten",
-    "buy": "Kopen",
-    "owned": "In bezit"
-  },
-  "onboarding": {
-    "next": "Volgende",
-    "skip": "Overslaan",
-    "done": "Starten"
-  },
-  "auth": {
-    "signIn": "Inloggen met Google",
-    "signOut": "Uitloggen",
-    "notSignedIn": "Niet ingelogd"
-  },
-  "errors": {
-    "generic": "Er ging iets mis.",
-    "network": "Controleer je internetverbinding."
+  "admin": {
+    "title": "BEHEERPANEEL",
+    "role": "BEHEERDER",
+    "back": "TERUG",
+    "refresh": "Vernieuwen",
+    "load": "Laden",
+    "exportCsv": "CSV downloaden",
+    "exportError": "Exportfout: {{message}}",
+    "error": "Fout: {{message}}",
+    "unknownError": "onbekend",
+    "unnamed": "(naamloos)",
+    "noRecords": "Geen records.",
+    "accessDenied": "Toegang geweigerd",
+    "accessDeniedNote": "Dit paneel is alleen toegankelijk met het beheerdersaccount. Je moet ingelogd zijn met het beheerders-Google-account ({{email}}).",
+    "tab": {
+      "general": "Algemeen",
+      "announcement": "Aankondiging",
+      "player": "Speler",
+      "rooms": "Kamers",
+      "features": "Functies",
+      "self": "Mezelf",
+      "leaderboard": "Ranglijst",
+      "log": "Log"
+    },
+    "stats": {
+      "title": "Algemene statistieken",
+      "players": "SPELERS",
+      "rooms": "KAMERS (totaal)",
+      "activeRooms": "ACTIEVE KAMERS",
+      "notePrefix": "Let op: het aantal spelers wordt gelezen uit de",
+      "noteSuffix": "-collectie in Firestore. Spelers moeten ingelogd zijn zodat hun metabestand wordt geschreven."
+    },
+    "announcement": {
+      "title": "Aankondiging plaatsen",
+      "note": "Als je opslaat met een leeg tekstvak, wordt de aankondiging verwijderd. Deze wordt aan alle spelers getoond.",
+      "placeholder": "Aankondigingstekst…",
+      "publish": "PLAATSEN",
+      "publishing": "Opslaan…",
+      "clear": "WISSEN",
+      "saved": "Opgeslagen."
+    },
+    "player": {
+      "title": "Speler zoeken",
+      "searchPlaceholder": "Zoek op e-mail, naam of UID…",
+      "empty": "Geen records of leeg zoekresultaat.",
+      "meta": "Spellen: {{games}} • Score: {{score}} • UID: {{uid}}…",
+      "detail": "Details",
+      "ban": "Blokkeren",
+      "unban": "Deblokkeren",
+      "notePrefix": "De spelerslijst wordt gelezen uit de Firestore-",
+      "noteSuffix": "-collectie (alleen beheerder)."
+    },
+    "rooms": {
+      "title": "Live duelkamers",
+      "cleanup": "24u+ / afgelopen kamers verwijderen",
+      "cleaning": "Opschonen…",
+      "cleanupDone": "{{total}} kamers verwijderd (ouder dan 24 uur of afgelopen).",
+      "cleanupLog": "{{total}} kamers",
+      "empty": "Geen kamers.",
+      "round": "RONDE {{round}}"
+    },
+    "features": {
+      "title": "Functieschakelaars",
+      "note": "Wijzigingen worden direct opgeslagen. Ze worden aan de clientzijde gelezen en toegepast.",
+      "on": "AAN",
+      "off": "UIT",
+      "labels": {
+        "duel": "Duelmodus",
+        "shop": "Winkel",
+        "stats": "Statistieken",
+        "onboarding": "Kennismaking (onboarding)",
+        "maintenance": "Onderhoudsmodus"
+      }
+    },
+    "leaderboard": {
+      "title": "Ranglijst",
+      "games": "{{total}} spellen"
+    },
+    "log": {
+      "title": "Beheerderslog"
+    },
+    "self": {
+      "title": "Mezelf onbeperkt munten / hints geven",
+      "note": "Vult je portemonnee tot het maximum (999999 vosmunten, 99 hints, 99 gratis hints, alle power-ups en thema's ontgrendeld). Wordt ook naar de cloud gesynchroniseerd.",
+      "grant": "MAXIMEREN",
+      "current": "Huidig: {{coins}} vosmunten • {{hints}} hints • {{freeHints}} gratis hints"
+    },
+    "detail": {
+      "games": "Aantal spellen: {{total}} (geregistreerde rondes)",
+      "totalScore": "Totale score: {{score}}",
+      "metaGames": "Geregistreerde spellen (meta): {{games}}",
+      "status": "Status: {{status}}",
+      "banned": "GEBLOKKEERD",
+      "active": "Actief",
+      "close": "SLUITEN"
+    }
   }
 }

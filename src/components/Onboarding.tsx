@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import { Flame, LayoutGrid, Lightbulb } from 'lucide-react'
 import { FoxLogo } from './FoxLogo'
 
@@ -28,34 +29,24 @@ export function markOnboarded() {
 }
 
 const STEPS = [
-  {
-    icon: <LayoutGrid size={44} color="var(--primary)" />,
-    title: 'Tahtaya dokun, sayıyı yaz',
-    text: 'Boş hücreye dokun, alttan rakamı seç. Her satır, sütun ve kutuda rakamlar bir kez olur. Klavyen varsa 1-9 tuşları da çalışır.',
-  },
-  {
-    icon: <Lightbulb size={44} color="var(--primary)" />,
-    title: '3 hata, 3 ipucu',
-    text: '3 yanlışta oyun biter, ama geri al sınırsızdır. Takılırsan ipucu kullan; bitirdiğin her oyun para ve rozet kazandırır.',
-  },
-  {
-    icon: <Flame size={44} color="var(--primary)" />,
-    title: 'Her gün oyna, serini büyüt',
-    text: 'Günde tek zafer serini korur. Kaçırırsan dondurma kurtarır — mağazadan almayı unutma. İyi oyunlar, tilki seninle!',
-  },
+  { key: 'step1', icon: <LayoutGrid size={44} color="var(--primary)" /> },
+  { key: 'step2', icon: <Lightbulb size={44} color="var(--primary)" /> },
+  { key: 'step3', icon: <Flame size={44} color="var(--primary)" /> },
 ]
 
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const [step, setStep] = useState(0)
+  const { t } = useTranslation()
   const last = step === STEPS.length - 1
+  const stepKey = STEPS[step].key
 
   return (
     <div className="overlay">
       <div className="dialog ob-card">
         <FoxLogo size={56} />
         <div className="ob-icon">{STEPS[step].icon}</div>
-        <h2>{STEPS[step].title}</h2>
-        <p>{STEPS[step].text}</p>
+        <h2>{t(`onboarding.${stepKey}Title`)}</h2>
+        <p>{t(`onboarding.${stepKey}Text`)}</p>
         <div className="ob-dots">
           {STEPS.map((_, i) => (
             <span key={i} className={i === step ? 'ob-dot on' : 'ob-dot'} />
@@ -64,11 +55,11 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         <div className="btn-row">
           {step > 0 ? (
             <button className="btn ghost" onClick={() => setStep(step - 1)}>
-              Geri
+              {t('onboarding.back')}
             </button>
           ) : (
             <button className="btn ghost" onClick={onDone}>
-              Geç
+              {t('onboarding.skip')}
             </button>
           )}
           <button
@@ -79,7 +70,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               else setStep(step + 1)
             }}
           >
-            {last ? 'Oynamaya Başla' : 'İleri'}
+            {last ? t('onboarding.done') : t('onboarding.next')}
           </button>
         </div>
       </div>

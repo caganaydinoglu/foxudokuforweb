@@ -6,6 +6,8 @@ import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings } from '../store/settings'
 import { tactileFeedback } from '../store/feedback'
+import { loadSettings } from '../store/settings'
+import { startRain, startFire, startCafe } from '../store/ambient'
 import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAchievement } from '../store/achievements'
 import { randomFact } from '../store/foxFacts'
 import type { AuthUser } from '../store/firebase'
@@ -13,6 +15,8 @@ import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
 import { GoogleLogo } from '../components/GoogleLogo'
+import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
+import i18n from '../i18n'
 
 // DÜELLO modülü izole: bu rota App.tsx'te ayrı paket olarak yüklenir.
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel'
@@ -61,6 +65,16 @@ export function GameScreen({
   const { state, loading, streak } = game
   const { t } = useTranslation()
   const endRef = useRef<string | null>(null)
+  const ambientRef = useRef<ReturnType<typeof startRain> | null>(null)
+
+  useEffect(() => {
+    const s = loadSettings()
+    if (s.relaxationMode && s.ambientEnabled) {
+      const vol = Math.max(0.02, Math.min(0.35, s.ambientVolume || 0.1))
+      ambientRef.current = startRain(vol)
+    }
+    return () => { ambientRef.current?.stop?.(); ambientRef.current = null }
+  }, [settings.relaxationMode, settings.ambientEnabled, settings.ambientVolume])
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)
@@ -69,7 +83,7 @@ export function GameScreen({
 
   const showFact = () => {
     tactileFeedback(settings.vibrationEnabled, 'select')
-    const f = randomFact(lastFact.current)
+    const f = randomFact(i18n.resolvedLanguage || i18n.language || 'tr', lastFact.current)
     lastFact.current = f.index
     setFact(f.text)
     if (factTimer.current !== null) window.clearTimeout(factTimer.current)
@@ -141,10 +155,10 @@ export function GameScreen({
           <button className="fox-btn" onClick={showFact} title={t('game.foxTapTitle')} aria-label={t('game.foxInfo')}>
             <FoxLogo size={32} />
           </button>
-          <span className="brand-text">{t('game.title')}<span className="brand-sub">powered by <b>CGN</b></span></span>
+          <span className="brand-text">{t('game.title')}<span className="brand-sub">{t('game.brandSub')} <b>CGN</b></span></span>
           {fact && (
             <div className="fox-bubble" onClick={() => setFact(null)}>
-              <b>Tilki diyor ki</b>
+              <b>{t('game.foxSays')}</b>
               <p>{fact}</p>
             </div>
           )}
@@ -170,11 +184,11 @@ export function GameScreen({
               )}
             </button>
           ) : (
-            <span className="tip" data-tip="Google ile giriş yap">
+            <span className="tip" data-tip={t('game.googleSignIn')}>
               <button
                 className="avatar google-avatar"
                 onClick={onSignIn}
-                aria-label="Google ile giriş yap"
+                aria-label={t('game.googleSignIn')}
               >
                 <GoogleLogo size={17} />
               </button>
@@ -204,13 +218,13 @@ export function GameScreen({
         <>
           <div className="meta">
             <span className="meta-item">
-              <Star size={13} /> {state.difficulty}
+              <Star size={13} /> {difficultyLabel(state.difficulty, t)}
             </span>
             {!settings.hardcoreMode && (
               <>
                 <span className="sep">|</span>
                 <span className="meta-item err">
-                  <X size={13} strokeWidth={3} /> HATALAR: {state.mistakes}/{state.mistakeLimit}
+                  <X size={13} strokeWidth={3} /> {t('game.mistakesProgress', { mistakes: state.mistakes, limit: state.mistakeLimit })}
                 </span>
               </>
             )}
@@ -289,8 +303,8 @@ export function GameScreen({
                 }}
               />
               <div className="footer-note">
-                Klavye: <kbd>1</kbd>–<kbd>9</kbd> yaz • <kbd>←↑↓→</kbd> seç • <kbd>⌫</kbd> sil • <kbd>U</kbd> geri al •{' '}
-                <kbd>H</kbd> ipucu
+                {t('game.kbKeyboard')} <kbd>1</kbd>–<kbd>9</kbd> {t('game.kbType')} • <kbd>←↑↓→</kbd> {t('game.kbSelect')} •{' '}
+                <kbd>⌫</kbd> {t('game.kbErase')} • <kbd>U</kbd> {t('game.kbUndo')} • <kbd>H</kbd> {t('game.kbHint')}
               </div>
 
               {/* DÜELLO girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
@@ -302,7 +316,7 @@ export function GameScreen({
                 }}
                 title={t('game.duelTitle')}
               >
-                <Swords size={17} /> DÜELLO
+                <Swords size={17} /> {t('game.duelButton')}
               </button>
             </div>
           </div>
@@ -311,12 +325,12 @@ export function GameScreen({
             <div className="overlay">
               <div className="dialog">
                 <h2>{state.gameWon ? t('game.wonTitle') : t('game.lostTitle')}</h2>
-                <div style={{ color: 'var(--on-surface-variant)' }}>Süre: {formatTime(state.timeElapsed)}</div>
-                <div className="score">Puan: {state.score}</div>
+                <div style={{ color: 'var(--on-surface-variant)' }}>{t('game.timeLabel')}: {formatTime(state.timeElapsed)}</div>
+                <div className="score">{t('game.scoreLabel')}: {state.score}</div>
                 {state.badge && (
                   <div>
-                    <span className={state.badge === 'Başarısız' ? 'badge-pill bad' : 'badge-pill'}>
-                      {state.badge === 'Başarısız' ? <X size={15} /> : <Medal size={15} />} {state.badge}
+                    <span className={isFailedRating(state.badge) ? 'badge-pill bad' : 'badge-pill'}>
+                      {isFailedRating(state.badge) ? <X size={15} /> : <Medal size={15} />} {ratingLabel(state.badge, t)}
                     </span>
                   </div>
                 )}
@@ -328,14 +342,16 @@ export function GameScreen({
                     className="btn ghost"
                     onClick={async () => {
                       const text =
-                        `${t('game.title')} ${state.gridSize}x${state.gridSize} ${state.difficulty} — ` +
-                        `${state.score} puan, süre ${formatTime(state.timeElapsed)}, ` +
-                        `ipucu ${3 - state.hintsRemaining}` +
-                        (state.badge ? `, rozet: ${state.badge}` : '') +
-                        `. Sen de oyna: https://foxudoku.web.app`
+                        t('game.shareText', {
+                          size: state.gridSize,
+                          difficulty: difficultyLabel(state.difficulty, t),
+                          score: state.score,
+                          time: formatTime(state.timeElapsed),
+                          hints: 3 - state.hintsRemaining,
+                        }) + (state.badge ? t('game.shareBadge', { badge: ratingLabel(state.badge, t) }) : '')
                       try {
                         if (navigator.share) {
-                          await navigator.share({ title: `${t('game.title')} skorum`, text })
+                          await navigator.share({ title: t('game.shareTitle'), text })
                         } else {
                           await navigator.clipboard.writeText(text)
                           setCopied(true)
@@ -347,7 +363,7 @@ export function GameScreen({
                     }}
                   >
                     {copied ? <Check size={16} /> : <Share2 size={16} />}
-                    {copied ? 'Kopyalandı!' : 'Skoru Paylaş'}
+                    {copied ? t('game.copyDone') : t('game.shareScore')}
                   </button>
                 )}
                 <div className="btn-row">
@@ -375,8 +391,8 @@ export function GameScreen({
                           <Icon size={24} />
                         </div>
                         <div>
-                          <b>{b.def.name}</b>
-                          <span>{b.def.desc}</span>
+                          <b>{t(`badges.defs.${b.def.id}.name`)}</b>
+                          <span>{t(`badges.defs.${b.def.id}.desc`)}</span>
                         </div>
                       </div>
                     )

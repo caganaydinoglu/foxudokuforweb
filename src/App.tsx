@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import './index.css'
+import { useTranslation } from 'react-i18next'
+import i18n, { getStoredLang, loadLanguage } from './i18n'
 import { useSudokuGame, type SavedStat } from './game/useSudokuGame'
 import { loadSettings, saveSettings, updateSettings, type AppSettings } from './store/settings'
 import { insertStat, loadStats, type GameStat } from './store/stats'
@@ -32,6 +34,7 @@ const DuelScreen = lazy(() => import('./duel/DuelScreen'))
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'admin'
 
 export default function App() {
+  const { t } = useTranslation()
   // ?oda=KOD bağlantısıyla gelindiyse doğrudan düelloya gir.
   const [nav, setNav] = useState<Nav>(() =>
     new URLSearchParams(window.location.search).has('oda') ? 'duel' : 'game',
@@ -53,6 +56,29 @@ export default function App() {
     return () => {
       window.removeEventListener('online', on)
       window.removeEventListener('offline', off)
+    }
+  }, [])
+
+  // Açılışta kullanıcının daha önce seçtiği dili yükle (kalıcı dil seçimi).
+  useEffect(() => {
+    const stored = getStoredLang()
+    void loadLanguage(stored).then(() => {
+      if (stored !== i18n.language) void i18n.changeLanguage(stored)
+    })
+  }, [])
+
+  // Dil değişince <html lang> ve yön (RTL/LTR) güncellenir.
+  useEffect(() => {
+    const apply = (lng: string) => {
+      const base = (lng || 'tr').split('-')[0]
+      const rtl = ['ar', 'he', 'fa', 'ur'].includes(base)
+      document.documentElement.lang = lng
+      document.documentElement.dir = rtl ? 'rtl' : 'ltr'
+    }
+    apply(i18n.language)
+    i18n.on('languageChanged', apply)
+    return () => {
+      i18n.off('languageChanged', apply)
     }
   }, [])
 
@@ -124,7 +150,7 @@ export default function App() {
   const doSync = useCallback(
     async (u: AuthUser) => {
       setIsSyncing(true)
-      setSyncMessage('Bulut ile senkronize ediliyor…')
+      setSyncMessage(i18n.t('sync.syncing'))
       try {
         const res = await syncWithCloud(u, game.stats)
         game.setStats(res.merged)
@@ -141,12 +167,12 @@ export default function App() {
         }
 
         const bits: string[] = []
-        if (meta.walletAdopted) bits.push('cüzdan bulutla birleştirildi')
-        if (meta.settingsAdopted) bits.push('ayarlar buluttan alındı')
-        const extra = bits.length > 0 ? ` ${bits.join(', ')}.` : ' Cüzdan ve ayarlar buluta yedeklendi.'
-        setSyncMessage(`Senkronizasyon tamamlandı (${res.uploaded} yüklendi, ${res.downloaded} indirildi).${extra}`)
+        if (meta.walletAdopted) bits.push(i18n.t('sync.walletMerged'))
+        if (meta.settingsAdopted) bits.push(i18n.t('sync.settingsAdopted'))
+        const extra = bits.length > 0 ? ` ${bits.join(', ')}.` : ` ${i18n.t('sync.backedUp')}`
+        setSyncMessage(i18n.t('sync.done', { uploaded: res.uploaded, downloaded: res.downloaded }) + extra)
       } catch (e) {
-        setSyncMessage(e instanceof Error ? e.message : 'Senkronizasyon hatası.')
+        setSyncMessage(e instanceof Error ? e.message : i18n.t('sync.error'))
       } finally {
         setIsSyncing(false)
       }
@@ -157,19 +183,19 @@ export default function App() {
 
   const handleSignIn = useCallback(async () => {
     if (!isFirebaseConfigured) {
-      setSyncMessage('Firebase yapılandırılmadı. `.env` dosyasına web yapılandırmanı ekle (README’ye bak).')
+      setSyncMessage(i18n.t('sync.notConfigured'))
       setNav('settings')
       return
     }
     setIsSyncing(true)
-    setSyncMessage('Google ile giriş yapılıyor…')
+    setSyncMessage(i18n.t('sync.signingIn'))
     try {
       const u = await signInWithGoogle()
       setUser(u)
-      setSyncMessage('Google ile giriş başarılı!')
+      setSyncMessage(i18n.t('sync.signInSuccess'))
       await doSync(u)
     } catch (e) {
-      setSyncMessage(e instanceof Error ? e.message : 'Giriş başarısız oldu.')
+      setSyncMessage(e instanceof Error ? e.message : i18n.t('sync.signInFailed'))
     } finally {
       setIsSyncing(false)
     }
@@ -178,7 +204,7 @@ export default function App() {
   const handleSignOut = useCallback(async () => {
     await signOutUser()
     setUser(null)
-    setSyncMessage('Oturum kapatıldı.')
+    setSyncMessage(i18n.t('sync.signedOut'))
   }, [])
 
   const handleSyncNow = useCallback(() => {
@@ -203,7 +229,7 @@ export default function App() {
     <main className="app">
       {offline && (
         <div className="offline-bar">
-          Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır.
+          {t('app.offline')}
         </div>
       )}
       {showOnboard && (

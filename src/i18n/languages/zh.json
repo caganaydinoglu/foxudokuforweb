@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
-    "offline": "你已离线 — 得分会保存在本设备，联网后自动同步。"
+    "offline": "你已离线 — 分数会保存在本设备上，联网后会自动同步。"
   },
-  "nav": {
-    "game": "游戏",
-    "streak": "连胜",
-    "stats": "统计",
-    "settings": "设置",
-    "badges": "徽章",
-    "shop": "商店",
-    "duel": "对决"
-  },
+  "nav": {},
   "common": {
     "back": "返回",
-    "cancel": "取消",
-    "save": "保存",
-    "delete": "删除",
     "loading": "加载中…",
-    "error": "错误",
-    "retry": "重试",
-    "close": "关闭",
     "copy": "复制",
-    "copied": "已复制",
     "share": "分享",
-    "yes": "是",
-    "no": "否",
-    "ok": "好"
+    "load": "加载"
+  },
+  "auth": {
+    "signIn": "使用 Google 登录",
+    "googleUser": "Google 用户",
+    "defaultUser": "用户"
+  },
+  "sync": {
+    "syncing": "正在与云端同步…",
+    "done": "同步完成（上传 {{uploaded}} 项，下载 {{downloaded}} 项）。",
+    "walletMerged": "钱包已与云端合并",
+    "settingsAdopted": "设置已从云端获取",
+    "backedUp": "钱包和设置已备份到云端。",
+    "error": "同步错误。",
+    "notConfigured": "Firebase 未配置。请把网页配置添加到 `.env` 文件（详见 README）。",
+    "signingIn": "正在使用 Google 登录…",
+    "signInSuccess": "Google 登录成功！",
+    "signInFailed": "登录失败。",
+    "signedOut": "已退出登录。"
+  },
+  "difficulty": {
+    "KOLAY": "简单",
+    "ORTA": "中等",
+    "ZOR": "困难"
+  },
+  "rating": {
+    "fast": "思维敏捷",
+    "perfect": "完美之选",
+    "master": "数独大师",
+    "completed": "已完成",
+    "failed": "失败",
+    "streak3": "3 天连续：意志力",
+    "streak7": "7 天连续：坚持不懈",
+    "streak30": "30 天连续：数独传奇"
   },
   "settings": {
     "title": "设置",
     "theme": "主题",
     "themeMode": "主题模式",
     "themeColor": "主题颜色",
-    "sound": "音效",
+    "themeSystem": "跟随系统",
+    "themeLight": "浅色",
+    "themeDark": "深色",
     "vibration": "震动",
     "language": "语言",
+    "languageTitle": "语言",
+    "interfaceLanguage": "界面语言",
+    "languageNote": "你的选择会保存在本设备上。默认语言为土耳其语。",
     "difficulty": "难度",
     "hardcore": "硬核模式",
     "relaxation": "放松模式",
     "sync": "同步",
     "signIn": "使用 Google 登录",
     "signOut": "退出登录",
-    "syncNow": "立即同步",
     "syncing": "同步中…",
-    "deleteData": "删除数据",
-    "deleteConfirm": "本设备上的所有统计数据将被永久删除。",
-    "stats": "查看统计",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "云端和 GOOGLE 账号",
+    "appearance": "外观",
+    "scanFromPhone": "用手机扫码！",
+    "howToPlay": "怎么玩？",
+    "scoring": "计分系统",
+    "cloudOff": "云端备份已关闭",
+    "cloudOffDesc": "使用 Google 登录需要先配置 Firebase。请在项目根目录创建 `.env` 文件并写入 `VITE_FIREBASE_*` 的值（详情见 README）。",
+    "cloudOffHint": "即使不配置也可以游玩 — 进度会保存在本设备上。",
+    "cloudActive": "Firebase 云端同步已启用",
+    "cloudDesc": "分数、连续天数、狐狸币、商店购买的内容（冻结卡、强化道具、主题）以及你的设置都与账号绑定。在另一台设备上用 Google 登录，所有内容都会恢复。",
+    "syncBtn": "同步",
+    "signingIn": "登录中…",
+    "signInBtn": "使用 Google 登录",
+    "backupTitle": "将进度备份到云端",
+    "backupDesc": "使用 Google 账号登录后，你可以把对局历史、分数、连续天数、徽章、狐狸币、商店购买的内容和设置保存在 Firebase 云端。即使更换设备，数据也不会丢失。",
+    "themeColorTitle": "主题颜色",
+    "themeLocked": "在商店解锁（{{price}} 金币）",
+    "themeLockedNote": "金色和玫瑰主题可在商店解锁。",
+    "relaxationTitle": "放松模式",
+    "relaxationSub": "隐藏计时器，但仍会在后台计时。",
+    "ambientTitle": "环境音",
+    "ambientSub": "游戏时以低音量播放雨声／壁炉声／咖啡馆声（需开启放松模式）。",
+    "ambientVolume": "音量：{{percent}}%",
+    "hapticTitle": "触觉反馈",
+    "hapticSub": "手机上震动，Mac 上是轻微点击声。",
+    "hardcoreTitle": "硬核模式",
+    "hardcoreSub": "隐藏错误次数和错误格子的颜色。3 次错误规则仍然生效。",
+    "notificationsTitle": "通知",
+    "notificationsSub": "网页版的每日提醒即将推出。你的偏好会被保存。",
+    "viewStats": "查看统计",
+    "deleteProgress": "删除进度",
+    "installTitle": "安装为应用",
+    "installed": "FOXUDOKU 已安装。祝你玩得开心！",
+    "installDesc": "把 FOXUDOKU 添加到主屏幕：离线游玩，一点即开。",
+    "installBtn": "安装",
+    "installIos": "iPhone / iPad（Safari）：分享 → 添加到主屏幕。",
+    "installAndroid": "Android（Chrome）：菜单 → 安装应用。",
+    "installMac": "Mac（Chrome/Edge）：点击地址栏中的安装图标。",
+    "qrAlt": "FOXUDOKU 二维码",
+    "qrHeading": "为了那句“你在玩什么呢？”。",
+    "qrDesc": "如果旁边的人好奇，让他打开相机 — 2 秒后狐狸就会出现在他的手机上。",
+    "htp1": "每一行、每一列以及每个 3x3 或 2x3 宫中的数字都不能重复。",
+    "htp2": "一局最多只能错 3 次，第 3 次错误就会失败。",
+    "htp3": "卡住时可以随时使用提示。每局有 3 次提示机会。",
+    "htp4": "每天完成一道谜题，才能保住你的连续天数！",
+    "scoringWin": "获胜得分（公式：基础分 - 时间 - 提示）",
+    "scoringBase1": "基础分：6x6：简单（500）、中等（1000）、困难（1500）",
+    "scoringBase2": "9x9：简单（1000）、中等（2000）、困难（3000）",
+    "scoringTime": "时间扣分：每 1 秒 -2 分",
+    "scoringHint": "提示扣分：每次提示 -15 分，最低 100",
+    "scoringLose": "失败惩罚",
+    "scoringLose1": "6x6：简单（-300）、中等（-150）、困难（-50）",
+    "scoringLose2": "9x9：简单（-200）、中等（-100）、困难（-25）",
+    "adminPanel": "管理面板",
+    "copyright": "© 2026 FOXUDOKU • 保留所有权利",
+    "footerCloud": "云端同步已开启",
+    "footerLocal": "网页版 • 未登录时数据保存在此浏览器中",
+    "deleteTitle": "确定要删除吗？",
+    "deleteBody": "本设备上的所有统计数据（对局、分数、连续天数、徽章）将被永久删除。",
+    "deleteBodyCloud": "云端的副本不受影响。",
+    "deleteBtn": "删除",
+    "cancelBtn": "取消",
+    "adminGateTitle": "管理员入口",
+    "adminGateDesc": "此区域仅限管理员。请输入管理员密码以继续。",
+    "adminPwPlaceholder": "密码",
+    "adminEnter": "进入",
+    "adminDefault": "默认密码：foxu（可在代码中修改）。",
+    "adminErrAccount": "你必须使用管理员 Google 账号登录。",
+    "adminErrPw": "密码错误。"
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "点一下看小知识",
+    "foxInfo": "狐狸小知识",
+    "foxSays": "狐狸说",
+    "streaksTitle": "连续天数",
+    "shopTitle": "商店",
+    "myAccount": "我的账号",
+    "googleSignIn": "使用 Google 登录",
+    "newGameTitle": "开始新游戏",
+    "settingsTitle": "设置",
+    "mistakesProgress": "错误：{{mistakes}}/{{limit}}",
+    "armorActive": "护甲生效中",
+    "goldenDice": "黄金骰子",
+    "freeHint": "免费提示",
+    "cellAria": "单元格 {{row}}-{{col}}",
+    "kbKeyboard": "键盘：",
+    "kbType": "输入",
+    "kbSelect": "选择",
+    "kbErase": "擦除",
+    "kbUndo": "撤销",
+    "kbHint": "提示",
+    "duelButton": "对决",
+    "duelTitle": "对决",
+    "wonTitle": "恭喜，你赢了！",
+    "lostTitle": "游戏结束。你输了。",
+    "timeLabel": "时间",
+    "scoreLabel": "分数",
     "newGame": "新游戏",
-    "mistakes": "错误",
-    "time": "时间",
-    "hints": "提示",
+    "stats": "统计",
+    "streak": "连续天数",
+    "newBadgeTitle": "解锁新徽章！",
+    "unlockSuccess": "太棒了！",
+    "allBadges": "全部徽章",
+    "copyDone": "已复制！",
+    "shareScore": "分享分数",
+    "shareTitle": "我的 FOXUDOKU 分数",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} 分，用时 {{time}}，提示 {{hints}} 次。你也来玩：https://foxudoku.web.app",
+    "shareBadge": "，徽章：{{badge}}"
+  },
+  "controls": {
     "undo": "撤销",
     "erase": "擦除",
-    "hint": "提示",
-    "won": "你赢了！",
-    "lost": "你输了",
-    "score": "分数",
-    "duel": "对决"
+    "hint": "提示"
+  },
+  "onboarding": {
+    "step1Title": "点击棋盘，输入数字",
+    "step1Text": "点击空格，然后在下方选择数字。每一行、每一列和每个宫中，每个数字只出现一次。如果有键盘，1-9 键同样可用。",
+    "step2Title": "3 次错误，3 次提示",
+    "step2Text": "错 3 次游戏就结束，但撤销没有次数限制。卡住时可以用提示；每完成一局都能获得金币和徽章。",
+    "step3Title": "每天游玩，让连续天数增长",
+    "step3Text": "每天赢一局就能保住连续天数。如果漏了一天，冻结卡可以挽救 — 别忘了去商店买。玩得开心，狐狸与你同在！",
+    "back": "返回",
+    "next": "下一步",
+    "skip": "跳过",
+    "done": "开始游戏"
+  },
+  "stats": {
+    "title": "统计",
+    "historyTitle": "历史统计",
+    "games": "对局",
+    "totalScore": "总分",
+    "duelRecord": "对决战绩",
+    "noGames": "还没有玩过对局。",
+    "gamesPlayed": "已玩 {{count}} 局",
+    "currentStreak": "当前连续天数",
+    "maxStreak": "最长连续天数",
+    "days": "{{count}} 天",
+    "history": "对局历史",
+    "duelTag": "对决",
+    "duelRound": "第 {{round}} 回合",
+    "points": "{{score}} 分",
+    "opponent": "对手",
+    "durationLabel": "时间：{{time}}",
+    "hintsLabel": "提示：{{hints}}",
+    "win": "胜",
+    "loss": "负",
+    "draw": "平",
+    "roundsPlayed": "已进行 {{count}} 回合",
+    "solvedWalkover": "{{solved}} 次解题 • {{walkover}} 次裁定胜",
+    "fastestSolve": "最快解题：{{time}}",
+    "bestScore": "最高分：{{score}}",
+    "chartTitle": "最近 7 天得分",
+    "today": "今天",
+    "activity": "活跃度",
+    "last6months": "最近 6 个月：{{games}} 局 • {{score}} 分",
+    "less": "少",
+    "more": "多",
+    "heatNoGames": "未对局",
+    "heatGames": "{{games}} 局，{{score}} 分",
+    "badgesMine": "我的徽章",
+    "badgesUnlocked": "已解锁 {{unlocked}}/{{total}}",
+    "kindSolved": "解题获胜",
+    "kindOppFailed": "对手错 3 次",
+    "kindWalkover": "裁定胜",
+    "kindLost": "你输了",
+    "kindDraw": "平局",
+    "resWin": "胜",
+    "resLoss": "负",
+    "resDraw": "平"
+  },
+  "streak": {
+    "title": "连续天数",
+    "currentStreak": "当前连续天数",
+    "howItWorks": "连续天数怎么算？",
+    "howItWorksDetail": "只有当你当天完成了一道数独谜题，连续天数才会增加。记得每天都来玩，才能保住当前的连续天数！",
+    "days": "{{count}} 天",
+    "coinsFreezes": "{{coins}} 金币 • {{freezes}} 张冻结卡",
+    "viewStats": "查看统计"
+  },
+  "badges": {
+    "title": "徽章",
+    "unlocked": "已获得",
+    "all": "全部",
+    "back": "返回",
+    "categories": {
+      "oyun": "玩法",
+      "seri": "连续天数",
+      "skor": "分数",
+      "hiz": "速度",
+      "ustalik": "精通",
+      "zorluk": "难度",
+      "tahta": "棋盘",
+      "rozet": "徽章",
+      "ozel": "特殊"
+    },
+    "defs": {
+      "first-win": {
+        "name": "热身赛",
+        "desc": "完成你的第一道谜题"
+      },
+      "wins-5": {
+        "name": "常客",
+        "desc": "完成 5 道谜题"
+      },
+      "wins-10": {
+        "name": "坚持不懈",
+        "desc": "完成 10 道谜题"
+      },
+      "wins-25": {
+        "name": "马拉松选手",
+        "desc": "完成 25 道谜题"
+      },
+      "wins-50": {
+        "name": "竞速者",
+        "desc": "完成 50 道谜题"
+      },
+      "wins-100": {
+        "name": "数独传奇",
+        "desc": "完成 100 道谜题"
+      },
+      "streak-2": {
+        "name": "火花",
+        "desc": "达成 2 天连续"
+      },
+      "streak-3": {
+        "name": "燃起来了",
+        "desc": "达成 3 天连续"
+      },
+      "streak-7": {
+        "name": "一整周",
+        "desc": "达成 7 天连续"
+      },
+      "streak-14": {
+        "name": "两周",
+        "desc": "达成 14 天连续"
+      },
+      "streak-30": {
+        "name": "一整月",
+        "desc": "达成 30 天连续"
+      },
+      "streak-100": {
+        "name": "一百天",
+        "desc": "达成 100 天连续"
+      },
+      "total-1k": {
+        "name": "千分",
+        "desc": "累计获得 1,000 分"
+      },
+      "total-10k": {
+        "name": "万分",
+        "desc": "累计获得 10,000 分"
+      },
+      "total-50k": {
+        "name": "五万分",
+        "desc": "累计获得 50,000 分"
+      },
+      "total-100k": {
+        "name": "十万分",
+        "desc": "累计获得 100,000 分"
+      },
+      "single-2500": {
+        "name": "高飞",
+        "desc": "单局得分 2,500 以上"
+      },
+      "single-2900": {
+        "name": "近乎完美",
+        "desc": "单局得分 2,900 以上"
+      },
+      "fast-5": {
+        "name": "麻利",
+        "desc": "5 分钟内完成"
+      },
+      "fast-3": {
+        "name": "疾风",
+        "desc": "3 分钟内完成"
+      },
+      "fast-2": {
+        "name": "闪电",
+        "desc": "2 分钟内完成"
+      },
+      "mini-90": {
+        "name": "小火箭",
+        "desc": "90 秒内完成 6x6"
+      },
+      "nohint-1": {
+        "name": "独立自主",
+        "desc": "不用提示完成一道谜题"
+      },
+      "nohint-10": {
+        "name": "自力更生",
+        "desc": "不用提示完成 10 道谜题"
+      },
+      "nohint-25": {
+        "name": "纯粹智慧",
+        "desc": "不用提示完成 25 道谜题"
+      },
+      "all-hints": {
+        "name": "用尽办法",
+        "desc": "把 3 次提示全部用完后获胜"
+      },
+      "easy-first": {
+        "name": "简单猎手",
+        "desc": "在简单难度获胜"
+      },
+      "medium-first": {
+        "name": "中流砥柱",
+        "desc": "在中等难度获胜"
+      },
+      "hard-first": {
+        "name": "迎难而上",
+        "desc": "在困难难度获胜"
+      },
+      "medium-10": {
+        "name": "中等高手",
+        "desc": "赢得 10 局中等难度"
+      },
+      "hard-10": {
+        "name": "困难高手",
+        "desc": "赢得 10 局困难难度"
+      },
+      "hard-25": {
+        "name": "大师",
+        "desc": "赢得 25 局困难难度"
+      },
+      "all-diff": {
+        "name": "收藏家",
+        "desc": "在三种难度下都获胜"
+      },
+      "board6": {
+        "name": "六宫格",
+        "desc": "在 6x6 棋盘获胜"
+      },
+      "board9": {
+        "name": "九宫格",
+        "desc": "在 9x9 棋盘获胜"
+      },
+      "board6-25": {
+        "name": "迷你专家",
+        "desc": "在 6x6 获胜 25 次"
+      },
+      "board9-25": {
+        "name": "经典专家",
+        "desc": "在 9x9 获胜 25 次"
+      },
+      "b-hizli": {
+        "name": "速度徽章",
+        "desc": "获得“思维敏捷”徽章"
+      },
+      "b-kusursuz": {
+        "name": "完美徽章",
+        "desc": "获得“完美之选”徽章"
+      },
+      "b-usta": {
+        "name": "大师徽章",
+        "desc": "获得“数独大师”徽章"
+      },
+      "b-tamam": {
+        "name": "完成者",
+        "desc": "获得“已完成”徽章"
+      },
+      "b-3": {
+        "name": "连续徽章：意志",
+        "desc": "获得 3 天连续徽章"
+      },
+      "b-7": {
+        "name": "连续徽章：坚持",
+        "desc": "获得 7 天连续徽章"
+      },
+      "b-30": {
+        "name": "连续徽章：传奇",
+        "desc": "获得 30 天连续徽章"
+      },
+      "b-seven": {
+        "name": "七枚收藏",
+        "desc": "收集 7 种不同的游戏徽章"
+      },
+      "first-loss": {
+        "name": "第一课",
+        "desc": "输掉你的第一局（谁都会输！）"
+      },
+      "loss-10": {
+        "name": "不屈不挠",
+        "desc": "连输 10 次也不放弃"
+      },
+      "comeback": {
+        "name": "王者归来",
+        "desc": "在输掉一局之后紧接着获胜"
+      },
+      "exact-100": {
+        "name": "分毫不差",
+        "desc": "恰好以 100 分获胜"
+      },
+      "night": {
+        "name": "夜猫子",
+        "desc": "在 00:00–05:00 之间获胜"
+      },
+      "early": {
+        "name": "早起鸟",
+        "desc": "在 05:00–08:00 之间获胜"
+      },
+      "weekend-5": {
+        "name": "周末战士",
+        "desc": "在周末赢得 5 局"
+      },
+      "monday": {
+        "name": "周一动力",
+        "desc": "在周一获胜"
+      },
+      "hints-100": {
+        "name": "引导之旅",
+        "desc": "累计使用 100 次提示"
+      }
+    }
+  },
+  "shop": {
+    "title": "商店",
+    "buy": "购买",
+    "intro1Prefix": "每回合结束时还会额外获得 10 + 分数/100。",
+    "intro1Suffix": "",
+    "intro2": "商店里的物品可以用赠送或金币购买。",
+    "bought": "已购买 {{name}}。",
+    "insufficient": "余额不足！",
+    "useNext": "下次使用",
+    "locked": "未解锁",
+    "unlocked": "已解锁",
+    "buyNames": {
+      "freeze": "冻结卡",
+      "shield": "护盾",
+      "hint": "提示",
+      "mult": "黄金骰子",
+      "freehint": "免费提示",
+      "opener": "自动开启",
+      "gold": "金色主题",
+      "rose": "玫瑰主题",
+      "ambientRain": "雨声",
+      "ambientFire": "壁炉",
+      "ambientCafe": "咖啡馆",
+      "ambientStorm": "暴风雨",
+      "ambientOcean": "海洋",
+      "ambientForest": "森林",
+      "ambientLibrary": "图书馆",
+      "ambientSnow": "雪"
+    },
+    "items": {
+      "freeze": {
+        "name": "冻结卡（150 金币）",
+        "desc": "2 张冻结卡，用来保住连续天数。如果漏了一天，它可以挽救。"
+      },
+      "shield": {
+        "name": "护盾（60 金币）",
+        "desc": "3 个护盾。一回合内允许 +1 次错误（护甲）。"
+      },
+      "hint": {
+        "name": "提示（40 金币）",
+        "desc": "可以无限次购买。每回合有 3 次提示机会。"
+      },
+      "mult": {
+        "name": "黄金骰子（100 金币）",
+        "desc": "3 个骰子。一回合内分数变为 1.5 倍。"
+      },
+      "freehint": {
+        "name": "免费提示（80 金币）",
+        "desc": "无限次免费提示。使用提示不会扣分。"
+      },
+      "opener": {
+        "name": "自动开启（50 金币）",
+        "desc": "3 次。新游戏时会自动揭开一个格子。"
+      },
+      "gold": {
+        "name": "金色主题（300 金币）",
+        "desc": "解锁金色主题。"
+      },
+      "rose": {
+        "name": "玫瑰主题（300 金币）",
+        "desc": "解锁玫瑰色主题。"
+      },
+      "ambientRain": {
+        "name": "雨声（150 金币）",
+        "desc": "游戏时以低音量播放雨声。"
+      },
+      "ambientFire": {
+        "name": "壁炉（150 金币）",
+        "desc": "游戏时以低音量播放壁炉声。"
+      },
+      "ambientCafe": {
+        "name": "咖啡馆（200 金币）",
+        "desc": "游戏时以低音量播放咖啡馆声。"
+      },
+      "ambientStorm": {
+        "name": "暴风雨（150 金币）",
+        "desc": "游戏时以低音量播放暴风雨声。"
+      },
+      "ambientOcean": {
+        "name": "海洋（150 金币）",
+        "desc": "游戏时以低音量播放海浪声。"
+      },
+      "ambientForest": {
+        "name": "森林（150 金币）",
+        "desc": "游戏时以低音量播放森林声。"
+      },
+      "ambientLibrary": {
+        "name": "图书馆（100 金币）",
+        "desc": "游戏时以低音量播放安静的氛围音。"
+      },
+      "ambientSnow": {
+        "name": "雪（150 金币）",
+        "desc": "游戏时以低音量播放下雪声。"
+      }
+    }
+  },
+  "errors": {
+    "generic": "出了点问题。",
+    "notConfigured": "Firebase 未配置。请把网页配置添加到 `.env` 文件（详见 README）。",
+    "firebaseInit": "Firebase 未配置。",
+    "signInCancelled": "登录已取消。",
+    "popupBlocked": "弹出窗口被拦截。请在浏览器中允许后重试。",
+    "domainNotAuthorized": "该地址未在 Firebase 中授权。请在 Console → Authentication → Authorized domains 中添加。",
+    "offlineSignIn": "没有网络连接。离线时无法登录，但仍可以游玩。",
+    "signInFailed": "Google 登录失败。",
+    "duelNoCloud": "没有云端连接。对决需要网络和 Google 登录。",
+    "duelEmptyCode": "找不到空闲的房间码，请重试。",
+    "duelRoomNotFound": "找不到房间。请检查房间码。",
+    "duelRoomUnreadable": "无法读取房间。",
+    "duelRoomFull": "房间已满。"
   },
   "duel": {
-    "title": "对决",
     "createRoom": "创建房间",
     "joinRoom": "加入房间",
     "roomCode": "房间码",
     "waiting": "等待对手…",
-    "startIn": "游戏即将开始…",
     "round": "回合",
     "you": "你",
     "opponent": "对手",
@@ -81,44 +607,158 @@
     "newRoom": "新房间",
     "home": "主页",
     "opponentOffline": "对手已离线",
-    "opponentPlaying": "对手游戏中",
-    "connectionPending": "连接中…",
+    "opponentPlaying": "对手对局中",
+    "connectionPending": "正在连接…",
     "connectionError": "无法连接到房间 — 请检查网络。",
-    "sameAccount": "此账号已创建了房间。同一浏览器无法使用两个账号：第二个设备请打开隐身窗口（或换浏览器）。",
-    "random": "随机"
+    "sameAccount": "此账号已经创建过房间。同一个浏览器无法使用两个账号：第二个设备请打开隐身窗口（或换一个浏览器）。",
+    "random": "随机",
+    "noteSetup": "创建房间后会得到一个 4 个字母的房间码；把它分享出去，让对方输入。",
+    "notePayShare": "让对手扫描这个码",
+    "notePremature": "对手错了 3 次 — 这一回合归你。",
+    "noteWalkoverYou": "对手断线了 — 你因对手退赛获胜。",
+    "noteWalkoverOpp": "你断线了 — 这一回合算对手的。",
+    "note3Hata": "你错了 3 次。",
+    "noteOppFaster": "对手更快（{{time}}）。",
+    "noteDraw": "你们都没能完成这一回合。",
+    "noteResultYou": "你解开了谜题，这一回合归你。",
+    "noteResultOpp": "对手解开了谜题。",
+    "noteResultDraw": "平局",
+    "online": "在线",
+    "chipDone": "完成 • {{time}}",
+    "threeMistakes": "3 次错误",
+    "cells": "格",
+    "mistakesUnit": "次错误",
+    "finishSaveError": "无法保存结果 — 请检查网络连接。",
+    "enterRoomCode": "请输入房间码（4 个字母）。",
+    "rematchSendError": "无法发送重赛请求。",
+    "rematchStartError": "无法开始重赛。",
+    "shareText": "FOXUDOKU 对决！房间码：{{code}} — {{link}}",
+    "shareTitle": "FOXUDOKU 对决",
+    "signinIntro1": "在两台设备上解同一道谜题，先完成的人获胜。错 3 次就会输掉这一回合。",
+    "signinIntro2": "一回合结束后可以请求重赛：如果对方接受，你们两人会同时开始新的一回合。",
+    "signinIntro3": "进行对决需要使用 Google 登录（用于匹配）。",
+    "boardLabel": "棋盘",
+    "join": "加入",
+    "lobbyNote": "你在对决中解开的回合会计入分数和连续天数；因对手失误而赢得的回合会记为“裁定胜”（不计分、不计连续天数）。",
+    "roomClosed": "房间已关闭",
+    "roomClosedNote": "找不到房间，或者房主关闭了房间。",
+    "goBack": "返回",
+    "preparingRound": "正在准备新谜题 — 倒计时马上开始…",
+    "qrAlt": "房间二维码",
+    "youSuffix": "（你）",
+    "opponentHere": "对手已到 — 游戏马上开始…",
+    "waitingShareNote": "正在等待对手。分享房间码，让对方在“加入房间”里输入。",
+    "mistakesLabel": "错误：",
+    "loadingBoard": "正在准备谜题…",
+    "noteYouFaster": "你更快 — 对手用时 {{time}}。",
+    "resultWin": "你赢下了这一回合！",
+    "resultLoss": "你输掉了这一回合",
+    "roundMatchScore": "第 {{round}} 回合 • 比赛比分",
+    "drawCount": "{{count}} 场平局",
+    "opponentLeft": "对手离开了 — 创建新房间继续吧。",
+    "rematchExpired": "重赛请求已超时。",
+    "rematchWants": "想重赛！",
+    "requestUnanswered": "请求没有得到回应。",
+    "requestAgain": "再次请求",
+    "rematchSent": "重赛请求已发送 — 等待对方确认…",
+    "cancelRequest": "取消请求",
+    "rematchRejected": "你的重赛请求被拒绝了。"
   },
-  "stats": {
-    "title": "统计",
-    "games": "游戏数",
-    "wins": "胜利",
-    "losses": "失败",
-    "bestTime": "最佳时间",
-    "averageTime": "平均时间",
-    "totalScore": "总分数",
-    "streak": "连胜",
-    "duelRecord": "对决战绩"
-  },
-  "badges": {
-    "title": "徽章"
-  },
-  "shop": {
-    "title": "商店",
-    "coins": "狐狸币",
-    "buy": "购买",
-    "owned": "已拥有"
-  },
-  "onboarding": {
-    "next": "下一步",
-    "skip": "跳过",
-    "done": "开始"
-  },
-  "auth": {
-    "signIn": "使用 Google 登录",
-    "signOut": "退出登录",
-    "notSignedIn": "未登录"
-  },
-  "errors": {
-    "generic": "出了点问题。",
-    "network": "请检查网络连接。"
+  "admin": {
+    "title": "管理面板",
+    "role": "管理员",
+    "back": "返回",
+    "refresh": "刷新",
+    "load": "加载",
+    "exportCsv": "下载 CSV",
+    "exportError": "导出错误：{{message}}",
+    "error": "错误：{{message}}",
+    "unknownError": "未知",
+    "unnamed": "（未命名）",
+    "noRecords": "暂无记录。",
+    "accessDenied": "访问被拒绝",
+    "accessDeniedNote": "此面板只能使用管理员账号访问。你必须已经用管理员 Google 账号（{{email}}）登录。",
+    "tab": {
+      "general": "概览",
+      "announcement": "公告",
+      "player": "玩家",
+      "rooms": "房间",
+      "features": "功能",
+      "self": "自己",
+      "leaderboard": "排行榜",
+      "log": "日志"
+    },
+    "stats": {
+      "title": "总体统计",
+      "players": "玩家",
+      "rooms": "房间（总数）",
+      "activeRooms": "活跃房间",
+      "notePrefix": "注意：玩家数量读取自 Firestore 中的",
+      "noteSuffix": " 集合。玩家必须已登录才会写入其 meta 文档。"
+    },
+    "announcement": {
+      "title": "发布公告",
+      "note": "保存空内容即可移除公告。公告会显示给所有玩家。",
+      "placeholder": "公告内容…",
+      "publish": "发布",
+      "publishing": "保存中…",
+      "clear": "清除",
+      "saved": "已保存。"
+    },
+    "player": {
+      "title": "玩家搜索",
+      "searchPlaceholder": "搜索邮箱、姓名或 UID…",
+      "empty": "暂无记录或搜索结果为空。",
+      "meta": "对局：{{games}} • 分数：{{score}} • UID：{{uid}}…",
+      "detail": "详情",
+      "ban": "封禁",
+      "unban": "解封",
+      "notePrefix": "玩家列表读取自 Firestore 的",
+      "noteSuffix": " 集合（仅限管理员）。"
+    },
+    "rooms": {
+      "title": "实时对决房间",
+      "cleanup": "删除 24 小时以上／已结束的房间",
+      "cleaning": "清理中…",
+      "cleanupDone": "已删除 {{total}} 个房间（超过 24 小时或已结束）。",
+      "cleanupLog": "{{total}} 个房间",
+      "empty": "暂无房间。",
+      "round": "第 {{round}} 回合"
+    },
+    "features": {
+      "title": "功能开关",
+      "note": "更改会立即保存，并在客户端读取后生效。",
+      "on": "开",
+      "off": "关",
+      "labels": {
+        "duel": "对决模式",
+        "shop": "商店",
+        "stats": "统计",
+        "onboarding": "新手引导（onboarding）",
+        "maintenance": "维护模式"
+      }
+    },
+    "leaderboard": {
+      "title": "排行榜",
+      "games": "{{total}} 局"
+    },
+    "log": {
+      "title": "管理员日志"
+    },
+    "self": {
+      "title": "给自己无限金币／提示",
+      "note": "把你的钱包升到最高（999999 狐狸币、99 次提示、99 次免费提示，全部强化道具与主题解锁）。也会同步到云端。",
+      "grant": "设为无限",
+      "current": "当前：{{coins}} 狐狸币 • {{hints}} 次提示 • {{freeHints}} 次免费提示"
+    },
+    "detail": {
+      "games": "对局数：{{total}}（已记录回合）",
+      "totalScore": "总分：{{score}}",
+      "metaGames": "已记录对局（meta）：{{games}}",
+      "status": "状态：{{status}}",
+      "banned": "已封禁",
+      "active": "活跃",
+      "close": "关闭"
+    }
   }
 }

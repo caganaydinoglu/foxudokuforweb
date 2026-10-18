@@ -1,75 +1,601 @@
 {
   "app": {
-    "title": "FOXUDOKU - powered by CGN",
     "offline": "Jesteś offline — wyniki są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz online."
   },
-  "nav": {
-    "game": "Gra",
-    "streak": "Seria",
-    "stats": "Statystyki",
-    "settings": "Ustawienia",
-    "badges": "Odznaki",
-    "shop": "Sklep",
-    "duel": "Pojedynek"
-  },
+  "nav": {},
   "common": {
     "back": "Wstecz",
-    "cancel": "Anuluj",
-    "save": "Zapisz",
-    "delete": "Usuń",
     "loading": "Ładowanie…",
-    "error": "Błąd",
-    "retry": "Spróbuj ponownie",
-    "close": "Zamknij",
     "copy": "Kopiuj",
-    "copied": "Skopiowano",
     "share": "Udostępnij",
-    "yes": "Tak",
-    "no": "Nie",
-    "ok": "OK"
+    "load": "Wczytaj"
+  },
+  "auth": {
+    "signIn": "Zaloguj się przez Google",
+    "googleUser": "Użytkownik Google",
+    "defaultUser": "Użytkownik"
+  },
+  "sync": {
+    "syncing": "Synchronizowanie z chmurą…",
+    "done": "Synchronizacja zakończona (wysłano: {{uploaded}}, pobrano: {{downloaded}}).",
+    "walletMerged": "portfel scalony z chmurą",
+    "settingsAdopted": "ustawienia pobrane z chmury",
+    "backedUp": "Portfel i ustawienia zapisane w chmurze.",
+    "error": "Błąd synchronizacji.",
+    "notConfigured": "Firebase nie jest skonfigurowany. Dodaj konfigurację webową do pliku `.env` (zobacz README).",
+    "signingIn": "Logowanie przez Google…",
+    "signInSuccess": "Zalogowano przez Google!",
+    "signInFailed": "Logowanie nie powiodło się.",
+    "signedOut": "Wylogowano."
+  },
+  "difficulty": {
+    "KOLAY": "Łatwy",
+    "ORTA": "Średni",
+    "ZOR": "Trudny"
+  },
+  "rating": {
+    "fast": "Bystry umysł",
+    "perfect": "Bezbłędny wybór",
+    "master": "Mistrz sudoku",
+    "completed": "Ukończono",
+    "failed": "Niepowodzenie",
+    "streak3": "Seria 3 dni: silna wola",
+    "streak7": "Seria 7 dni: wytrwałość",
+    "streak30": "Seria 30 dni: legenda sudoku"
   },
   "settings": {
     "title": "USTAWIENIA",
     "theme": "Motyw",
     "themeMode": "Tryb motywu",
     "themeColor": "Kolor motywu",
-    "sound": "Dźwięk",
+    "themeSystem": "Systemowy",
+    "themeLight": "Jasny",
+    "themeDark": "Ciemny",
     "vibration": "Wibracje",
     "language": "Język",
+    "languageTitle": "JĘZYK",
+    "interfaceLanguage": "Język interfejsu",
+    "languageNote": "Twój wybór jest zapisywany na tym urządzeniu. Domyślny język to turecki.",
     "difficulty": "Poziom trudności",
     "hardcore": "Tryb hardcore",
     "relaxation": "Tryb relaksu",
     "sync": "Synchronizacja",
     "signIn": "Zaloguj się przez Google",
     "signOut": "Wyloguj się",
-    "syncNow": "Synchronizuj teraz",
     "syncing": "Synchronizowanie…",
-    "deleteData": "Usuń dane",
-    "deleteConfirm": "Wszystkie twoje statystyki na tym urządzeniu zostaną trwale usunięte.",
-    "stats": "Zobacz statystyki",
-    "credits": "Designed by Çağan Aydınoğlu"
+    "credits": "Designed by Çağan Aydınoğlu",
+    "cloudAccount": "CHMURA I KONTO GOOGLE",
+    "appearance": "WYGLĄD",
+    "scanFromPhone": "ZESKANUJ Z TELEFONU!",
+    "howToPlay": "JAK GRAĆ?",
+    "scoring": "SYSTEM PUNKTACJI",
+    "cloudOff": "Kopia zapasowa w chmurze wyłączona",
+    "cloudOffDesc": "Logowanie przez Google wymaga konfiguracji Firebase. Utwórz plik `.env` w katalogu głównym projektu i dodaj wartości `VITE_FIREBASE_*` (szczegóły w README).",
+    "cloudOffHint": "Możesz grać także bez konfiguracji — postęp zapisuje się na tym urządzeniu.",
+    "cloudActive": "Synchronizacja z Firebase Cloud aktywna",
+    "cloudDesc": "Twoje wyniki, seria, lisie monety, zakupy w sklepie (zamrożenia, ulepszenia, motywy) i ustawienia są powiązane z kontem. Zaloguj się przez Google na innym urządzeniu, a wszystko wróci.",
+    "syncBtn": "Synchronizuj",
+    "signingIn": "Logowanie…",
+    "signInBtn": "Zaloguj się przez Google",
+    "backupTitle": "Zapisz postęp w chmurze",
+    "backupDesc": "Logując się na konto Google, możesz przechowywać historię gier, wyniki, serie, odznaki, lisie monety, zakupy w sklepie i ustawienia w chmurze Firebase. Nawet po zmianie urządzenia nic nie przepadnie.",
+    "themeColorTitle": "KOLOR MOTYWU",
+    "themeLocked": "Odblokowuje się w sklepie ({{price}} monet)",
+    "themeLockedNote": "Motywy Złoty i Różany odblokowują się w sklepie.",
+    "relaxationTitle": "Tryb relaksu",
+    "relaxationSub": "Ukrywa czasomierz, ale liczy dalej w tle.",
+    "ambientTitle": "Dźwięki otoczenia",
+    "ambientSub": "Dźwięki deszczu / kominka / kawiarni grają cicho podczas gry (z trybem relaksu).",
+    "ambientVolume": "Głośność: {{percent}}%",
+    "hapticTitle": "Informacja haptyczna",
+    "hapticSub": "Wibracje na telefonie, lekkie kliknięcie na Macu.",
+    "hardcoreTitle": "Tryb hardcore",
+    "hardcoreSub": "Ukrywa licznik błędów i kolor błędnego pola. Zasada 3 błędów nadal obowiązuje.",
+    "notificationsTitle": "Powiadomienia",
+    "notificationsSub": "Codzienne przypomnienia pojawią się wkrótce w wersji web. Ustawienie jest zapisywane.",
+    "viewStats": "ZOBACZ STATYSTYKI",
+    "deleteProgress": "USUŃ POSTĘP",
+    "installTitle": "ZAINSTALUJ JAKO APLIKACJĘ",
+    "installed": "FOXUDOKU jest zainstalowane. Dobrej gry!",
+    "installDesc": "Dodaj FOXUDOKU do ekranu głównego: graj offline, otwieraj jednym dotknięciem.",
+    "installBtn": "ZAINSTALUJ",
+    "installIos": "iPhone / iPad (Safari): Udostępnij → Dodaj do ekranu początkowego.",
+    "installAndroid": "Android (Chrome): menu → Zainstaluj aplikację.",
+    "installMac": "Mac (Chrome/Edge): ikona instalacji na pasku adresu.",
+    "qrAlt": "Kod QR FOXUDOKU",
+    "qrHeading": "Na moment „O, w co grasz?”.",
+    "qrDesc": "Jeśli ktoś obok będzie ciekaw, poproś go o włączenie aparatu — lis wyląduje na jego telefonie w 2 sekundy.",
+    "htp1": "Cyfry nie mogą się powtarzać w żadnym wierszu, kolumnie ani kwadracie 3x3 lub 2x3.",
+    "htp2": "W grze możesz popełnić maksymalnie 3 błędy; przy trzecim przegrywasz.",
+    "htp3": "Gdy utkniesz, użyj podpowiedzi. Masz 3 podpowiedzi na grę.",
+    "htp4": "Ukończ jedną łamigłówkę każdego dnia, aby utrzymać serię!",
+    "scoringWin": "Punkty za wygraną (wzór: baza − czas − podpowiedzi)",
+    "scoringBase1": "Punkty bazowe: 6x6: łatwy (500), średni (1000), trudny (1500)",
+    "scoringBase2": "9x9: łatwy (1000), średni (2000), trudny (3000)",
+    "scoringTime": "Kara za czas: −2 punkty za każdą sekundę",
+    "scoringHint": "Kara za podpowiedź: −15 punktów za każdą, minimum 100",
+    "scoringLose": "Kara za przegraną",
+    "scoringLose1": "6x6: łatwy (−300), średni (−150), trudny (−50)",
+    "scoringLose2": "9x9: łatwy (−200), średni (−100), trudny (−25)",
+    "adminPanel": "Panel administratora",
+    "copyright": "© 2026 FOXUDOKU • Wszelkie prawa zastrzeżone",
+    "footerCloud": "synchronizacja z chmurą włączona",
+    "footerLocal": "Wersja web • jeśli nie zalogowano, dane są przechowywane w tej przeglądarce",
+    "deleteTitle": "Czy na pewno?",
+    "deleteBody": "Wszystkie statystyki na tym urządzeniu (gry, wyniki, serie, odznaki) zostaną trwale usunięte.",
+    "deleteBodyCloud": "Kopia w chmurze pozostaje nietknięta.",
+    "deleteBtn": "USUŃ",
+    "cancelBtn": "ANULUJ",
+    "adminGateTitle": "Brama administratora",
+    "adminGateDesc": "Ten obszar jest tylko dla administratora. Wpisz hasło administratora, aby kontynuować.",
+    "adminPwPlaceholder": "Hasło",
+    "adminEnter": "WEJDŹ",
+    "adminDefault": "Domyślne hasło: foxu (można zmienić w kodzie).",
+    "adminErrAccount": "Musisz zalogować się na konto Google administratora.",
+    "adminErrPw": "Nieprawidłowe hasło."
   },
   "game": {
     "title": "FOXUDOKU",
+    "brandSub": "powered by",
+    "foxTapTitle": "Dotknij, aby poznać ciekawostkę",
+    "foxInfo": "Ciekawostka o lisie",
+    "foxSays": "Lis mówi",
+    "streaksTitle": "Seria",
+    "shopTitle": "Sklep",
+    "myAccount": "Moje konto",
+    "googleSignIn": "Zaloguj się przez Google",
+    "newGameTitle": "Rozpocznij nową grę",
+    "settingsTitle": "Ustawienia",
+    "mistakesProgress": "BŁĘDY: {{mistakes}}/{{limit}}",
+    "armorActive": "Pancerz aktywny",
+    "goldenDice": "Złota kość",
+    "freeHint": "Darmowa podpowiedź",
+    "cellAria": "pole {{row}}-{{col}}",
+    "kbKeyboard": "Klawiatura:",
+    "kbType": "wpisz",
+    "kbSelect": "wybierz",
+    "kbErase": "usuń",
+    "kbUndo": "cofnij",
+    "kbHint": "podpowiedź",
+    "duelButton": "POJEDYNEK",
+    "duelTitle": "Pojedynek",
+    "wonTitle": "Gratulacje, wygrałeś!",
+    "lostTitle": "Koniec gry. Przegrałeś.",
+    "timeLabel": "Czas",
+    "scoreLabel": "Wynik",
     "newGame": "Nowa gra",
-    "mistakes": "Błędy",
-    "time": "Czas",
-    "hints": "Podpowiedzi",
-    "undo": "Cofnij",
-    "erase": "Wyczyść",
-    "hint": "Podpowiedź",
-    "won": "Wygrałeś!",
-    "lost": "Przegrałeś",
-    "score": "Wynik",
-    "duel": "POJEDYNEK"
+    "stats": "Statystyki",
+    "streak": "Seria",
+    "newBadgeTitle": "Nowa odznaka zdobyta!",
+    "unlockSuccess": "Świetnie!",
+    "allBadges": "Wszystkie odznaki",
+    "copyDone": "Skopiowano!",
+    "shareScore": "Udostępnij wynik",
+    "shareTitle": "Mój wynik FOXUDOKU",
+    "shareText": "FOXUDOKU {{size}}x{{size}} {{difficulty}} — {{score}} punktów, czas {{time}}, podpowiedzi {{hints}}. Zagraj też: https://foxudoku.web.app",
+    "shareBadge": ", odznaka: {{badge}}"
+  },
+  "controls": {
+    "undo": "COFNIJ",
+    "erase": "USUŃ",
+    "hint": "PODPOWIEDŹ"
+  },
+  "onboarding": {
+    "step1Title": "Dotknij planszy i wpisz cyfrę",
+    "step1Text": "Dotknij pustego pola i wybierz cyfrę na dole. W każdym wierszu, kolumnie i kwadracie cyfra występuje raz. Jeśli masz klawiaturę, działają też klawisze 1-9.",
+    "step2Title": "3 błędy, 3 podpowiedzi",
+    "step2Text": "3 błędne ruchy kończą grę, ale cofanie jest nieograniczone. Gdy utkniesz, użyj podpowiedzi; każda ukończona gra daje monety i odznaki.",
+    "step3Title": "Graj codziennie, powiększaj serię",
+    "step3Text": "Jedna wygrana dziennie utrzymuje serię. Jeśli pominiesz dzień, uratuje ją zamrożenie — nie zapomnij kupić go w sklepie. Dobrej gry, lis jest z tobą!",
+    "back": "Wstecz",
+    "next": "Dalej",
+    "skip": "Pomiń",
+    "done": "Zacznij grać"
+  },
+  "stats": {
+    "title": "STATYSTYKI",
+    "historyTitle": "HISTORIA STATYSTYK",
+    "games": "Gry",
+    "totalScore": "Łączny wynik",
+    "duelRecord": "Bilans pojedynków",
+    "noGames": "Brak rozegranych gier.",
+    "gamesPlayed": "Rozegrane gry: {{count}}",
+    "currentStreak": "Aktualna seria",
+    "maxStreak": "Najdłuższa seria",
+    "days": "{{count}} dni",
+    "history": "Historia gier",
+    "duelTag": "POJEDYNEK",
+    "duelRound": "RUNDA {{round}}",
+    "points": "{{score}} punktów",
+    "opponent": "Przeciwnik",
+    "durationLabel": "Czas: {{time}}",
+    "hintsLabel": "Podpowiedzi: {{hints}}",
+    "win": "Wygrana",
+    "loss": "Przegrana",
+    "draw": "Remis",
+    "roundsPlayed": "Rozegrane rundy: {{count}}",
+    "solvedWalkover": "{{solved}} przez rozwiązanie • {{walkover}} walkowerem",
+    "fastestSolve": "Najszybsze rozwiązanie: {{time}}",
+    "bestScore": "Najlepszy wynik: {{score}}",
+    "chartTitle": "Punkty z ostatnich 7 dni",
+    "today": "Dziś",
+    "activity": "Aktywność",
+    "last6months": "Ostatnie 6 miesięcy: {{games}} gier • {{score}} punktów",
+    "less": "Mniej",
+    "more": "Więcej",
+    "heatNoGames": "brak gier",
+    "heatGames": "{{games}} gier, {{score}} punktów",
+    "badgesMine": "Moje odznaki",
+    "badgesUnlocked": "{{unlocked}}/{{total}} odblokowanych",
+    "kindSolved": "wygrana przez rozwiązanie",
+    "kindOppFailed": "przeciwnik popełnił 3 błędy",
+    "kindWalkover": "walkower",
+    "kindLost": "przegrana",
+    "kindDraw": "remis",
+    "resWin": "W",
+    "resLoss": "P",
+    "resDraw": "R"
+  },
+  "streak": {
+    "title": "Serie",
+    "currentStreak": "Twoja aktualna seria",
+    "howItWorks": "Jak działa seria?",
+    "howItWorksDetail": "Seria rośnie tylko wtedy, gdy danego dnia ukończysz łamigłówkę sudoku. Nie zapomnij grać codziennie, aby utrzymać aktualną serię!",
+    "days": "{{count}} dni",
+    "coinsFreezes": "{{coins}} monet • {{freezes}} zamrożeń",
+    "viewStats": "ZOBACZ STATYSTYKI"
+  },
+  "badges": {
+    "title": "Odznaki",
+    "unlocked": "Zdobyte",
+    "all": "Wszystkie",
+    "back": "Wstecz",
+    "categories": {
+      "oyun": "Rozgrywka",
+      "seri": "Seria",
+      "skor": "Wynik",
+      "hiz": "Szybkość",
+      "ustalik": "Mistrzostwo",
+      "zorluk": "Poziom trudności",
+      "tahta": "Plansza",
+      "rozet": "Odznaki",
+      "ozel": "Specjalne"
+    },
+    "defs": {
+      "first-win": {
+        "name": "Rozgrzewka",
+        "desc": "Ukończ pierwszą łamigłówkę"
+      },
+      "wins-5": {
+        "name": "Stały gracz",
+        "desc": "Ukończ 5 łamigłówek"
+      },
+      "wins-10": {
+        "name": "Zdeterminowany",
+        "desc": "Ukończ 10 łamigłówek"
+      },
+      "wins-25": {
+        "name": "Maratończyk",
+        "desc": "Ukończ 25 łamigłówek"
+      },
+      "wins-50": {
+        "name": "Ścigacz",
+        "desc": "Ukończ 50 łamigłówek"
+      },
+      "wins-100": {
+        "name": "Legenda sudoku",
+        "desc": "Ukończ 100 łamigłówek"
+      },
+      "streak-2": {
+        "name": "Iskra",
+        "desc": "Uzbieraj 2-dniową serię"
+      },
+      "streak-3": {
+        "name": "Rozpala się",
+        "desc": "Uzbieraj 3-dniową serię"
+      },
+      "streak-7": {
+        "name": "Jeden tydzień",
+        "desc": "Uzbieraj 7-dniową serię"
+      },
+      "streak-14": {
+        "name": "Dwa tygodnie",
+        "desc": "Uzbieraj 14-dniową serię"
+      },
+      "streak-30": {
+        "name": "Jeden miesiąc",
+        "desc": "Uzbieraj 30-dniową serię"
+      },
+      "streak-100": {
+        "name": "Sto dni",
+        "desc": "Uzbieraj 100-dniową serię"
+      },
+      "total-1k": {
+        "name": "Tysiąc",
+        "desc": "Zbierz łącznie 1000 punktów"
+      },
+      "total-10k": {
+        "name": "Dziesięć tysięcy",
+        "desc": "Zbierz łącznie 10 000 punktów"
+      },
+      "total-50k": {
+        "name": "Pięćdziesiąt tysięcy",
+        "desc": "Zbierz łącznie 50 000 punktów"
+      },
+      "total-100k": {
+        "name": "Sto tysięcy",
+        "desc": "Zbierz łącznie 100 000 punktów"
+      },
+      "single-2500": {
+        "name": "Wysoki lot",
+        "desc": "Zdobądź 2500+ punktów w jednej grze"
+      },
+      "single-2900": {
+        "name": "Prawie idealnie",
+        "desc": "Zdobądź 2900+ punktów w jednej grze"
+      },
+      "fast-5": {
+        "name": "Szybki",
+        "desc": "Skończ w mniej niż 5 minut"
+      },
+      "fast-3": {
+        "name": "Wiatr",
+        "desc": "Skończ w mniej niż 3 minuty"
+      },
+      "fast-2": {
+        "name": "Błyskawica",
+        "desc": "Skończ w mniej niż 2 minuty"
+      },
+      "mini-90": {
+        "name": "Mała rakieta",
+        "desc": "Ukończ 6x6 w mniej niż 90 sekund"
+      },
+      "nohint-1": {
+        "name": "Na własną rękę",
+        "desc": "Ukończ łamigłówkę bez podpowiedzi"
+      },
+      "nohint-10": {
+        "name": "Samodzielny",
+        "desc": "Ukończ 10 łamigłówek bez podpowiedzi"
+      },
+      "nohint-25": {
+        "name": "Czysty umysł",
+        "desc": "Ukończ 25 łamigłówek bez podpowiedzi"
+      },
+      "all-hints": {
+        "name": "Wypróbuj wszystko",
+        "desc": "Wygraj, używając wszystkich trzech podpowiedzi"
+      },
+      "easy-first": {
+        "name": "Łowca łatwizny",
+        "desc": "Wygraj na poziomie ŁATWY"
+      },
+      "medium-first": {
+        "name": "Złoty środek",
+        "desc": "Wygraj na poziomie ŚREDNI"
+      },
+      "hard-first": {
+        "name": "Miłośnik trudów",
+        "desc": "Wygraj na poziomie TRUDNY"
+      },
+      "medium-10": {
+        "name": "Mistrz średniego",
+        "desc": "Wygraj 10 gier na ŚREDNIM"
+      },
+      "hard-10": {
+        "name": "Mistrz trudnego",
+        "desc": "Wygraj 10 gier na TRUDNYM"
+      },
+      "hard-25": {
+        "name": "Mistrz",
+        "desc": "Wygraj 25 gier na TRUDNYM"
+      },
+      "all-diff": {
+        "name": "Kolekcjoner",
+        "desc": "Wygraj na wszystkich trzech poziomach trudności"
+      },
+      "board6": {
+        "name": "Szóstka",
+        "desc": "Wygraj na planszy 6x6"
+      },
+      "board9": {
+        "name": "Dziewiątka",
+        "desc": "Wygraj na planszy 9x9"
+      },
+      "board6-25": {
+        "name": "Mini ekspert",
+        "desc": "Wygraj 25 razy na 6x6"
+      },
+      "board9-25": {
+        "name": "Klasyczny ekspert",
+        "desc": "Wygraj 25 razy na 9x9"
+      },
+      "b-hizli": {
+        "name": "Odznaka szybkości",
+        "desc": "Zdobądź odznakę „Bystry umysł”"
+      },
+      "b-kusursuz": {
+        "name": "Odznaka bezbłędności",
+        "desc": "Zdobądź odznakę „Bezbłędny wybór”"
+      },
+      "b-usta": {
+        "name": "Odznaka mistrza",
+        "desc": "Zdobądź odznakę „Mistrz sudoku”"
+      },
+      "b-tamam": {
+        "name": "Finalista",
+        "desc": "Zdobądź odznakę „Ukończono”"
+      },
+      "b-3": {
+        "name": "Odznaka serii: silna wola",
+        "desc": "Zdobądź odznakę 3-dniowej serii"
+      },
+      "b-7": {
+        "name": "Odznaka serii: wytrwałość",
+        "desc": "Zdobądź odznakę 7-dniowej serii"
+      },
+      "b-30": {
+        "name": "Odznaka serii: legenda",
+        "desc": "Zdobądź odznakę 30-dniowej serii"
+      },
+      "b-seven": {
+        "name": "Kolekcja siedmiu",
+        "desc": "Zbierz 7 różnych odznak gry"
+      },
+      "first-loss": {
+        "name": "Pierwsza lekcja",
+        "desc": "Przegraj pierwszą grę (każdemu się zdarza!)"
+      },
+      "loss-10": {
+        "name": "Nieugięty",
+        "desc": "Przegraj 10 razy i się nie poddawaj"
+      },
+      "comeback": {
+        "name": "Powrót",
+        "desc": "Wygraj zaraz po przegranej grze"
+      },
+      "exact-100": {
+        "name": "Na granicy",
+        "desc": "Wygraj z dokładnie 100 punktami"
+      },
+      "night": {
+        "name": "Nocny marek",
+        "desc": "Wygraj między 00:00 a 05:00"
+      },
+      "early": {
+        "name": "Ranny ptaszek",
+        "desc": "Wygraj między 05:00 a 08:00"
+      },
+      "weekend-5": {
+        "name": "Wojownik weekendu",
+        "desc": "Wygraj 5 razy w weekend"
+      },
+      "monday": {
+        "name": "Motywacja poniedziałku",
+        "desc": "Wygraj w poniedziałek"
+      },
+      "hints-100": {
+        "name": "Z przewodnikiem",
+        "desc": "Użyj łącznie 100 podpowiedzi"
+      }
+    }
+  },
+  "shop": {
+    "title": "Sklep",
+    "buy": "Kup",
+    "intro1Prefix": "Dodatkowo zdobywasz 10 + punkty/100 na koniec każdej rundy.",
+    "intro1Suffix": "",
+    "intro2": "Przedmioty ze sklepu można otrzymać w prezencie lub kupić za monety.",
+    "bought": "Kupiono: {{name}}.",
+    "insufficient": "Za mało środków!",
+    "useNext": "Użyj następny",
+    "locked": "Zablokowane",
+    "unlocked": "Odblokowane",
+    "buyNames": {
+      "freeze": "Zamrożenie",
+      "shield": "Tarcza",
+      "hint": "Podpowiedź",
+      "mult": "Złota kość",
+      "freehint": "Darmowa podpowiedź",
+      "opener": "Auto-otwieranie",
+      "gold": "Złoty motyw",
+      "rose": "Różany motyw",
+      "ambientRain": "Deszcz",
+      "ambientFire": "Kominek",
+      "ambientCafe": "Kawiarnia",
+      "ambientStorm": "Burza",
+      "ambientOcean": "Ocean",
+      "ambientForest": "Las",
+      "ambientLibrary": "Biblioteka",
+      "ambientSnow": "Śnieg"
+    },
+    "items": {
+      "freeze": {
+        "name": "Zamrożenie (150 monet)",
+        "desc": "2 zamrożenia do utrzymania serii. Jeśli pominiesz dzień, uratują serię."
+      },
+      "shield": {
+        "name": "Tarcza (60 monet)",
+        "desc": "3 tarcze. Pozwalają na +1 błąd w rundzie (pancerz)."
+      },
+      "hint": {
+        "name": "Podpowiedź (40 monet)",
+        "desc": "Można kupić nielimitowane podpowiedzi. W rundzie masz 3 podpowiedzi."
+      },
+      "mult": {
+        "name": "Złota kość (100 monet)",
+        "desc": "3 kości. Mnożą wynik rundy razy 1,5."
+      },
+      "freehint": {
+        "name": "Darmowa podpowiedź (80 monet)",
+        "desc": "Darmowe podpowiedzi bez ograniczeń. Pozwalają użyć podpowiedzi bez utraty punktów."
+      },
+      "opener": {
+        "name": "Auto-otwieranie (50 monet)",
+        "desc": "3 sztuki. Automatycznie odkrywa jedno pole w nowej grze."
+      },
+      "gold": {
+        "name": "Złoty motyw (300 monet)",
+        "desc": "Odblokowuje motyw w złotym kolorze."
+      },
+      "rose": {
+        "name": "Różany motyw (300 monet)",
+        "desc": "Odblokowuje motyw w różanym kolorze."
+      },
+      "ambientRain": {
+        "name": "Deszcz (150 monet)",
+        "desc": "Cichy dźwięk deszczu podczas gry."
+      },
+      "ambientFire": {
+        "name": "Kominek (150 monet)",
+        "desc": "Cichy dźwięk kominka podczas gry."
+      },
+      "ambientCafe": {
+        "name": "Kawiarnia (200 monet)",
+        "desc": "Cichy dźwięk kawiarni podczas gry."
+      },
+      "ambientStorm": {
+        "name": "Burza (150 monet)",
+        "desc": "Cichy dźwięk burzy podczas gry."
+      },
+      "ambientOcean": {
+        "name": "Ocean (150 monet)",
+        "desc": "Cichy dźwięk oceanu podczas gry."
+      },
+      "ambientForest": {
+        "name": "Las (150 monet)",
+        "desc": "Cichy dźwięk lasu podczas gry."
+      },
+      "ambientLibrary": {
+        "name": "Biblioteka (100 monet)",
+        "desc": "Cicha atmosfera podczas gry."
+      },
+      "ambientSnow": {
+        "name": "Śnieg (150 monet)",
+        "desc": "Cichy dźwięk śniegu podczas gry."
+      }
+    }
+  },
+  "errors": {
+    "generic": "Coś poszło nie tak.",
+    "notConfigured": "Firebase nie jest skonfigurowany. Dodaj konfigurację webową do pliku `.env` (zobacz README).",
+    "firebaseInit": "Firebase nie jest skonfigurowany.",
+    "signInCancelled": "Logowanie zostało anulowane.",
+    "popupBlocked": "Wyskakujące okno zostało zablokowane. Zezwól na nie w przeglądarce i spróbuj ponownie.",
+    "domainNotAuthorized": "Ten adres nie jest autoryzowany w Firebase. Dodaj go w Console → Authentication → Authorized domains.",
+    "offlineSignIn": "Brak połączenia z internetem. Offline nie można się zalogować; możesz nadal grać.",
+    "signInFailed": "Logowanie przez Google nie powiodło się.",
+    "duelNoCloud": "Brak połączenia z chmurą. Do pojedynku potrzebny jest internet i logowanie przez Google.",
+    "duelEmptyCode": "Nie znaleziono wolnego kodu pokoju, spróbuj ponownie.",
+    "duelRoomNotFound": "Nie znaleziono pokoju. Sprawdź kod.",
+    "duelRoomUnreadable": "Nie udało się odczytać pokoju.",
+    "duelRoomFull": "Pokój jest pełny."
   },
   "duel": {
-    "title": "POJEDYNEK",
     "createRoom": "Utwórz pokój",
     "joinRoom": "Dołącz do pokoju",
     "roomCode": "Kod pokoju",
     "waiting": "Oczekiwanie na przeciwnika…",
-    "startIn": "Gra się zaczyna…",
     "round": "Runda",
     "you": "TY",
     "opponent": "PRZECIWNIK",
@@ -85,40 +611,154 @@
     "connectionPending": "Łączenie…",
     "connectionError": "Nie udało się połączyć z pokojem — sprawdź internet.",
     "sameAccount": "To konto już utworzyło pokój. W tej samej przeglądarce nie można użyć dwóch kont: dla drugiego urządzenia otwórz okno incognito (albo inną przeglądarkę).",
-    "random": "LOSOWO"
+    "random": "LOSOWO",
+    "noteSetup": "Po utworzeniu pokoju dostajesz 4-literowy kod; udostępnij go, a druga osoba wpisze go u siebie.",
+    "notePayShare": "Niech przeciwnik zeskanuje ten kod",
+    "notePremature": "Przeciwnik popełnił 3 błędy — runda jest twoja.",
+    "noteWalkoverYou": "Przeciwnik się rozłączył — wygrywasz walkowerem.",
+    "noteWalkoverOpp": "Rozłączyłeś się — runda trafia do przeciwnika.",
+    "note3Hata": "Popełniłeś 3 błędy.",
+    "noteOppFaster": "Przeciwnik był szybszy ({{time}}).",
+    "noteDraw": "Żadne z was nie ukończyło rundy.",
+    "noteResultYou": "Rozwiązałeś łamigłówkę, runda jest twoja.",
+    "noteResultOpp": "Przeciwnik rozwiązał łamigłówkę.",
+    "noteResultDraw": "Remis",
+    "online": "online",
+    "chipDone": "gotowe • {{time}}",
+    "threeMistakes": "3 błędy",
+    "cells": "pola",
+    "mistakesUnit": "błędy",
+    "finishSaveError": "Nie udało się zapisać wyniku — sprawdź połączenie z internetem.",
+    "enterRoomCode": "Wpisz kod pokoju (4 litery).",
+    "rematchSendError": "Nie udało się wysłać prośby o rewanż.",
+    "rematchStartError": "Nie udało się rozpocząć rewanżu.",
+    "shareText": "Pojedynek FOXUDOKU! Kod pokoju: {{code}} — {{link}}",
+    "shareTitle": "Pojedynek FOXUDOKU",
+    "signinIntro1": "Rozwiąż tę samą łamigłówkę na dwóch urządzeniach; wygrywa ten, kto skończy pierwszy. 3 błędy przegrywają rundę.",
+    "signinIntro2": "Po zakończeniu rundy możesz poprosić o rewanż: jeśli przeciwnik zaakceptuje, nowa runda zaczyna się u was jednocześnie.",
+    "signinIntro3": "Do pojedynku musisz zalogować się przez Google (adres do dopasowania).",
+    "boardLabel": "PLANSZA",
+    "join": "DOŁĄCZ",
+    "lobbyNote": "Rundy rozwiązane w pojedynku liczą się do wyniku i serii; rundy wygrane dzięki błędom przeciwnika są zapisywane jako „walkower” (bez punktów i serii).",
+    "roomClosed": "Pokój zamknięty",
+    "roomClosedNote": "Nie znaleziono pokoju lub założyciel go zamknął.",
+    "goBack": "WRÓĆ",
+    "preparingRound": "Przygotowujemy nową łamigłówkę — odliczanie już za chwilę…",
+    "qrAlt": "Kod QR pokoju",
+    "youSuffix": "(ty)",
+    "opponentHere": "Przeciwnik jest — gra wkrótce się zacznie…",
+    "waitingShareNote": "Oczekiwanie na przeciwnika. Udostępnij kod pokoju, a druga osoba wpisze go w sekcji „Dołącz do pokoju”.",
+    "mistakesLabel": "BŁĘDY:",
+    "loadingBoard": "Przygotowujemy łamigłówkę…",
+    "noteYouFaster": "Byłeś szybszy — czas przeciwnika {{time}}.",
+    "resultWin": "WYGRAŁEŚ RUNDĘ!",
+    "resultLoss": "PRZEGRAŁEŚ RUNDĘ",
+    "roundMatchScore": "RUNDA {{round}} • WYNIK MECZU",
+    "drawCount": "{{count}} remisów",
+    "opponentLeft": "Przeciwnik wyszedł — utwórz nowy pokój, aby kontynuować.",
+    "rematchExpired": "Prośba o rewanż wygasła.",
+    "rematchWants": "chce rewanżu!",
+    "requestUnanswered": "Prośba pozostała bez odpowiedzi.",
+    "requestAgain": "POPROŚ PONOWNIE",
+    "rematchSent": "Prośba o rewanż wysłana — czekamy na potwierdzenie…",
+    "cancelRequest": "ANULUJ PROŚBĘ",
+    "rematchRejected": "Twoja prośba o rewanż została odrzucona."
   },
-  "stats": {
-    "title": "STATYSTYKI",
-    "games": "Gry",
-    "wins": "Wygrane",
-    "losses": "Przegrane",
-    "bestTime": "Najlepszy czas",
-    "averageTime": "Średni czas",
-    "totalScore": "Łączny wynik",
-    "streak": "Seria",
-    "duelRecord": "Bilans pojedynków"
-  },
-  "badges": {
-    "title": "ODZNAKI"
-  },
-  "shop": {
-    "title": "SKLEP",
-    "coins": "Lisie monety",
-    "buy": "Kup",
-    "owned": "Posiadane"
-  },
-  "onboarding": {
-    "next": "Dalej",
-    "skip": "Pomiń",
-    "done": "Zacznij"
-  },
-  "auth": {
-    "signIn": "Zaloguj się przez Google",
-    "signOut": "Wyloguj się",
-    "notSignedIn": "Nie zalogowano"
-  },
-  "errors": {
-    "generic": "Coś poszło nie tak.",
-    "network": "Sprawdź połączenie z internetem."
+  "admin": {
+    "title": "PANEL ADMINISTRATORA",
+    "role": "ADMINISTRATOR",
+    "back": "WRÓĆ",
+    "refresh": "Odśwież",
+    "load": "Wczytaj",
+    "exportCsv": "Pobierz CSV",
+    "exportError": "Błąd eksportu: {{message}}",
+    "error": "Błąd: {{message}}",
+    "unknownError": "nieznany",
+    "unnamed": "(bez nazwy)",
+    "noRecords": "Brak rekordów.",
+    "accessDenied": "Odmowa dostępu",
+    "accessDeniedNote": "Ten panel jest dostępny tylko dla konta administratora. Musisz być zalogowany na konto Google administratora ({{email}}).",
+    "tab": {
+      "general": "Ogólne",
+      "announcement": "Ogłoszenie",
+      "player": "Gracz",
+      "rooms": "Pokoje",
+      "features": "Funkcje",
+      "self": "Dla siebie",
+      "leaderboard": "Ranking",
+      "log": "Log"
+    },
+    "stats": {
+      "title": "Statystyki ogólne",
+      "players": "GRACZE",
+      "rooms": "POKOJE (łącznie)",
+      "activeRooms": "AKTYWNE POKOJE",
+      "notePrefix": "Uwaga: liczba graczy jest odczytywana z kolekcji",
+      "noteSuffix": " w Firestore. Aby dokument meta gracza został zapisany, gracz musi być zalogowany."
+    },
+    "announcement": {
+      "title": "Opublikuj ogłoszenie",
+      "note": "Jeśli zapiszesz pusty tekst, ogłoszenie zostanie usunięte. Widoczne dla wszystkich graczy.",
+      "placeholder": "Treść ogłoszenia…",
+      "publish": "OPUBLIKUJ",
+      "publishing": "Zapisywanie…",
+      "clear": "WYCZYŚĆ",
+      "saved": "Zapisano."
+    },
+    "player": {
+      "title": "Wyszukiwanie gracza",
+      "searchPlaceholder": "Szukaj po e-mailu, nazwie lub UID…",
+      "empty": "Brak rekordów lub pusty wynik wyszukiwania.",
+      "meta": "Gry: {{games}} • Wynik: {{score}} • UID: {{uid}}…",
+      "detail": "Szczegóły",
+      "ban": "Zablokuj",
+      "unban": "Odblokuj",
+      "notePrefix": "Lista graczy jest odczytywana z kolekcji",
+      "noteSuffix": " w Firestore (tylko administrator)."
+    },
+    "rooms": {
+      "title": "Aktywne pokoje pojedynków",
+      "cleanup": "Usuń pokoje starsze niż 24 h / zakończone",
+      "cleaning": "Czyszczenie…",
+      "cleanupDone": "Usunięto {{total}} pokoi (starsze niż 24 godziny lub zakończone).",
+      "cleanupLog": "{{total}} pokoi",
+      "empty": "Brak pokoi.",
+      "round": "RUNDA {{round}}"
+    },
+    "features": {
+      "title": "Przełączniki funkcji",
+      "note": "Zmiany są zapisywane natychmiast. Odczytywane i stosowane po stronie klienta.",
+      "on": "WŁ.",
+      "off": "WYŁ.",
+      "labels": {
+        "duel": "Tryb pojedynku",
+        "shop": "Sklep",
+        "stats": "Statystyki",
+        "onboarding": "Wprowadzenie",
+        "maintenance": "Tryb konserwacji"
+      }
+    },
+    "leaderboard": {
+      "title": "Ranking",
+      "games": "{{total}} gier"
+    },
+    "log": {
+      "title": "Log administratora"
+    },
+    "self": {
+      "title": "Daj sobie nielimitowane monety / podpowiedzi",
+      "note": "Wypełnia portfel do maksimum (999999 lisich monet, 99 podpowiedzi, 99 darmowych podpowiedzi, wszystkie ulepszenia, motywy odblokowane). Synchronizuje się też z chmurą.",
+      "grant": "WYPŁAĆ MAKSIMUM",
+      "current": "Obecnie: {{coins}} lisich monet • {{hints}} podpowiedzi • {{freeHints}} darmowych podpowiedzi"
+    },
+    "detail": {
+      "games": "Liczba gier: {{total}} (zapisane rundy)",
+      "totalScore": "Łączny wynik: {{score}}",
+      "metaGames": "Zapisane gry (meta): {{games}}",
+      "status": "Status: {{status}}",
+      "banned": "ZABLOKOWANY",
+      "active": "Aktywny",
+      "close": "ZAMKNIJ"
+    }
   }
 }
