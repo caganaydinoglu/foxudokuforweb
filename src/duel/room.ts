@@ -114,8 +114,21 @@ function fromResults(raw: unknown): Record<string, 'host' | 'guest' | 'draw'> {
 function fromFinish(raw: unknown): DuelFinish | null {
   if (!raw || typeof raw !== 'object') return null
   const v = raw as Record<string, unknown>
-  // serverTimestamp henüz çözülmediyse (yerel bekleyen yazma) at null gelir; bitişi yok say.
-  const at = typeof v.at === 'number' ? v.at : null
+  // `at` sunucu zaman damgasıyla (serverTimestamp) yazılır; istemcide Firestore
+  // Timestamp nesnesi olarak gelir (toMillis/seconds). Yerel bekleyen yazmada
+  // henüz çözülmemiş olabilir → o durumda bitişi yok say.
+  let at: number | null = null
+  const rawAt = v.at
+  if (typeof rawAt === 'number' && Number.isFinite(rawAt)) {
+    at = rawAt
+  } else if (rawAt && typeof rawAt === 'object') {
+    const t = rawAt as { toMillis?: () => number; seconds?: number; nanoseconds?: number }
+    if (typeof t.toMillis === 'function') {
+      try { at = t.toMillis() } catch { at = null }
+    } else if (typeof t.seconds === 'number') {
+      at = t.seconds * 1000 + Math.floor((t.nanoseconds ?? 0) / 1e6)
+    }
+  }
   if (at === null) return null
   return {
     won: v.won === true,
