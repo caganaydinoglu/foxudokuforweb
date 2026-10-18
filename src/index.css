@@ -904,3 +904,26 @@ kbd {
 }
 @keyframes coop-toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @media (prefers-reduced-motion: reduce) { .coop-toast { animation: none; } }
+
+/* ── Tablet yatay (kısa görünüm) için sıkıştırma ────────────────────────────
+   MacBook/masaüstü etkilenmez: yalnızca max-height: 820px + landscape
+   görünümde devreye girer. İçerik görünüm içine sığsın diye boşluklar
+   daraltılır; sayfa kayması (scroll shifting) önlenir. */
+@media (max-height: 820px) and (orientation: landscape) {
+  .topbar { padding: 6px 12px 2px 16px; padding-top: max(6px, env(safe-area-inset-top)); }
+  .page { padding: 4px 20px 8px; gap: 10px; }
+  .page.duel { padding-bottom: 8px; }
+  .page.duel-play { gap: 4px; padding-bottom: 6px; }
+  .meta { padding: 4px 16px 6px; }
+  .duel-card { padding: 10px 12px; }
+  .duel-players { gap: 6px; }
+  .duel-wait { padding: 4px 10px; font-size: 12px; }
+  .duel-head { gap: 4px; }
+  .duel-roundbar { margin-bottom: 2px; }
+  .coop-hud { padding: 6px 10px; margin-bottom: 2px; }
+  .board-wrap { padding: 0 12px; }
+  .controls { gap: 6px; }
+  .footer-note { font-size: 11px; }
+  .duel-exit { padding: 4px 0; }
+  .duel-code-mini { padding: 4px 10px; font-size: 12px; }
+}

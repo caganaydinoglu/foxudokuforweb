@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Shield } from 'lucide-react'
+import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Scale, Shield } from 'lucide-react'
 import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -8,6 +8,7 @@ import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
+import { LegalDialog } from '../components/LegalDialog'
 import { clearStats } from '../store/stats'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
@@ -52,6 +53,7 @@ export function SettingsScreen({
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
   const [showTestLogin, setShowTestLogin] = useState(false)
+  const [showLegal, setShowLegal] = useState(false)
   // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
   // dokunulunca açılır. Ekranda hiçbir ipucu yoktur (kullanıcıya görünmez).
   const testTaps = useRef({ n: 0, t: 0 })
@@ -326,6 +328,14 @@ export function SettingsScreen({
             <div>• {t('settings.scoringLose1')}</div>
             <div>• {t('settings.scoringLose2')}</div>
           </div>
+
+          <button
+            className="btn ghost"
+            style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
+            onClick={() => setShowLegal(true)}
+          >
+            <Scale size={16} /> Yasal bilgiler (gizlilik, şartlar, çerezler)
+          </button>
         </div>
           </div>
         </div>
@@ -378,6 +388,7 @@ export function SettingsScreen({
         </div>
       )}
       {showTestLogin && <TestLoginDialog onClose={() => setShowTestLogin(false)} />}
+      {showLegal && <LegalDialog onClose={() => setShowLegal(false)} />}
       {showAdminGate && (
         <div className="overlay">
           <div className="dialog">
