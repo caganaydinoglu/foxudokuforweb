@@ -829,3 +829,22 @@ kbd {
 /* Sudoku tahtası ve sayı tuşları her zaman soldan sağa kalır (puzzle yönü). */
 [dir="rtl"] .board,
 [dir="rtl"] .pad2 { direction: ltr; }
+
+/* ── Tilki giydirme (aksesuarlar) ─────────────────────────────────────────── */
+.accessory-stage {
+  display: flex; align-items: flex-end; justify-content: center;
+  min-height: 116px; padding: 6px 0 10px;
+}
+.slot-head {
+  text-align: left; font-size: 12px; font-weight: 800; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--on-surface-variant); margin: 16px 2px 8px;
+}
+.accessory-thumb { width: 46px; height: 46px; flex: none; display: flex; align-items: center; justify-content: center; }
+.buy-btn.worn { background: var(--secondary-btn); color: var(--on-surface-variant); }
+.result-fox { display: flex; justify-content: center; margin-bottom: 6px; animation: result-fox-pop .32s ease-out; }
+@keyframes result-fox-pop {
+  from { transform: scale(.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .result-fox { animation: none; } }
+[dir="rtl"] .slot-head { text-align: right; }

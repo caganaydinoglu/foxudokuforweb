@@ -20,13 +20,18 @@ import {
   AMBIENT_LIBRARY_PRICE,
   AMBIENT_SNOW_PRICE,
   SHIELD_PRICE,
+  buyAccessory,
   buyItem,
   loadWallet,
+  ownsAccessory,
+  setEquipped,
   setNextUse,
   type BuffKind,
   type ShopItem,
   type Wallet,
 } from '../store/wallet'
+import { ACCESSORY_SLOTS, accessoriesBySlot, type Accessory } from '../domain/accessories'
+import { FoxLogo } from '../components/FoxLogo'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop'
 
@@ -62,6 +67,18 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
     onWallet(setNextUse(kind, !key))
   }
 
+  const buyAcc = (acc: Accessory) => {
+    const wasOwned = ownsAccessory(wallet, acc.id)
+    const after = buyAccessory(acc.id)
+    onWallet(after)
+    setMsg(!wasOwned && ownsAccessory(after, acc.id) ? t('shop.bought', { name: t(`accessories.${acc.id}.name`) }) : t('shop.insufficient'))
+  }
+
+  const wearAcc = (acc: Accessory) => {
+    const worn = wallet.equipped[acc.slot] === acc.id
+    onWallet(setEquipped(acc.slot, worn ? null : acc.id))
+  }
+
   return (
     <>
       <header className="topbar">
@@ -82,6 +99,52 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           {t('shop.intro2')}
           {msg && <div className="sync-msg">{msg}</div>}
         </div>
+
+        {/* Tilki giydirme — tilkinin kendi çizimi değişmez, üstüne katman eklenir */}
+        <div className="center" style={{ marginTop: 8 }}>
+          <h3>{t('shop.accessoryTitle')}</h3>
+        </div>
+        <div className="card" style={{ textAlign: 'center' }}>
+          <div className="accessory-stage">
+            <FoxLogo size={132} equipped={wallet.equipped} />
+          </div>
+          <div style={{ fontSize: 13, color: 'var(--on-surface-variant)' }}>{t('shop.accessorySub')}</div>
+        </div>
+
+        {ACCESSORY_SLOTS.map((slot) => (
+          <div key={slot}>
+            <div className="slot-head">{t(`shop.slot.${slot}`)}</div>
+            {accessoriesBySlot(slot).map((acc) => {
+              const owned = ownsAccessory(wallet, acc.id)
+              const worn = wallet.equipped[acc.slot] === acc.id
+              return (
+                <div className="card shop-row accessory-row" key={acc.id}>
+                  <div className="accessory-thumb">
+                    <FoxLogo size={40} equipped={{ [acc.slot]: acc.id }} />
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+                    <b style={{ color: 'var(--on-bg)', display: 'block' }}>
+                      {t(`accessories.${acc.id}.name`)}
+                      {(!owned || worn) && (
+                        <span className="owned-pill">{worn ? t('shop.equippedTag') : t('shop.locked')}</span>
+                      )}
+                    </b>
+                    <span style={{ fontSize: 13 }}>{t(`accessories.${acc.id}.desc`)}</span>
+                  </div>
+                  {owned ? (
+                    <button className={worn ? 'buy-btn worn' : 'buy-btn'} onClick={() => wearAcc(acc)}>
+                      {worn ? t('shop.unequip') : t('shop.equip')}
+                    </button>
+                  ) : (
+                    <button className="buy-btn" disabled={wallet.coins < acc.price} onClick={() => buyAcc(acc)}>
+                      <Coins size={14} /> {acc.price}
+                    </button>
+                  )}
+                </div>
+              )
+            })}
+          </div>
+        ))}
 
         <ShopRow
           icon={<Snowflake size={26} />}

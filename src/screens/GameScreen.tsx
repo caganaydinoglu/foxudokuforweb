@@ -14,6 +14,7 @@ import type { AuthUser } from '../store/firebase'
 import { BoardView } from '../components/BoardView'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
+import type { Equipped } from '../domain/accessories'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { difficultyLabel, isFailedRating, ratingLabel } from '../i18n/labels'
 import i18n from '../i18n'
@@ -52,6 +53,7 @@ export function GameScreen({
   settings,
   user,
   coins,
+  equipped,
   onSignIn,
   onNav,
 }: {
@@ -59,6 +61,7 @@ export function GameScreen({
   settings: AppSettings
   user: AuthUser | null
   coins: number
+  equipped: Equipped
   onSignIn: () => void
   onNav: (n: Nav) => void
 }) {
@@ -153,7 +156,7 @@ export function GameScreen({
       <header className="topbar">
         <div className="brand fox-zone">
           <button className="fox-btn" onClick={showFact} title={t('game.foxTapTitle')} aria-label={t('game.foxInfo')}>
-            <FoxLogo size={32} />
+            <FoxLogo size={32} equipped={equipped} />
           </button>
           <span className="brand-text">{t('game.title')}<span className="brand-sub">{t('game.brandSub')} <b>CGN</b></span></span>
           {fact && (
@@ -324,6 +327,9 @@ export function GameScreen({
           {(state.gameWon || state.gameLost) && (
             <div className="overlay">
               <div className="dialog">
+                <div className="result-fox">
+                  <FoxLogo size={92} equipped={equipped} />
+                </div>
                 <h2>{state.gameWon ? t('game.wonTitle') : t('game.lostTitle')}</h2>
                 <div style={{ color: 'var(--on-surface-variant)' }}>{t('game.timeLabel')}: {formatTime(state.timeElapsed)}</div>
                 <div className="score">{t('game.scoreLabel')}: {state.score}</div>

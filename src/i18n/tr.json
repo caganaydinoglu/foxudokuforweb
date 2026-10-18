@@ -572,7 +572,17 @@
         "name": "Kar (150 coin)",
         "desc": "Oyun sırasında düşük sesle kar sesi."
       }
-    }
+    },
+    "accessoryTitle": "Tilki Giydirme",
+    "accessorySub": "Tilkin şapka, gözlük ve atkı takabilir. Aldıkların cüzdanında kalır.",
+    "slot": {
+      "hat": "Şapkalar",
+      "glasses": "Gözlükler",
+      "scarf": "Atkılar"
+    },
+    "equip": "Giy",
+    "unequip": "Çıkar",
+    "equippedTag": "Giyili"
   },
   "errors": {
     "generic": "Bir şeyler ters gitti.",
@@ -757,6 +767,32 @@
       "banned": "ENGELLİ",
       "active": "Aktif",
       "close": "KAPAT"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Konik Şapka",
+      "desc": "Parti zamanı! Tilkinin kafasında rengarenk bir külah."
+    },
+    "hatCrown": {
+      "name": "Altın Taç",
+      "desc": "Sudoku kralına yakışır parlak bir taç."
+    },
+    "glassesRound": {
+      "name": "Yuvarlak Gözlük",
+      "desc": "İnce çerçeveli, bilge tilki görünümü."
+    },
+    "glassesSun": {
+      "name": "Güneş Gözlüğü",
+      "desc": "Havalı ve rahat; tahtaya bakarken gözleri yormaz."
+    },
+    "scarfRed": {
+      "name": "Kırmızı Atkı",
+      "desc": "Soğuk günlerde tilkini sıcak tutar."
+    },
+    "scarfTeal": {
+      "name": "Turkuaz Atkı",
+      "desc": "Boynunu saran yumuşak, serin bir renk."
     }
   }
 }

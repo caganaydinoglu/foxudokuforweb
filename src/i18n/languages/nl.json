@@ -572,7 +572,17 @@
         "name": "Sneeuw (150 munten)",
         "desc": "Zacht sneeuwgeluid tijdens het spel."
       }
-    }
+    },
+    "accessoryTitle": "Vos aankleden",
+    "accessorySub": "Kleed je vos aan met hoeden, brillen en sjaals. Wat je koopt, blijft in je portemonnee.",
+    "slot": {
+      "hat": "Hoeden",
+      "glasses": "Brillen",
+      "scarf": "Sjaals"
+    },
+    "equip": "Aandoen",
+    "unequip": "Uitdoen",
+    "equippedTag": "Gedragen"
   },
   "errors": {
     "generic": "Er ging iets mis.",
@@ -757,6 +767,32 @@
       "banned": "GEBLOKKEERD",
       "active": "Actief",
       "close": "SLUITEN"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Feesthoed",
+      "desc": "Feest! Een kleurige kegel op het hoofd van je vos."
+    },
+    "hatCrown": {
+      "name": "Gouden kroon",
+      "desc": "Een glanzende kroon, waardig voor een sudokukoning."
+    },
+    "glassesRound": {
+      "name": "Ronde bril",
+      "desc": "Een wijze-vossenlook met een dun, klassiek montuur."
+    },
+    "glassesSun": {
+      "name": "Zonnebril",
+      "desc": "Stoer en comfortabel; rustig voor je ogen bij het bord."
+    },
+    "scarfRed": {
+      "name": "Rode sjaal",
+      "desc": "Houdt je vos warm op koude dagen."
+    },
+    "scarfTeal": {
+      "name": "Turquoise sjaal",
+      "desc": "Een zachte, koele kleur om de nek."
     }
   }
 }

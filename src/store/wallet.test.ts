@@ -6,6 +6,7 @@ import {
   MAX_BUFFS,
   MAX_FREEZES,
   SHIELD_PRICE,
+  buyAccessory,
   buyItem,
   consumeBuffs,
   earnForGame,
@@ -14,6 +15,7 @@ import {
   parseWallet,
   resolveStreak,
   saveWallet,
+  setEquipped,
   setNextUse,
   type Wallet,
 } from './wallet'
@@ -248,6 +250,86 @@ describe('resolveStreak', () => {
 
   it('kayıp (Başarısız / sıfır skor) seriyi başlatmaz', () => {
     expect(resolveStreak([stat({ badge: 'Başarısız', score: 0 })]).streak).toBe(0)
+  })
+})
+
+describe('aksesuarlar: satın alma + giydirme', () => {
+  it('yeterli parayla alır ve hemen giydirir', () => {
+    saveWallet(fresh({ coins: 200 }))
+    const w = buyAccessory('glassesRound') // 100
+    expect(w.ownedAccessories.glassesRound).toBe(true)
+    expect(w.equipped.glasses).toBe('glassesRound')
+    expect(w.coins).toBe(100)
+    expect(w.equippedUpdatedAt).toBeGreaterThan(0)
+  })
+
+  it('para yetmezse / zaten alınmışsa / bilinmeyen id ise hiçbir şey değişmez', () => {
+    saveWallet(fresh({ coins: 50 }))
+    expect(buyAccessory('hatCrown').ownedAccessories.hatCrown).toBeUndefined()
+
+    saveWallet(fresh({ coins: 500, ownedAccessories: { hatCrown: true } }))
+    expect(buyAccessory('hatCrown').coins).toBe(500)
+
+    saveWallet(fresh({ coins: 500 }))
+    expect(buyAccessory('boyle-bir-sey-yok').coins).toBe(500)
+  })
+
+  it('setEquipped takar, çıkarır ve geçersizi reddeder', () => {
+    saveWallet(fresh({ coins: 200 }))
+    buyAccessory('scarfRed')
+
+    expect(setEquipped('scarf', null).equipped.scarf).toBe(null)
+    expect(setEquipped('scarf', 'scarfRed').equipped.scarf).toBe('scarfRed')
+    // Elde olunmayan ya da yanlış slottaki aksesuar takılmaz.
+    expect(setEquipped('hat', 'hatCrown').equipped.hat).toBe(null)
+    expect(setEquipped('hat', 'scarfRed').equipped.hat).toBe(null)
+  })
+
+  it('parseWallet bilinmeyen/elde olmayan aksesuarları temizler', () => {
+    const w = parseWallet({
+      coins: 10,
+      ownedAccessories: { hatParty: true, 'boyle-bir-sey-yok': true },
+      equipped: { hat: 'hatParty', glasses: 'glassesSun' },
+    })
+    expect(w.ownedAccessories).toEqual({ hatParty: true })
+    expect(w.equipped).toEqual({ hat: 'hatParty', glasses: null, scarf: null })
+  })
+})
+
+describe('mergeWallets — aksesuarlar', () => {
+  it('sahip olunanlar birleşir: hiçbir kazanım kaybolmaz', () => {
+    const m = mergeWallets(fresh({ ownedAccessories: { hatParty: true } }), fresh({ ownedAccessories: { scarfRed: true } }))
+    expect(m.ownedAccessories).toEqual({ hatParty: true, scarfRed: true })
+  })
+
+  it('giyside son değiştiren kazanır (iki yönde de aynı sonuç)', () => {
+    const older = fresh({
+      ownedAccessories: { hatParty: true, hatCrown: true },
+      equipped: { hat: 'hatParty', glasses: null, scarf: null },
+      equippedUpdatedAt: 100,
+    })
+    const newer = fresh({
+      ownedAccessories: { hatParty: true, hatCrown: true },
+      equipped: { hat: 'hatCrown', glasses: null, scarf: null },
+      equippedUpdatedAt: 200,
+    })
+    expect(mergeWallets(older, newer).equipped.hat).toBe('hatCrown')
+    expect(mergeWallets(newer, older).equipped.hat).toBe('hatCrown')
+  })
+
+  it('elde olmayan aksesuar birleşme sonrası takılı kalmaz', () => {
+    const a = fresh({ equipped: { hat: 'hatCrown', glasses: null, scarf: null }, equippedUpdatedAt: 500 })
+    expect(mergeWallets(a, fresh()).equipped.hat).toBe(null)
+  })
+
+  it('boş cüzdanla birleşme aksesuarları değiştirmez', () => {
+    const a = fresh({
+      coins: 10,
+      ownedAccessories: { scarfTeal: true },
+      equipped: { hat: null, glasses: null, scarf: 'scarfTeal' },
+      equippedUpdatedAt: 42,
+    })
+    expect(mergeWallets(a, fresh())).toEqual(a)
   })
 })
 

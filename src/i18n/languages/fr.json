@@ -572,7 +572,17 @@
         "name": "Neige (150 pièces)",
         "desc": "Son de neige léger pendant la partie."
       }
-    }
+    },
+    "accessoryTitle": "Habiller le renard",
+    "accessorySub": "Habille ton renard de chapeaux, lunettes et écharpes. Tout achat reste dans ton porte-monnaie.",
+    "slot": {
+      "hat": "Chapeaux",
+      "glasses": "Lunettes",
+      "scarf": "Écharpes"
+    },
+    "equip": "Mettre",
+    "unequip": "Retirer",
+    "equippedTag": "Porté"
   },
   "errors": {
     "generic": "Quelque chose s'est mal passé.",
@@ -757,6 +767,32 @@
       "banned": "BANNI",
       "active": "Actif",
       "close": "FERMER"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Chapeau de fête",
+      "desc": "C’est la fête : un cône coloré sur la tête de ton renard."
+    },
+    "hatCrown": {
+      "name": "Couronne dorée",
+      "desc": "Une couronne brillante, digne d’un roi du sudoku."
+    },
+    "glassesRound": {
+      "name": "Lunettes rondes",
+      "desc": "L’air d’un renard sage, avec une monture fine et classique."
+    },
+    "glassesSun": {
+      "name": "Lunettes de soleil",
+      "desc": "Stylées et confortables ; douces pour les yeux devant la grille."
+    },
+    "scarfRed": {
+      "name": "Écharpe rouge",
+      "desc": "Garde ton renard au chaud les jours de froid."
+    },
+    "scarfTeal": {
+      "name": "Écharpe turquoise",
+      "desc": "Une couleur douce et fraîche autour de son cou."
     }
   }
 }

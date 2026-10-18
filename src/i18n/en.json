@@ -572,7 +572,17 @@
         "name": "Snow (150 coins)",
         "desc": "Soft snow sound during the game."
       }
-    }
+    },
+    "accessoryTitle": "Fox Dress-Up",
+    "accessorySub": "Dress your fox with hats, glasses and scarves. Anything you buy stays in your wallet.",
+    "slot": {
+      "hat": "Hats",
+      "glasses": "Glasses",
+      "scarf": "Scarves"
+    },
+    "equip": "Wear",
+    "unequip": "Take off",
+    "equippedTag": "Worn"
   },
   "errors": {
     "generic": "Something went wrong.",
@@ -757,6 +767,32 @@
       "banned": "BANNED",
       "active": "Active",
       "close": "CLOSE"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Party Hat",
+      "desc": "Party time — a colourful cone on your fox’s head."
+    },
+    "hatCrown": {
+      "name": "Golden Crown",
+      "desc": "A shining crown worthy of a Sudoku king."
+    },
+    "glassesRound": {
+      "name": "Round Glasses",
+      "desc": "A wise-fox look with thin, classic frames."
+    },
+    "glassesSun": {
+      "name": "Sunglasses",
+      "desc": "Cool and comfy; easy on the eyes while you face the grid."
+    },
+    "scarfRed": {
+      "name": "Red Scarf",
+      "desc": "Keeps your fox warm on cold days."
+    },
+    "scarfTeal": {
+      "name": "Teal Scarf",
+      "desc": "A soft, cool colour wrapped around the neck."
     }
   }
 }

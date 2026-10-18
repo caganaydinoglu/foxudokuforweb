@@ -572,7 +572,17 @@
         "name": "雪（150 金币）",
         "desc": "游戏时以低音量播放下雪声。"
       }
-    }
+    },
+    "accessoryTitle": "狐狸装扮",
+    "accessorySub": "给你的狐狸戴上帽子、眼镜和围巾。买下的一切都会留在钱包里。",
+    "slot": {
+      "hat": "帽子",
+      "glasses": "眼镜",
+      "scarf": "围巾"
+    },
+    "equip": "戴上",
+    "unequip": "摘下",
+    "equippedTag": "已戴上"
   },
   "errors": {
     "generic": "出了点问题。",
@@ -757,6 +767,32 @@
       "banned": "已封禁",
       "active": "活跃",
       "close": "关闭"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "派对帽",
+      "desc": "派对时间——狐狸头上的彩色尖帽。"
+    },
+    "hatCrown": {
+      "name": "金色王冠",
+      "desc": "闪亮的王冠，配得上数独之王。"
+    },
+    "glassesRound": {
+      "name": "圆框眼镜",
+      "desc": "睿智狐狸的模样，细边经典镜框。"
+    },
+    "glassesSun": {
+      "name": "太阳镜",
+      "desc": "又酷又舒服，盯着棋盘时也护眼。"
+    },
+    "scarfRed": {
+      "name": "红围巾",
+      "desc": "寒冷的日子里让狐狸保持温暖。"
+    },
+    "scarfTeal": {
+      "name": "青绿围巾",
+      "desc": "柔软清爽的颜色，环绕脖颈。"
     }
   }
 }

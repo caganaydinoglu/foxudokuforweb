@@ -572,7 +572,17 @@
         "name": "Śnieg (150 monet)",
         "desc": "Cichy dźwięk śniegu podczas gry."
       }
-    }
+    },
+    "accessoryTitle": "Ubieranie lisa",
+    "accessorySub": "Ubierz swojego lisa w czapki, okulary i szaliki. Wszystko, co kupisz, zostaje w portfelu.",
+    "slot": {
+      "hat": "Czapki",
+      "glasses": "Okulary",
+      "scarf": "Szaliki"
+    },
+    "equip": "Załóż",
+    "unequip": "Zdejmij",
+    "equippedTag": "Założone"
   },
   "errors": {
     "generic": "Coś poszło nie tak.",
@@ -757,6 +767,32 @@
       "banned": "ZABLOKOWANY",
       "active": "Aktywny",
       "close": "ZAMKNIJ"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Czapka urodzinowa",
+      "desc": "Czas na zabawę — kolorowy stożek na głowie lisa."
+    },
+    "hatCrown": {
+      "name": "Złota korona",
+      "desc": "Lśniąca korona godna króla sudoku."
+    },
+    "glassesRound": {
+      "name": "Okrągłe okulary",
+      "desc": "Wygląd mądrego lisa, cienkie i klasyczne oprawki."
+    },
+    "glassesSun": {
+      "name": "Okulary przeciwsłoneczne",
+      "desc": "Stylowe i wygodne; oszczędzają wzrok przy planszy."
+    },
+    "scarfRed": {
+      "name": "Czerwony szalik",
+      "desc": "Ogrzewa lisa w chłodne dni."
+    },
+    "scarfTeal": {
+      "name": "Turkusowy szalik",
+      "desc": "Miękki, chłodny kolor okalający szyję."
     }
   }
 }

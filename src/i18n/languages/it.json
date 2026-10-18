@@ -572,7 +572,17 @@
         "name": "Neve (150 monete)",
         "desc": "Suono di neve leggero durante la partita."
       }
-    }
+    },
+    "accessoryTitle": "Vesti la volpe",
+    "accessorySub": "Vesti la volpe con cappelli, occhiali e sciarpe. Tutto ciò che compri resta nel tuo portafoglio.",
+    "slot": {
+      "hat": "Cappelli",
+      "glasses": "Occhiali",
+      "scarf": "Sciarpe"
+    },
+    "equip": "Indossa",
+    "unequip": "Togli",
+    "equippedTag": "Indossato"
   },
   "errors": {
     "generic": "Qualcosa è andato storto.",
@@ -757,6 +767,32 @@
       "banned": "BLOCCATO",
       "active": "Attivo",
       "close": "CHIUDI"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Cappello da festa",
+      "desc": "È ora di festa: un cono colorato sulla testa della volpe."
+    },
+    "hatCrown": {
+      "name": "Corona d’oro",
+      "desc": "Una corona scintillante, degna di un re del sudoku."
+    },
+    "glassesRound": {
+      "name": "Occhiali rotondi",
+      "desc": "Aria da volpe saggia, con montatura sottile e classica."
+    },
+    "glassesSun": {
+      "name": "Occhiali da sole",
+      "desc": "Fighi e comodi; riposano gli occhi davanti alla griglia."
+    },
+    "scarfRed": {
+      "name": "Sciarpa rossa",
+      "desc": "Tiene al caldo la volpe nelle giornate fredde."
+    },
+    "scarfTeal": {
+      "name": "Sciarpa turchese",
+      "desc": "Un colore morbido e fresco attorno al collo."
     }
   }
 }

@@ -242,7 +242,7 @@ export default function App() {
       )}
       <div key={nav} className="page-enter">
         {nav === 'game' && (
-          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} onSignIn={handleSignIn} onNav={setNav} />
+          <GameScreen game={game} settings={settings} user={user} coins={wallet.coins} equipped={wallet.equipped} onSignIn={handleSignIn} onNav={setNav} />
         )}
         {nav === 'streak' && <StreakScreen streak={game.streak} freezes={game.freezes} coins={wallet.coins} onNav={setNav} />}
         {/* DÜELLO (izole modül) — kaldırmak için bu bloğu ve yukarıdaki lazy import'u sil. */}

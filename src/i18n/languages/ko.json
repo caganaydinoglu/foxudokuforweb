@@ -572,7 +572,17 @@
         "name": "눈 (150 코인)",
         "desc": "게임 중에 눈 내리는 소리를 작게 재생해요."
       }
-    }
+    },
+    "accessoryTitle": "여우 꾸미기",
+    "accessorySub": "여우에게 모자, 안경, 목도리를. 산 것은 지갑에 그대로 남습니다.",
+    "slot": {
+      "hat": "모자",
+      "glasses": "안경",
+      "scarf": "목도리"
+    },
+    "equip": "착용",
+    "unequip": "벗기",
+    "equippedTag": "착용 중"
   },
   "errors": {
     "generic": "문제가 발생했어요.",
@@ -757,6 +767,32 @@
       "banned": "차단됨",
       "active": "활성",
       "close": "닫기"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "파티 모자",
+      "desc": "파티 시간! 여우 머리 위의 알록달록한 원뿔 모자."
+    },
+    "hatCrown": {
+      "name": "황금 왕관",
+      "desc": "스도쿠 왕에게 어울리는 빛나는 왕관."
+    },
+    "glassesRound": {
+      "name": "둥근 안경",
+      "desc": "현명한 여우의 모습, 얇은 클래식 테."
+    },
+    "glassesSun": {
+      "name": "선글라스",
+      "desc": "멋지고 편안하며, 판을 볼 때 눈이 덜 피로해요."
+    },
+    "scarfRed": {
+      "name": "빨간 목도리",
+      "desc": "추운 날 여우를 따뜻하게 감싸 줍니다."
+    },
+    "scarfTeal": {
+      "name": "청록 목도리",
+      "desc": "부드럽고 시원한 색으로 목을 감쌉니다."
     }
   }
 }

@@ -2,6 +2,14 @@
 // Skorlar aynen durur; harcama ayrı cüzdandan yapılır.
 import type { GameStat } from './stats'
 import { dayIndex, todayIndex } from './stats'
+import {
+  ACCESSORY_IDS,
+  accessoryById,
+  emptyEquipped,
+  sanitizeEquipped,
+  type AccessorySlot,
+  type Equipped,
+} from '../domain/accessories'
 
 export interface Wallet {
   coins: number
@@ -27,6 +35,12 @@ export interface Wallet {
   ambientLibrary: boolean
   ambientSnow: boolean
   freezeLog: Record<string, true>
+  /** Satın alınmış tilki aksesuarları (id -> true). */
+  ownedAccessories: Record<string, true>
+  /** Takılı aksesuarlar (slot -> id | null). */
+  equipped: Equipped
+  /** Giysinin son değiştiği an; bulut birleştirmesinde "son değiştiren kazanır". */
+  equippedUpdatedAt: number
 }
 
 export const FREEZE_PRICE = 150
@@ -75,15 +89,20 @@ const DEFAULTS: Wallet = {
   ambientLibrary: false,
   ambientSnow: false,
   freezeLog: {},
+  ownedAccessories: {},
+  equipped: emptyEquipped(),
+  equippedUpdatedAt: 0,
 }
 
 export function loadWallet(): Wallet {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) return { ...DEFAULTS }
-    return { ...DEFAULTS, ...(JSON.parse(raw) as Partial<Wallet>) }
+    if (!raw) return { ...DEFAULTS, equipped: emptyEquipped() }
+    // parseWallet ile normalize edilir: eski sürümlerden kalan artık alanlar
+    // ve bozuk değerler temizlenir (ayarlardaki yaklaşımın aynısı).
+    return parseWallet(JSON.parse(raw))
   } catch {
-    return { ...DEFAULTS }
+    return { ...DEFAULTS, equipped: emptyEquipped() }
   }
 }
 
@@ -97,11 +116,23 @@ export function saveWallet(w: Wallet) {
   }
 }
 
+// Elde olan aksesuarları güvenli biçimde okur (yalnızca katalogdaki id'ler, yalnızca true).
+export function parseOwnedAccessories(raw: unknown): Record<string, true> {
+  const out: Record<string, true> = {}
+  if (raw && typeof raw === 'object') {
+    for (const id of ACCESSORY_IDS) {
+      if ((raw as Record<string, unknown>)[id] === true) out[id] = true
+    }
+  }
+  return out
+}
+
 // Buluttan gelen ham veriyi güvenli bir Wallet'a çevirir (eksik/bozuk alanlara dayanıklı).
 export function parseWallet(raw: unknown): Wallet {
   const v = (raw ?? {}) as Partial<Wallet>
   const s = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? Math.max(0, Math.floor(x)) : 0)
   const b = (x: unknown) => x === true
+  const owned = parseOwnedAccessories(v.ownedAccessories)
   return {
     coins: s(v.coins),
     freezes: s(v.freezes),
@@ -126,6 +157,9 @@ export function parseWallet(raw: unknown): Wallet {
     ambientLibrary: b(v.ambientLibrary),
     ambientSnow: b(v.ambientSnow),
     freezeLog: typeof v.freezeLog === 'object' && v.freezeLog ? { ...(v.freezeLog as Record<string, true>) } : {},
+    ownedAccessories: owned,
+    equipped: sanitizeEquipped(v.equipped as Partial<Record<AccessorySlot, string | null>> | undefined, owned),
+    equippedUpdatedAt: s(v.equippedUpdatedAt),
   }
 }
 
@@ -133,10 +167,14 @@ export function parseWallet(raw: unknown): Wallet {
 //   - para ve stoklar: en yüksek değer kazanır (max)
 //   - kilitler: biri açtıysa açık kalır (OR)
 //   - dondurma kaydı: iki günlüğün birleşimi
+//   - aksesuarlar: iki cihazın sahip oldukları birleşimi (OR) — hiçbiri kaybolmaz
+//   - giysi: "son değiştiren kazanır" (equippedUpdatedAt damgası; ayarlardaki gibi)
 // Not: iki cihaz aynı parayı ayrı ayrı harcadıysa max bir miktar "fazla" gösterebilir;
 // kaybetmekten iyidir, oyun içi bir para birimi olduğu için kabul edilir.
 export function mergeWallets(a: Wallet, b: Wallet): Wallet {
   const max = (x: number, y: number) => Math.max(x, y)
+  const ownedAccessories = { ...a.ownedAccessories, ...b.ownedAccessories }
+  const newerEquipped = b.equippedUpdatedAt > a.equippedUpdatedAt ? b : a
   const merged: Wallet = {
     coins: max(a.coins, b.coins),
     freezes: Math.min(max(a.freezes, b.freezes), MAX_FREEZES),
@@ -161,6 +199,9 @@ export function mergeWallets(a: Wallet, b: Wallet): Wallet {
     ambientLibrary: a.ambientLibrary || b.ambientLibrary,
     ambientSnow: a.ambientSnow || b.ambientSnow,
     freezeLog: { ...a.freezeLog, ...b.freezeLog },
+    ownedAccessories,
+    equipped: sanitizeEquipped(newerEquipped.equipped, ownedAccessories),
+    equippedUpdatedAt: newerEquipped.equippedUpdatedAt,
   }
   // Stoğu kalmayan "sonraki oyunda kullan" bayrağını temizle
   if (merged.shields === 0) merged.useShieldNext = false
@@ -232,6 +273,40 @@ export function buyItem(item: ShopItem): Wallet {
     w.coins -= AMBIENT_SNOW_PRICE
     w.ambientSnow = true
   }
+  saveWallet(w)
+  return w
+}
+
+// ── Tilki aksesuarları (giydirme) ──────────────────────────────────────────
+
+export function ownsAccessory(w: Wallet, id: string): boolean {
+  return w.ownedAccessories[id] === true
+}
+
+/** Aksesuar satın alır. Yeterli para yoksa / zaten alınmışsa hiçbir şey değişmez.
+ *  Satın alınca aksesuar hemen giydirilir (kullanıcı niyeti bu yönde). */
+export function buyAccessory(id: string): Wallet {
+  const w = loadWallet()
+  const acc = accessoryById(id)
+  if (!acc || w.ownedAccessories[id] || w.coins < acc.price) return w
+  w.coins -= acc.price
+  w.ownedAccessories = { ...w.ownedAccessories, [id]: true }
+  w.equipped = { ...w.equipped, [acc.slot]: id }
+  w.equippedUpdatedAt = Date.now()
+  saveWallet(w)
+  return w
+}
+
+/** Bir slota aksesuar takar (id = null ise çıkarır). Elde olmayan/geçersiz id yok sayılır. */
+export function setEquipped(slot: AccessorySlot, id: string | null): Wallet {
+  const w = loadWallet()
+  if (id !== null) {
+    const acc = accessoryById(id)
+    if (!acc || acc.slot !== slot || !w.ownedAccessories[id]) return w
+  }
+  if (w.equipped[slot] === id) return w
+  w.equipped = { ...w.equipped, [slot]: id }
+  w.equippedUpdatedAt = Date.now()
   saveWallet(w)
   return w
 }

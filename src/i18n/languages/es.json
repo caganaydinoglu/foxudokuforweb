@@ -572,7 +572,17 @@
         "name": "Nieve (150 monedas)",
         "desc": "Sonido suave de nieve durante la partida."
       }
-    }
+    },
+    "accessoryTitle": "Vestir al zorro",
+    "accessorySub": "Viste a tu zorro con sombreros, gafas y bufandas. Todo lo que compres se queda en tu monedero.",
+    "slot": {
+      "hat": "Sombreros",
+      "glasses": "Gafas",
+      "scarf": "Bufandas"
+    },
+    "equip": "Poner",
+    "unequip": "Quitar",
+    "equippedTag": "Puesto"
   },
   "errors": {
     "generic": "Algo salió mal.",
@@ -757,6 +767,32 @@
       "banned": "BLOQUEADO",
       "active": "Activo",
       "close": "CERRAR"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Gorro de fiesta",
+      "desc": "¡Hora de fiesta! Un cono de colores en la cabeza de tu zorro."
+    },
+    "hatCrown": {
+      "name": "Corona dorada",
+      "desc": "Una corona brillante, digna de un rey del sudoku."
+    },
+    "glassesRound": {
+      "name": "Gafas redondas",
+      "desc": "Aspecto de zorro sabio con montura fina y clásica."
+    },
+    "glassesSun": {
+      "name": "Gafas de sol",
+      "desc": "Con estilo y cómodas; cuidan la vista ante el tablero."
+    },
+    "scarfRed": {
+      "name": "Bufanda roja",
+      "desc": "Mantiene caliente a tu zorro en los días fríos."
+    },
+    "scarfTeal": {
+      "name": "Bufanda turquesa",
+      "desc": "Un color suave y fresco alrededor del cuello."
     }
   }
 }

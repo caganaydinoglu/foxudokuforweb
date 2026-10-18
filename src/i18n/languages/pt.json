@@ -572,7 +572,17 @@
         "name": "Neve (150 moedas)",
         "desc": "Som suave de neve durante o jogo."
       }
-    }
+    },
+    "accessoryTitle": "Vestir a raposa",
+    "accessorySub": "Veste a tua raposa com chapéus, óculos e cachecóis. Tudo o que compras fica na tua carteira.",
+    "slot": {
+      "hat": "Chapéus",
+      "glasses": "Óculos",
+      "scarf": "Cachecóis"
+    },
+    "equip": "Vestir",
+    "unequip": "Tirar",
+    "equippedTag": "Em uso"
   },
   "errors": {
     "generic": "Algo deu errado.",
@@ -757,6 +767,32 @@
       "banned": "BLOQUEADO",
       "active": "Ativo",
       "close": "FECHAR"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Chapéu de festa",
+      "desc": "Hora de festa: um cone colorido na cabeça da raposa."
+    },
+    "hatCrown": {
+      "name": "Coroa dourada",
+      "desc": "Uma coroa brilhante, digna de um rei do sudoku."
+    },
+    "glassesRound": {
+      "name": "Óculos redondos",
+      "desc": "Ar de raposa sábia, com armação fina e clássica."
+    },
+    "glassesSun": {
+      "name": "Óculos de sol",
+      "desc": "Com estilo e confortáveis; poupam a vista diante do tabuleiro."
+    },
+    "scarfRed": {
+      "name": "Cachecol vermelho",
+      "desc": "Mantém a raposa quente nos dias frios."
+    },
+    "scarfTeal": {
+      "name": "Cachecol turquesa",
+      "desc": "Uma cor suave e fresca à volta do pescoço."
     }
   }
 }

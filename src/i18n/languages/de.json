@@ -572,7 +572,17 @@
         "name": "Schnee (150 Münzen)",
         "desc": "Leises Schneegeräusch während des Spiels."
       }
-    }
+    },
+    "accessoryTitle": "Fuchs zum Anziehen",
+    "accessorySub": "Zieh deinem Fuchs Hüte, Brillen und Schals an. Was du kaufst, bleibt in deinem Portemonnaie.",
+    "slot": {
+      "hat": "Hüte",
+      "glasses": "Brillen",
+      "scarf": "Schals"
+    },
+    "equip": "Anziehen",
+    "unequip": "Ausziehen",
+    "equippedTag": "Getragen"
   },
   "errors": {
     "generic": "Etwas ist schiefgelaufen.",
@@ -757,6 +767,32 @@
       "banned": "GESPERRT",
       "active": "Aktiv",
       "close": "SCHLIESSEN"
+    }
+  },
+  "accessories": {
+    "hatParty": {
+      "name": "Partyhut",
+      "desc": "Partyzeit – eine bunte Tüte auf dem Kopf deines Fuchses."
+    },
+    "hatCrown": {
+      "name": "Goldene Krone",
+      "desc": "Eine glänzende Krone, würdig eines Sudoku-Königs."
+    },
+    "glassesRound": {
+      "name": "Runde Brille",
+      "desc": "Der Blick eines klugen Fuchses mit dünner, klassischer Fassung."
+    },
+    "glassesSun": {
+      "name": "Sonnenbrille",
+      "desc": "Lässig und bequem; schont die Augen vor dem Gitter."
+    },
+    "scarfRed": {
+      "name": "Roter Schal",
+      "desc": "Hält deinen Fuchs an kalten Tagen warm."
+    },
+    "scarfTeal": {
+      "name": "Türkiser Schal",
+      "desc": "Eine weiche, kühle Farbe um den Hals."
     }
   }
 }
