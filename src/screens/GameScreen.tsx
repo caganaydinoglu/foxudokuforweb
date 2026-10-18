@@ -81,8 +81,11 @@ export function GameScreen({
   const [copied, setCopied] = useState(false)
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)
+  const [focusMode, setFocusMode] = useState(false)
   const lastFact = useRef(-1)
   const factTimer = useRef<number | null>(null)
+  const fPressCount = useRef(0)
+  const fPressTimer = useRef<number | null>(null)
 
   const showFact = () => {
     tactileFeedback(settings.vibrationEnabled, 'select')
@@ -151,6 +154,29 @@ export function GameScreen({
     return () => window.removeEventListener('keydown', h)
   }, [game, state, settings.vibrationEnabled])
 
+  // Focus mode easter egg: triple 'F' to enter/exit
+  useEffect(() => {
+    const fPressed = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() === 'f') {
+        e.preventDefault()
+        if (fPressTimer.current !== null) window.clearTimeout(fPressTimer.current)
+
+        fPressCount.current = fPressCount.current + 1
+        if (fPressCount.current >= 3) {
+          setFocusMode((prev) => !prev)
+          fPressCount.current = 0
+        } else {
+          fPressTimer.current = window.setTimeout(() => {
+            fPressCount.current = 0
+          }, 1500)
+        }
+      }
+    }
+
+    window.addEventListener('keydown', fPressed)
+    return () => window.removeEventListener('keydown', fPressed)
+  }, [])
+
   return (
     <>
       <header className="topbar">
@@ -217,7 +243,26 @@ export function GameScreen({
         <div className="loading">
           <div className="spinner" />
         </div>
+      ) : focusMode ? (
+        // Focus mode: only the board, fullscreen centered
+        <div className="focus-container">
+          <BoardView
+            key={state.gameId}
+            board={state.board}
+            selectedRow={state.selectedRow}
+            selectedCol={state.selectedCol}
+            errorRow={state.errorRow}
+            errorCol={state.errorCol}
+            hideError={settings.hardcoreMode}
+            won={state.gameWon}
+            onCell={(r, c) => {
+              tactileFeedback(settings.vibrationEnabled, 'select')
+              game.selectCell(r, c)
+            }}
+          />
+        </div>
       ) : (
+        // Normal mode: everything
         <>
           <div className="meta">
             <span className="meta-item">
