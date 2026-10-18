@@ -1,6 +1,8 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // YASAL BİLGİLER ekranı — Ayarlar → "Yasal bilgiler" butonundan açılır.
-// Yeni bir sayfa (route) olarak gösterilir; popup değil.
+// Tam ekran sayfa (popup değil): geniş görünümde sekmeler sol sütunda,
+// içerik sağda (gerçek bir sitenin yasal sayfası gibi). Dar ekranda
+// sekmeler üstte (dikey) kalır.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useState } from 'react'
 import { ArrowLeft } from 'lucide-react'
@@ -21,47 +23,45 @@ export function LegalScreen({ onNav }: { onNav: (n: any) => void }) {
   const [tab, setTab] = useState<Tab>('privacy')
 
   return (
-    <>
-      <header className="topbar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+    <div className="legal-page">
+      <header className="legal-header">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, maxWidth: 1080, margin: '0 auto', width: '100%' }}>
           <button className="icon-btn" onClick={() => onNav('settings')} title={t('common.back')}>
             <ArrowLeft size={20} />
           </button>
           <div>
-            <div style={{ color: 'var(--primary)', fontWeight: 800 }}>FOXUDOKU</div>
-            <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--on-surface-variant)' }}>Yasal Bilgiler</div>
+            <div style={{ color: 'var(--primary)', fontWeight: 800, fontSize: 18 }}>FOXUDOKU</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--on-surface-variant)' }}>Yasal Bilgiler</div>
           </div>
         </div>
       </header>
 
-      <div className="page" style={{ gap: 10 }}>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+      <div className="legal-body">
+        <nav className="legal-tabs">
           {TABS.map((tt) => (
             <button
               key={tt.id}
-              className={tab === tt.id ? 'btn' : 'btn ghost'}
-              style={{ padding: '6px 10px', fontSize: 12 }}
+              className={tab === tt.id ? 'legal-tab active' : 'legal-tab'}
               onClick={() => setTab(tt.id)}
             >
               {tt.label}
             </button>
           ))}
-        </div>
-
-        <div className="card" style={{ textAlign: 'left', lineHeight: 1.55, fontSize: 13 }}>
+        </nav>
+        <article className="legal-content">
           {tab === 'privacy' && <Privacy />}
           {tab === 'terms' && <Terms />}
           {tab === 'disclaimer' && <Disclaimer />}
           {tab === 'cookies' && <Cookies />}
           {tab === 'contact' && <Contact />}
-        </div>
+        </article>
       </div>
-    </>
+    </div>
   )
 }
 
 function H({ children }: { children: React.ReactNode }) {
-  return <h4 style={{ margin: '12px 0 4px', color: 'var(--primary)' }}>{children}</h4>
+  return <h4 style={{ margin: '14px 0 4px', color: 'var(--primary)' }}>{children}</h4>
 }
 function P({ children, style }: { children: React.ReactNode; style?: React.CSSProperties }) {
   return <p style={{ margin: '6px 0', ...style }}>{children}</p>
