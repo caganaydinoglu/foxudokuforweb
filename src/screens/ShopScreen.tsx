@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Snowflake, Zap, Music } from 'lucide-react'
+import { ArrowLeft, BookOpen, CloudLightning, CloudRain, Coffee, Coins, Eye, Flame, Gift, Lightbulb, Palette, Shield, Snowflake, Trees, Waves, Zap } from 'lucide-react'
 import {
   FREEHINT_PRICE,
   FREEZE_PRICE,
@@ -241,7 +241,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
 
         {/* Çevre sesleri */}
         <ShopRow
-          icon={<Snowflake size={26} />}
+          icon={<CloudRain size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientRain.name')}
           desc={t('shop.items.ambientRain.desc')}
@@ -261,7 +261,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientFire', t('shop.buyNames.ambientFire'))}
         />
         <ShopRow
-          icon={<Music size={26} />}
+          icon={<Coffee size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientCafe.name')}
           desc={t('shop.items.ambientCafe.desc')}
@@ -271,7 +271,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientCafe', t('shop.buyNames.ambientCafe'))}
         />
         <ShopRow
-          icon={<Zap size={26} />}
+          icon={<CloudLightning size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientStorm.name')}
           desc={t('shop.items.ambientStorm.desc')}
@@ -281,7 +281,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientStorm', t('shop.buyNames.ambientStorm'))}
         />
         <ShopRow
-          icon={<Snowflake size={26} />}
+          icon={<Waves size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientOcean.name')}
           desc={t('shop.items.ambientOcean.desc')}
@@ -291,7 +291,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientOcean', t('shop.buyNames.ambientOcean'))}
         />
         <ShopRow
-          icon={<Shield size={26} />}
+          icon={<Trees size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientForest.name')}
           desc={t('shop.items.ambientForest.desc')}
@@ -301,7 +301,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientForest', t('shop.buyNames.ambientForest'))}
         />
         <ShopRow
-          icon={<Eye size={26} />}
+          icon={<BookOpen size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientLibrary.name')}
           desc={t('shop.items.ambientLibrary.desc')}
@@ -311,7 +311,7 @@ export function ShopScreen({ wallet, onWallet, onNav }: { wallet: Wallet; onWall
           onBuy={() => buy('ambientLibrary', t('shop.buyNames.ambientLibrary'))}
         />
         <ShopRow
-          icon={<Gift size={26} />}
+          icon={<Snowflake size={26} />}
           cls="cat-ambient"
           name={t('shop.items.ambientSnow.name')}
           desc={t('shop.items.ambientSnow.desc')}

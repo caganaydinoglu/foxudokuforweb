@@ -362,6 +362,7 @@ body::before {
 .cat-zorluk { background: color-mix(in srgb, #a55eea 20%, transparent); color: #a55eea; }
 .cat-tahta { background: color-mix(in srgb, #448aff 20%, transparent); color: #448aff; }
 .cat-rozet { background: color-mix(in srgb, #ff5fa2 20%, transparent); color: #ff5fa2; }
+.cat-ambient { background: color-mix(in srgb, #14b8a6 20%, transparent); color: #14b8a6; }
 .cat-ozel { background: color-mix(in srgb, #9e9e9e 25%, transparent); color: #bdbdbd; }
 
 /* Yeni rozet kutlaması */
