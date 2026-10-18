@@ -8,10 +8,9 @@ import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
-import { LegalDialog } from '../components/LegalDialog'
 import { clearStats } from '../store/stats'
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'legal'
 
 const COLORS: { id: ThemeColor; hex: string; price?: number; key?: 'GOLD' | 'ROSE' }[] = [
   { id: 'ORANGE', hex: '#FF8C00' },
@@ -53,7 +52,6 @@ export function SettingsScreen({
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
   const [showTestLogin, setShowTestLogin] = useState(false)
-  const [showLegal, setShowLegal] = useState(false)
   // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
   // dokunulunca açılır. Ekranda hiçbir ipucu yoktur (kullanıcıya görünmez).
   const testTaps = useRef({ n: 0, t: 0 })
@@ -332,7 +330,7 @@ export function SettingsScreen({
           <button
             className="btn ghost"
             style={{ width: '100%', marginTop: 10, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8 }}
-            onClick={() => setShowLegal(true)}
+            onClick={() => onNav('legal')}
           >
             <Scale size={16} /> Yasal bilgiler (gizlilik, şartlar, çerezler)
           </button>
@@ -388,7 +386,6 @@ export function SettingsScreen({
         </div>
       )}
       {showTestLogin && <TestLoginDialog onClose={() => setShowTestLogin(false)} />}
-      {showLegal && <LegalDialog onClose={() => setShowLegal(false)} />}
       {showAdminGate && (
         <div className="overlay">
           <div className="dialog">

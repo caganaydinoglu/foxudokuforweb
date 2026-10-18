@@ -1,57 +1,62 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// YASAL BİLGİLER diyalogu — Ayarlar → Puanlama sistemi'nin altında açılır.
-//
-// NOT: Metinler şimdilik yalnızca Türkçe'dir (geliştirici aracı değil, ama
-// henüz 14 dile çevrilmedi). Diğer dillerde Türkçe gösterilir; i18n anahtarı
-// eklendiğinde dil desteği tamamlanır. İçerik gerçek bir sitenin yasal
-// sayfalarına benzer şekilde düzenlenmiştir.
+// YASAL BİLGİLER ekranı — Ayarlar → "Yasal bilgiler" butonundan açılır.
+// Yeni bir sayfa (route) olarak gösterilir; popup değil.
 // ─────────────────────────────────────────────────────────────────────────────
 import { useState } from 'react'
-import { Scale, Shield, FileText, Cookie, Mail } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
+import { useTranslation } from 'react-i18next'
 
 type Tab = 'privacy' | 'terms' | 'disclaimer' | 'cookies' | 'contact'
 
-const TABS: { id: Tab; label: string; icon: React.ReactNode }[] = [
-  { id: 'privacy', label: 'Gizlilik', icon: <Shield size={14} /> },
-  { id: 'terms', label: 'Kullanım Şartları', icon: <FileText size={14} /> },
-  { id: 'disclaimer', label: 'Sorumluluk Reddi', icon: <Scale size={14} /> },
-  { id: 'cookies', label: 'Çerezler', icon: <Cookie size={14} /> },
-  { id: 'contact', label: 'İletişim', icon: <Mail size={14} /> },
+const TABS: { id: Tab; label: string }[] = [
+  { id: 'privacy', label: 'Gizlilik' },
+  { id: 'terms', label: 'Kullanım Şartları' },
+  { id: 'disclaimer', label: 'Sorumluluk Reddi' },
+  { id: 'cookies', label: 'Çerezler' },
+  { id: 'contact', label: 'İletişim' },
 ]
 
-export function LegalDialog({ onClose }: { onClose: () => void }) {
+export function LegalScreen({ onNav }: { onNav: (n: any) => void }) {
+  const { t } = useTranslation()
   const [tab, setTab] = useState<Tab>('privacy')
 
   return (
-    <div className="overlay">
-      <div className="dialog" style={{ maxWidth: 560, width: '92vw', maxHeight: '86vh', display: 'flex', flexDirection: 'column' }}>
-        <h2 style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 'none' }}>
-          <Scale size={20} color="var(--primary)" /> Yasal Bilgiler
-        </h2>
-        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '8px 0 10px', flex: 'none' }}>
-          {TABS.map((t) => (
+    <>
+      <header className="topbar">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button className="icon-btn" onClick={() => onNav('settings')} title={t('common.back')}>
+            <ArrowLeft size={20} />
+          </button>
+          <div>
+            <div style={{ color: 'var(--primary)', fontWeight: 800 }}>FOXUDOKU</div>
+            <div style={{ fontSize: 11, fontWeight: 800, color: 'var(--on-surface-variant)' }}>Yasal Bilgiler</div>
+          </div>
+        </div>
+      </header>
+
+      <div className="page" style={{ gap: 10 }}>
+        <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+          {TABS.map((tt) => (
             <button
-              key={t.id}
-              className={tab === t.id ? 'btn' : 'btn ghost'}
+              key={tt.id}
+              className={tab === tt.id ? 'btn' : 'btn ghost'}
               style={{ padding: '6px 10px', fontSize: 12 }}
-              onClick={() => setTab(t.id)}
+              onClick={() => setTab(tt.id)}
             >
-              {t.icon} {t.label}
+              {tt.label}
             </button>
           ))}
         </div>
-        <div style={{ flex: '1 1 auto', minHeight: 0, overflowY: 'auto', paddingRight: 4, fontSize: 13, lineHeight: 1.55, color: 'var(--on-surface)' }}>
+
+        <div className="card" style={{ textAlign: 'left', lineHeight: 1.55, fontSize: 13 }}>
           {tab === 'privacy' && <Privacy />}
           {tab === 'terms' && <Terms />}
           {tab === 'disclaimer' && <Disclaimer />}
           {tab === 'cookies' && <Cookies />}
           {tab === 'contact' && <Contact />}
         </div>
-        <div className="btn-row" style={{ width: '100%', marginTop: 12, flex: 'none' }}>
-          <button className="btn" onClick={onClose}>Kapat</button>
-        </div>
       </div>
-    </div>
+    </>
   )
 }
 
@@ -138,7 +143,6 @@ function Contact() {
       <H>İletişim</H>
       <P>Sorular, hata bildirimleri, veri silme talepleri veya yasal konular için:</P>
       <P style={{ fontWeight: 700 }}>cagandev@icloud.com</P>
-      <P>En kısa sürede dönüş yapılacaktır.</P>
       <P style={{ marginTop: 12, fontSize: 11, color: 'var(--on-surface-variant)' }}>
         Son güncelleme: 2026
       </P>

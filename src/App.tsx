@@ -36,8 +36,9 @@ import type { CoopStatPayload } from './coop/CoopScreen'
 const DuelScreen = lazy(() => import('./duel/DuelScreen'))
 // ORTAK ÇÖZÜM: ayrı paket (kaldırmak için bu satırı + aşağıdaki 'coop' rotasını sil).
 const CoopScreen = lazy(() => import('./coop/CoopScreen'))
+const LegalScreen = lazy(() => import('./screens/LegalScreen').then((m) => ({ default: m.LegalScreen })))
 
-type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin'
+type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'duel' | 'coop' | 'admin' | 'legal'
 
 export default function App() {
   const { t } = useTranslation()
@@ -316,6 +317,11 @@ export default function App() {
       {nav === 'shop' && <ShopScreen wallet={wallet} onWallet={setWallet} onNav={setNav} />}
         {nav === 'admin' && (
           <AdminScreen user={user} wallet={wallet} onWallet={setWallet} onNav={setNav} />
+        )}
+        {nav === 'legal' && (
+          <Suspense fallback={<div className="loading"><div className="spinner" /></div>}>
+            <LegalScreen onNav={setNav} />
+          </Suspense>
         )}
         {nav === 'settings' && (
           <SettingsScreen
