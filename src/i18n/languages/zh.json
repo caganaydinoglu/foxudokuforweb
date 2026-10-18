@@ -91,8 +91,6 @@
     "hapticSub": "手机上震动，Mac 上是轻微点击声。",
     "hardcoreTitle": "硬核模式",
     "hardcoreSub": "隐藏错误次数和错误格子的颜色。3 次错误规则仍然生效。",
-    "notificationsTitle": "通知",
-    "notificationsSub": "网页版的每日提醒即将推出。你的偏好会被保存。",
     "viewStats": "查看统计",
     "deleteProgress": "删除进度",
     "installTitle": "安装为应用",

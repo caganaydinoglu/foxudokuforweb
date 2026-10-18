@@ -261,13 +261,6 @@ export function SettingsScreen({
           checked={settings.hardcoreMode}
           onChange={(v) => set('hardcoreMode', v)}
         />
-        <Toggle
-          title={t('settings.notificationsTitle')}
-          sub={t('settings.notificationsSub')}
-          checked={settings.notificationsEnabled}
-          onChange={(v) => set('notificationsEnabled', v)}
-        />
-
         <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => onNav('stats')}>
           <BarChart3 size={18} /> {t('settings.viewStats')}
         </button>

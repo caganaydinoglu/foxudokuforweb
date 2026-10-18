@@ -91,8 +91,6 @@
     "hapticSub": "モバイルでは振動、Mac では軽いクリック音。",
     "hardcoreTitle": "ハードコアモード",
     "hardcoreSub": "ミス数と間違えたマスの色を隠します。3ミスのルールは有効です。",
-    "notificationsTitle": "通知",
-    "notificationsSub": "ウェブ版の毎日のリマインダーは近日公開予定です。設定は保存されます。",
     "viewStats": "統計を見る",
     "deleteProgress": "進行状況を削除",
     "installTitle": "アプリとしてインストール",

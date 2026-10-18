@@ -91,8 +91,6 @@
     "hapticSub": "모바일에서는 진동, Mac에서는 가벼운 클릭 소리가 나요.",
     "hardcoreTitle": "하드코어 모드",
     "hardcoreSub": "실수 횟수와 잘못된 칸의 색을 숨겨요. 3회 실수 규칙은 그대로 적용돼요.",
-    "notificationsTitle": "알림",
-    "notificationsSub": "웹 버전의 매일 알림은 곧 제공될 예정이에요. 설정은 저장돼요.",
     "viewStats": "통계 보기",
     "deleteProgress": "진행 상황 삭제",
     "installTitle": "앱으로 설치",

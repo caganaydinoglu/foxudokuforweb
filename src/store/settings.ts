@@ -7,7 +7,6 @@ export interface AppSettings {
   ambientVolume: number
   vibrationEnabled: boolean
   hardcoreMode: boolean
-  notificationsEnabled: boolean
   themeColor: ThemeColor
   themeMode: ThemeMode
 }
@@ -24,7 +23,6 @@ export const defaultSettings: AppSettings = {
   ambientVolume: 0.1,
   vibrationEnabled: true,
   hardcoreMode: false,
-  notificationsEnabled: true,
   themeColor: 'ORANGE',
   themeMode: 'DARK',
 }
@@ -33,7 +31,9 @@ export function loadSettings(): AppSettings {
   try {
     const raw = localStorage.getItem(KEY)
     if (!raw) return defaultSettings
-    return { ...defaultSettings, ...(JSON.parse(raw) as Partial<AppSettings>) }
+    // parseSettings ile normalize edilir: eski sürümlerden kalan artık alanlar
+    // (ör. kaldırılan notificationsEnabled) ve bozuk değerler temizlenir.
+    return parseSettings(JSON.parse(raw))
   } catch {
     return defaultSettings
   }
@@ -74,8 +74,6 @@ export function parseSettings(raw: unknown): AppSettings {
     ambientVolume: typeof v.ambientVolume === 'number' && v.ambientVolume >= 0 && v.ambientVolume <= 1 ? v.ambientVolume : defaultSettings.ambientVolume,
     vibrationEnabled: typeof v.vibrationEnabled === 'boolean' ? v.vibrationEnabled : defaultSettings.vibrationEnabled,
     hardcoreMode: typeof v.hardcoreMode === 'boolean' ? v.hardcoreMode : defaultSettings.hardcoreMode,
-    notificationsEnabled:
-      typeof v.notificationsEnabled === 'boolean' ? v.notificationsEnabled : defaultSettings.notificationsEnabled,
     themeColor: THEME_COLORS.includes(v.themeColor as ThemeColor) ? (v.themeColor as ThemeColor) : defaultSettings.themeColor,
     themeMode: THEME_MODES.includes(v.themeMode as ThemeMode) ? (v.themeMode as ThemeMode) : defaultSettings.themeMode,
   }
