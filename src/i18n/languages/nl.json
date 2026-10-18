@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Je bent offline — scores worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent."
+    "offline": "Je bent offline — scores worden op dit apparaat opgeslagen en gesynchroniseerd zodra je weer online bent.",
+    "updateReady": "Een nieuwe versie is klaar.",
+    "updateReload": "Herladen"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Uitloggen",
     "syncing": "Synchroniseren…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "CLOUD & GOOGLE-ACCOUNT",
     "appearance": "UITERLIJK",
     "scanFromPhone": "SCAN MET JE TELEFOON!",
     "howToPlay": "HOE SPEEL JE?",

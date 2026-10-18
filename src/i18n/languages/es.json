@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Estás sin conexión — las puntuaciones se guardan en este dispositivo y se sincronizarán cuando vuelvas a tener internet."
+    "offline": "Estás sin conexión — las puntuaciones se guardan en este dispositivo y se sincronizarán cuando vuelvas a tener internet.",
+    "updateReady": "Hay una nueva versión lista.",
+    "updateReload": "Recargar"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Cerrar sesión",
     "syncing": "Sincronizando…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "NUBE Y CUENTA DE GOOGLE",
     "appearance": "APARIENCIA",
     "scanFromPhone": "¡ESCANEA DESDE TU MÓVIL!",
     "howToPlay": "¿CÓMO SE JUEGA?",

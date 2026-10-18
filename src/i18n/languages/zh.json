@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "你已离线 — 分数会保存在本设备上，联网后会自动同步。"
+    "offline": "你已离线 — 分数会保存在本设备上，联网后会自动同步。",
+    "updateReady": "新版本已就绪。",
+    "updateReload": "刷新"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "退出登录",
     "syncing": "同步中…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "云端和 GOOGLE 账号",
     "appearance": "外观",
     "scanFromPhone": "用手机扫码！",
     "howToPlay": "怎么玩？",

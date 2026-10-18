@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "オフラインです — スコアはこの端末に保存され、オンラインに戻ると同期されます。"
+    "offline": "オフラインです — スコアはこの端末に保存され、オンラインに戻ると同期されます。",
+    "updateReady": "新しいバージョンがあります。",
+    "updateReload": "更新"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "ログアウト",
     "syncing": "同期中…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "クラウドと GOOGLE アカウント",
     "appearance": "外観",
     "scanFromPhone": "スマホでスキャン！",
     "howToPlay": "遊び方は？",

@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Jesteś offline — wyniki są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz online."
+    "offline": "Jesteś offline — wyniki są zapisywane na tym urządzeniu i zsynchronizują się, gdy wrócisz online.",
+    "updateReady": "Nowa wersja jest gotowa.",
+    "updateReload": "Odśwież"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Wyloguj się",
     "syncing": "Synchronizowanie…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "CHMURA I KONTO GOOGLE",
     "appearance": "WYGLĄD",
     "scanFromPhone": "ZESKANUJ Z TELEFONU!",
     "howToPlay": "JAK GRAĆ?",

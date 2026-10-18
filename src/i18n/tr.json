@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır."
+    "offline": "Çevrimdışısın — skorlar bu cihazda saklanır, internet gelince senkronlanır.",
+    "updateReady": "Yeni sürüm hazır.",
+    "updateReload": "Yenile"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Çıkış yap",
     "syncing": "Senkronlanıyor…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "BULUT & GOOGLE HESABI",
     "appearance": "GÖRÜNÜM",
     "scanFromPhone": "TELEFONUNDAN TARAT!",
     "howToPlay": "NASIL OYNANIR?",

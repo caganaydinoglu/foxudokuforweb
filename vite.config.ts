@@ -6,7 +6,13 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // 'prompt': yeni sürüm arka planda indirilip BEKLETİLİR; kullanıcı "Yenile"ye
+      // basınca devreye girer. Böylece oyun ortasında sayfa kendiliğinden yenilenmez.
+      // (Eski 'autoUpdate' davranışı sessizce yeniliyordu, oyun yarıda kaybolabiliyordu.)
+      registerType: 'prompt',
+      // Kayıt işini src/store/pwaUpdate.ts üstleniyor (virtual:pwa-register).
+      // Bu yüzden enjekte edilen registerSW.js dosyasına gerek yok.
+      injectRegister: null,
       includeAssets: [
         'favicon.ico',
         'favicon-16x16.png',
@@ -36,6 +42,10 @@ export default defineConfig({
         // Uygulama kabuğu çevrimdışıyken de açılır; skorlar localStorage'da durur.
         globPatterns: ['**/*.{js,css,html,ico,png,webmanifest,xml,txt}'],
         navigateFallback: '/index.html',
+        // 'prompt' modunda skipWaiting kapalı: yeni SW, kullanıcı "Yenile"ye basana
+        // kadar bekler. clientsClaim ise devreye girer girmez sayfayı devralır —
+        // böylece "Yenile"den sonra controllerchange tetiklenir ve sayfa yenilenir.
+        clientsClaim: true,
       },
     }),
   ],

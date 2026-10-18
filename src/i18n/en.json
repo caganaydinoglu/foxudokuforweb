@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "You're offline — scores are saved on this device and will sync when you're back online."
+    "offline": "You're offline — scores are saved on this device and will sync when you're back online.",
+    "updateReady": "A new version is ready.",
+    "updateReload": "Reload"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Sign out",
     "syncing": "Syncing…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "CLOUD & GOOGLE ACCOUNT",
     "appearance": "APPEARANCE",
     "scanFromPhone": "SCAN FROM YOUR PHONE!",
     "howToPlay": "HOW TO PLAY?",

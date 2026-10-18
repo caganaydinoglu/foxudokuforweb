@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Tu es hors ligne — les scores sont sauvegardés sur cet appareil et seront synchronisés quand tu retrouveras Internet."
+    "offline": "Tu es hors ligne — les scores sont sauvegardés sur cet appareil et seront synchronisés quand tu retrouveras Internet.",
+    "updateReady": "Une nouvelle version est prête.",
+    "updateReload": "Recharger"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Se déconnecter",
     "syncing": "Synchronisation…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "CLOUD ET COMPTE GOOGLE",
     "appearance": "APPARENCE",
     "scanFromPhone": "SCANNE DEPUIS TON TÉLÉPHONE !",
     "howToPlay": "COMMENT JOUER ?",

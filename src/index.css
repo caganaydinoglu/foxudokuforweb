@@ -421,6 +421,20 @@ body::before {
   text-align: center; padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
 }
 
+/* Yeni sürüm hazır banner'ı */
+.update-bar {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: color-mix(in srgb, var(--primary) 18%, transparent);
+  color: var(--on-bg); font-size: 12px; font-weight: 700;
+  padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
+}
+.update-bar-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--primary); color: var(--on-primary);
+  font-size: 12px; font-weight: 800;
+  border: 0; border-radius: 999px; padding: 4px 12px; cursor: pointer;
+}
+
 /* QR paylaşım kartı */
 .qr-card { display: flex; align-items: center; gap: 14px; text-align: left; }
 .qr-img {

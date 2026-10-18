@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Você está offline — as pontuações ficam salvas neste dispositivo e sincronizam quando a internet voltar."
+    "offline": "Você está offline — as pontuações ficam salvas neste dispositivo e sincronizam quando a internet voltar.",
+    "updateReady": "Uma nova versão está pronta.",
+    "updateReload": "Recarregar"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Sair",
     "syncing": "Sincronizando…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "NUVEM E CONTA GOOGLE",
     "appearance": "APARÊNCIA",
     "scanFromPhone": "ESCANEIE PELO SEU CELULAR!",
     "howToPlay": "COMO JOGAR?",

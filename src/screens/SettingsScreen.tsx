@@ -127,9 +127,7 @@ export function SettingsScreen({
           </div>
         </div>
         <div className="center">
-          <h3 style={{ margin: '8px 0' }}>
-            {user ? t('settings.cloudAccount') : t('settings.signInTitle')}
-          </h3>
+          <h3 style={{ margin: '8px 0' }}>{t('settings.signInTitle')}</h3>
           <div className="card" style={{ textAlign: 'left' }}>
             {!isFirebaseConfigured ? (
               <>

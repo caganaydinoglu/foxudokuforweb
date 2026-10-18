@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "Du bist offline — Punkte werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist."
+    "offline": "Du bist offline — Punkte werden auf diesem Gerät gespeichert und synchronisiert, sobald du wieder online bist.",
+    "updateReady": "Eine neue Version ist bereit.",
+    "updateReload": "Neu laden"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "Abmelden",
     "syncing": "Synchronisiert…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "CLOUD & GOOGLE-KONTO",
     "appearance": "ERSCHEINUNGSBILD",
     "scanFromPhone": "SCANNE MIT DEINEM HANDY!",
     "howToPlay": "WIE SPIELT MAN?",

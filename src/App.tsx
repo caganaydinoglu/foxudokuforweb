@@ -23,6 +23,7 @@ import { BadgesScreen } from './screens/BadgesScreen'
 import { ShopScreen } from './screens/ShopScreen'
 import { AdminScreen } from './screens/AdminScreen'
 import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/Onboarding'
+import { UpdateBar } from './components/UpdateBar'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
@@ -241,6 +242,7 @@ export default function App() {
           {t('app.offline')}
         </div>
       )}
+      <UpdateBar />
       {showOnboard && (
         <Onboarding
           onDone={() => {

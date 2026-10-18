@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "오프라인 상태예요 — 점수는 이 기기에 저장되고, 인터넷이 연결되면 동기화돼요."
+    "offline": "오프라인 상태예요 — 점수는 이 기기에 저장되고, 인터넷이 연결되면 동기화돼요.",
+    "updateReady": "새 버전이 준비되었습니다.",
+    "updateReload": "새로 고침"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "로그아웃",
     "syncing": "동기화 중…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "클라우드 & GOOGLE 계정",
     "appearance": "화면",
     "scanFromPhone": "휴대폰으로 스캔!",
     "howToPlay": "플레이 방법",

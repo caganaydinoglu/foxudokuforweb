@@ -1,6 +1,8 @@
 {
   "app": {
-    "offline": "أنت غير متصل — تُحفظ النقاط على هذا الجهاز وتُزامَن عند عودة الإنترنت."
+    "offline": "أنت غير متصل — تُحفظ النقاط على هذا الجهاز وتُزامَن عند عودة الإنترنت.",
+    "updateReady": "إصدار جديد جاهز.",
+    "updateReload": "تحديث"
   },
   "nav": {},
   "common": {
@@ -65,7 +67,6 @@
     "signOut": "تسجيل الخروج",
     "syncing": "جارٍ المزامنة…",
     "credits": "Designed by Çağan Aydınoğlu",
-    "cloudAccount": "السحابة وحساب Google",
     "appearance": "المظهر",
     "scanFromPhone": "امسح الرمز من هاتفك!",
     "howToPlay": "كيف تلعب؟",
