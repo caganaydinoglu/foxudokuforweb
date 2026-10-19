@@ -4,7 +4,7 @@ import confetti from 'canvas-confetti'
 import { BarChart3, Check, Coins, Flame, Gift, Handshake, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
-import type { AppSettings } from '../store/settings'
+import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
 import { tactileFeedback } from '../store/feedback'
 import { loadSettings } from '../store/settings'
 import { startRain, startFire, startCafe } from '../store/ambient'
@@ -31,6 +31,15 @@ const THEME_HEX = {
   ROSE: '#FF5FA2',
 } as const
 
+// Tema rengi easter egg: sırayla gezinme düzeni (Ayarlar ekranındaki sırayla aynı).
+const THEME_ORDER: ThemeColor[] = ['ORANGE', 'CYAN', 'EMERALD', 'PURPLE', 'GOLD', 'ROSE']
+
+// Kısayol tuşları metin alanlarında (ör. parola) devreye girmesin.
+function isTypingTarget(el: EventTarget | null): boolean {
+  if (!(el instanceof HTMLElement)) return false
+  return el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable
+}
+
 function celebrate(color: string) {
   try {
     const colors = [color, '#ffffff']
@@ -54,6 +63,8 @@ export function GameScreen({
   user,
   coins,
   equipped,
+  unlockedThemes,
+  onSettingsChange,
   onSignIn,
   onNav,
 }: {
@@ -62,6 +73,8 @@ export function GameScreen({
   user: AuthUser | null
   coins: number
   equipped: Equipped
+  unlockedThemes: { GOLD: boolean; ROSE: boolean }
+  onSettingsChange: (s: AppSettings) => void
   onSignIn: () => void
   onNav: (n: Nav) => void
 }) {
@@ -86,6 +99,10 @@ export function GameScreen({
   const factTimer = useRef<number | null>(null)
   const fPressCount = useRef(0)
   const fPressTimer = useRef<number | null>(null)
+  const tPressCount = useRef(0)
+  const tPressTimer = useRef<number | null>(null)
+  const rPressCount = useRef(0)
+  const rPressTimer = useRef<number | null>(null)
 
   const showFact = () => {
     tactileFeedback(settings.vibrationEnabled, 'select')
@@ -154,28 +171,107 @@ export function GameScreen({
     return () => window.removeEventListener('keydown', h)
   }, [game, state, settings.vibrationEnabled])
 
-  // Focus mode easter egg: triple 'F' to enter/exit
+  // Odak modu easter egg: 3×F → tahtayı tam ekran yap / geri al
   useEffect(() => {
     const fPressed = (e: KeyboardEvent) => {
-      if (e.key.toLowerCase() === 'f') {
-        e.preventDefault()
-        if (fPressTimer.current !== null) window.clearTimeout(fPressTimer.current)
+      if (e.key.toLowerCase() !== 'f') return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (isTypingTarget(e.target)) return
+      e.preventDefault()
+      if (fPressTimer.current !== null) window.clearTimeout(fPressTimer.current)
 
-        fPressCount.current = fPressCount.current + 1
-        if (fPressCount.current >= 3) {
-          setFocusMode((prev) => !prev)
+      fPressCount.current = fPressCount.current + 1
+      if (fPressCount.current >= 3) {
+        setFocusMode((prev) => !prev)
+        fPressCount.current = 0
+      } else {
+        fPressTimer.current = window.setTimeout(() => {
           fPressCount.current = 0
-        } else {
-          fPressTimer.current = window.setTimeout(() => {
-            fPressCount.current = 0
-          }, 1500)
-        }
+        }, 1500)
       }
     }
 
     window.addEventListener('keydown', fPressed)
-    return () => window.removeEventListener('keydown', fPressed)
+    return () => {
+      window.removeEventListener('keydown', fPressed)
+      if (fPressTimer.current !== null) {
+        window.clearTimeout(fPressTimer.current)
+        fPressTimer.current = null
+      }
+    }
   }, [])
+
+  // Tema modu easter egg: 3×T → açık/karanlık arasında geçiş.
+  useEffect(() => {
+    const tPressed = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 't') return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (isTypingTarget(e.target)) return
+      e.preventDefault()
+      if (tPressTimer.current !== null) window.clearTimeout(tPressTimer.current)
+
+      tPressCount.current = tPressCount.current + 1
+      if (tPressCount.current >= 3) {
+        tPressCount.current = 0
+        // Ekranda görünen tema üzerinden tersini seç: SYSTEM'de de doğru çalışır.
+        const shown = document.documentElement.dataset.effective
+        const isDark = shown ? shown === 'dark' : settings.themeMode === 'DARK'
+        const next: ThemeMode = isDark ? 'LIGHT' : 'DARK'
+        onSettingsChange({ ...settings, themeMode: next })
+      } else {
+        tPressTimer.current = window.setTimeout(() => {
+          tPressCount.current = 0
+        }, 1500)
+      }
+    }
+
+    window.addEventListener('keydown', tPressed)
+    return () => {
+      window.removeEventListener('keydown', tPressed)
+      if (tPressTimer.current !== null) {
+        window.clearTimeout(tPressTimer.current)
+        tPressTimer.current = null
+      }
+    }
+  }, [settings, onSettingsChange])
+
+  // Tema rengi easter egg: 3×R → kilitli olmayan renkler arasında sırayla geçiş.
+  useEffect(() => {
+    const rPressed = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'r') return
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      if (isTypingTarget(e.target)) return
+      e.preventDefault()
+      if (rPressTimer.current !== null) window.clearTimeout(rPressTimer.current)
+
+      rPressCount.current = rPressCount.current + 1
+      if (rPressCount.current >= 3) {
+        rPressCount.current = 0
+        // Yalnızca erişilebilir (kilitli olmayan) renkler arasında gez.
+        const available = THEME_ORDER.filter((c) => {
+          if (c === 'GOLD') return unlockedThemes.GOLD
+          if (c === 'ROSE') return unlockedThemes.ROSE
+          return true
+        })
+        const idx = available.indexOf(settings.themeColor)
+        const next = available[(idx + 1) % available.length]
+        if (next && next !== settings.themeColor) onSettingsChange({ ...settings, themeColor: next })
+      } else {
+        rPressTimer.current = window.setTimeout(() => {
+          rPressCount.current = 0
+        }, 1500)
+      }
+    }
+
+    window.addEventListener('keydown', rPressed)
+    return () => {
+      window.removeEventListener('keydown', rPressed)
+      if (rPressTimer.current !== null) {
+        window.clearTimeout(rPressTimer.current)
+        rPressTimer.current = null
+      }
+    }
+  }, [settings, unlockedThemes, onSettingsChange])
 
   // Odak modu (easter egg): yalnızca tahta, tam ekran ve ortalanmış.
   // Diğer her şey (başlık, meta, tuşlar, butonlar) render edilmez.
