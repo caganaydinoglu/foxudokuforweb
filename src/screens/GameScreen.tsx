@@ -177,6 +177,29 @@ export function GameScreen({
     return () => window.removeEventListener('keydown', fPressed)
   }, [])
 
+  // Odak modu (easter egg): yalnızca tahta, tam ekran ve ortalanmış.
+  // Diğer her şey (başlık, meta, tuşlar, butonlar) render edilmez.
+  if (focusMode && state) {
+    return (
+      <div className="focus-container">
+        <BoardView
+          key={`focus-${state.gameId}`}
+          board={state.board}
+          selectedRow={state.selectedRow}
+          selectedCol={state.selectedCol}
+          errorRow={state.errorRow}
+          errorCol={state.errorCol}
+          hideError={settings.hardcoreMode}
+          won={state.gameWon}
+          onCell={(r, c) => {
+            tactileFeedback(settings.vibrationEnabled, 'select')
+            game.selectCell(r, c)
+          }}
+        />
+      </div>
+    )
+  }
+
   return (
     <>
       <header className="topbar">
@@ -243,26 +266,7 @@ export function GameScreen({
         <div className="loading">
           <div className="spinner" />
         </div>
-      ) : focusMode ? (
-        // Focus mode: only the board, fullscreen centered
-        <div className="focus-container">
-          <BoardView
-            key={state.gameId}
-            board={state.board}
-            selectedRow={state.selectedRow}
-            selectedCol={state.selectedCol}
-            errorRow={state.errorRow}
-            errorCol={state.errorCol}
-            hideError={settings.hardcoreMode}
-            won={state.gameWon}
-            onCell={(r, c) => {
-              tactileFeedback(settings.vibrationEnabled, 'select')
-              game.selectCell(r, c)
-            }}
-          />
-        </div>
       ) : (
-        // Normal mode: everything
         <>
           <div className="meta">
             <span className="meta-item">
