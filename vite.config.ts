@@ -46,6 +46,9 @@ export default defineConfig({
         // kadar bekler. clientsClaim ise devreye girer girmez sayfayı devralır —
         // böylece "Yenile"den sonra controllerchange tetiklenir ve sayfa yenilenir.
         clientsClaim: true,
+        // Web Push alıcısı: uygulama kapalıyken gelen push'u gösterir.
+        // Dosya public/ içindedir; üretilen sw.js'e import edilir.
+        importScripts: ['push-handler.js'],
       },
     }),
   ],

@@ -26,6 +26,8 @@ import { Onboarding, markOnboarded, shouldShowOnboarding } from './components/On
 import { UpdateBar } from './components/UpdateBar'
 import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet'
 import { buildSyncMessage } from './domain/syncMessage'
+import { hasSuccessToday, localDayKey } from './domain/streakReminder'
+import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 // Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
@@ -181,6 +183,42 @@ export default function App() {
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', effective === 'dark' ? '#000000' : '#f5f5f5')
     saveSettings(settings)
   }, [settings, effective])
+
+  // ── Akşam seri hatırlatıcısı ─────────────────────────────────────────────
+  // Firestore'daki abonelik belgesini güncel tut: seri, dondurma sayısı, dil ve
+  // "bugün başarılı oyun var mı". Gönderici bu bilgiyle gereksiz bildirim atmaz.
+  const lastSuccessDay = useMemo(
+    () => (hasSuccessToday(game.stats) ? localDayKey() : null),
+    [game.stats],
+  )
+
+  useEffect(() => {
+    if (!settings.streakReminderEnabled) return
+    // Oyun sırasında her tuşta yazmamak için kısa bir gecikme.
+    const timer = window.setTimeout(() => {
+      if (!isPushSupported()) return
+      if (Notification.permission === 'granted') {
+        void syncPushSubscription({
+          reminderTime: settings.streakReminderTime,
+          language: i18n.language,
+          streak: game.streak,
+          freezes: game.freezes,
+          lastSuccessDay,
+        })
+      } else {
+        // İzin geri alınmış: göndericiyi durdur.
+        void markPushDisabled()
+      }
+    }, 1200)
+    return () => window.clearTimeout(timer)
+  }, [
+    settings.streakReminderEnabled,
+    settings.streakReminderTime,
+    game.streak,
+    game.freezes,
+    lastSuccessDay,
+    i18n.language,
+  ])
 
   const doSync = useCallback(
     async (u: AuthUser) => {
@@ -374,6 +412,9 @@ export default function App() {
               game.refreshStats()
               game.setStats(loadStats())
             }}
+            streak={game.streak}
+            freezes={game.freezes}
+            lastSuccessDay={lastSuccessDay}
           />
         )}
       </div>

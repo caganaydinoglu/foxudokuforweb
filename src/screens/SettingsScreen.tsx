@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, BarChart3, Cloud, Download, Lock, LogOut, RefreshCw, Scale, Shield } from 'lucide-react'
+import { ArrowLeft, BarChart3, BellRing, Cloud, Download, Lock, LogOut, RefreshCw, Scale, Shield } from 'lucide-react'
 import { SUPPORTED_LANGUAGES, getStoredLang, setStoredLang, loadLanguage, type LangCode } from '../i18n'
 import i18n from '../i18n'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -9,6 +9,15 @@ import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
 import { clearStats } from '../store/stats'
+import { snapReminderTime } from '../domain/streakReminder'
+import {
+  disablePush,
+  isIos,
+  isIosStandalone,
+  isPushSupported,
+  showTestNotification,
+  subscribeToPush,
+} from '../store/push'
 
 type Nav = 'game' | 'streak' | 'stats' | 'settings' | 'badges' | 'shop' | 'admin' | 'legal'
 
@@ -33,6 +42,9 @@ export function SettingsScreen({
   onSyncNow,
   onNav,
   onCleared,
+  streak,
+  freezes,
+  lastSuccessDay,
 }: {
   settings: AppSettings
   onChange: (s: AppSettings) => void
@@ -45,6 +57,10 @@ export function SettingsScreen({
   onSyncNow: () => void
   onNav: (n: Nav) => void
   onCleared: () => void
+  /** Akşam hatırlatıcısı kaydına yazılacak güncel seri bilgisi. */
+  streak: number
+  freezes: number
+  lastSuccessDay: string | null
 }) {
   const [showDelete, setShowDelete] = useState(false)
   const [lang, setLang] = useState<LangCode>(() => getStoredLang())
@@ -52,6 +68,8 @@ export function SettingsScreen({
   const [adminPw, setAdminPw] = useState('')
   const [adminErr, setAdminErr] = useState<string | null>(null)
   const [showTestLogin, setShowTestLogin] = useState(false)
+  const [pushMsg, setPushMsg] = useState<string | null>(null)
+  const [pushBusy, setPushBusy] = useState(false)
   // Gizli test girişi: "© 2026 FOXUDOKU" satırına 2 saniye içinde 5 kez
   // dokunulunca açılır. Ekranda hiçbir ipucu yoktur (kullanıcıya görünmez).
   const testTaps = useRef({ n: 0, t: 0 })
@@ -86,6 +104,54 @@ export function SettingsScreen({
     onNav('admin')
   }
   const set = <K extends keyof AppSettings>(k: K, v: AppSettings[K]) => onChange({ ...settings, [k]: v })
+
+  // Akşam hatırlatıcısı: izin + push aboneliği yalnızca kullanıcı hareketiyle
+  // (toggle tıklaması) kurulur. Tarayıcı bunu zorunlu kılar.
+  const pushPrefs = () => ({
+    reminderTime: settings.streakReminderTime,
+    language: i18n.language,
+    streak,
+    freezes,
+    lastSuccessDay,
+  })
+
+  const toggleReminder = async (next: boolean) => {
+    if (pushBusy) return
+    setPushMsg(null)
+    if (!next) {
+      set('streakReminderEnabled', false)
+      setPushBusy(true)
+      await disablePush()
+      setPushBusy(false)
+      return
+    }
+    setPushBusy(true)
+    const result = await subscribeToPush(pushPrefs())
+    setPushBusy(false)
+    if (result === 'granted') {
+      set('streakReminderEnabled', true)
+      setPushMsg(t('settings.streakReminderEnabledMsg'))
+      return
+    }
+    set('streakReminderEnabled', false)
+    if (result === 'denied') setPushMsg(t('settings.streakReminderDenied'))
+    else if (result === 'unsupported') setPushMsg(t('settings.streakReminderUnsupported'))
+    else setPushMsg(t('settings.streakReminderError'))
+  }
+
+  // Ayar açık ama tarayıcı izni sonradan geri alınmışsa kullanıcıyı uyar.
+  useEffect(() => {
+    if (!settings.streakReminderEnabled) return
+    if (!isPushSupported()) {
+      setPushMsg(t('settings.streakReminderUnsupported'))
+      return
+    }
+    if (Notification.permission !== 'granted') {
+      setPushMsg(t('settings.streakReminderDenied'))
+    } else if (isIos() && !isIosStandalone()) {
+      setPushMsg(t('settings.streakReminderIosHint'))
+    }
+  }, [settings.streakReminderEnabled, t])
 
   const themeModeLabel = (m: ThemeMode) =>
     m === 'SYSTEM' ? t('settings.themeSystem') : m === 'LIGHT' ? t('settings.themeLight') : t('settings.themeDark')
@@ -277,6 +343,56 @@ export function SettingsScreen({
           checked={settings.hardcoreMode}
           onChange={(v) => set('hardcoreMode', v)}
         />
+        <Toggle
+          title={t('settings.streakReminderTitle')}
+          sub={t('settings.streakReminderSub')}
+          checked={settings.streakReminderEnabled}
+          onChange={(v) => void toggleReminder(v)}
+        />
+        {settings.streakReminderEnabled && (
+          <div style={{ padding: '4px 0 8px 28px' }}>
+            <label
+              htmlFor="streak-reminder-time"
+              style={{ fontSize: 13, color: 'var(--on-surface-variant)' }}
+            >
+              {t('settings.streakReminderTime')}
+            </label>
+            <input
+              id="streak-reminder-time"
+              className="duel-input"
+              type="time"
+              step={1800}
+              value={settings.streakReminderTime}
+              onChange={(e) => set('streakReminderTime', snapReminderTime(e.target.value))}
+              style={{ display: 'block', marginTop: 4, width: 160, fontSize: 16 }}
+            />
+            <button
+              className="btn ghost"
+              style={{ marginTop: 8 }}
+              onClick={async () => {
+                const ok = await showTestNotification(
+                  t('reminder.pushTitle'),
+                  t('settings.streakReminderTestBody'),
+                )
+                setPushMsg(
+                  ok ? t('settings.streakReminderTestSent') : t('settings.streakReminderError'),
+                )
+              }}
+            >
+              <BellRing size={16} /> {t('settings.streakReminderTest')}
+            </button>
+          </div>
+        )}
+        {pushBusy && (
+          <div style={{ fontSize: 12, color: 'var(--on-surface-variant)', padding: '0 0 8px 4px' }}>
+            {t('settings.streakReminderSettingUp')}
+          </div>
+        )}
+        {pushMsg && (
+          <div style={{ fontSize: 12, color: 'var(--on-surface-variant)', padding: '0 0 8px 4px' }}>
+            {pushMsg}
+          </div>
+        )}
         <button className="btn ghost" style={{ marginTop: 8 }} onClick={() => onNav('stats')}>
           <BarChart3 size={18} /> {t('settings.viewStats')}
         </button>

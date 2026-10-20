@@ -1,3 +1,5 @@
+import { isValidReminderTime } from '../domain/streakReminder'
+
 export type ThemeColor = 'ORANGE' | 'CYAN' | 'EMERALD' | 'PURPLE' | 'GOLD' | 'ROSE'
 export type ThemeMode = 'SYSTEM' | 'LIGHT' | 'DARK'
 
@@ -9,6 +11,10 @@ export interface AppSettings {
   hardcoreMode: boolean
   themeColor: ThemeColor
   themeMode: ThemeMode
+  /** Akşam seri hatırlatıcısı açık mı? (Web Push) */
+  streakReminderEnabled: boolean
+  /** Yerel saat, "20:00" biçiminde (30 dakikalık dilimlere yuvarlanır). */
+  streakReminderTime: string
 }
 
 const KEY = 'foxudoku-settings-v1'
@@ -25,6 +31,8 @@ export const defaultSettings: AppSettings = {
   hardcoreMode: false,
   themeColor: 'ORANGE',
   themeMode: 'DARK',
+  streakReminderEnabled: false,
+  streakReminderTime: '20:00',
 }
 
 export function loadSettings(): AppSettings {
@@ -76,5 +84,12 @@ export function parseSettings(raw: unknown): AppSettings {
     hardcoreMode: typeof v.hardcoreMode === 'boolean' ? v.hardcoreMode : defaultSettings.hardcoreMode,
     themeColor: THEME_COLORS.includes(v.themeColor as ThemeColor) ? (v.themeColor as ThemeColor) : defaultSettings.themeColor,
     themeMode: THEME_MODES.includes(v.themeMode as ThemeMode) ? (v.themeMode as ThemeMode) : defaultSettings.themeMode,
+    streakReminderEnabled:
+      typeof v.streakReminderEnabled === 'boolean'
+        ? v.streakReminderEnabled
+        : defaultSettings.streakReminderEnabled,
+    streakReminderTime: isValidReminderTime(v.streakReminderTime)
+      ? v.streakReminderTime
+      : defaultSettings.streakReminderTime,
   }
 }

@@ -10,7 +10,8 @@
     "loading": "Laden…",
     "copy": "Kopiëren",
     "share": "Delen",
-    "load": "Laden"
+    "load": "Laden",
+    "close": "Sluiten"
   },
   "auth": {
     "signIn": "Inloggen met Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Standaardwachtwoord: foxu (aanpasbaar in de code).",
     "adminErrAccount": "Je moet inloggen met het beheerders-Google-account.",
     "adminErrPw": "Onjuist wachtwoord.",
-    "signInTitle": "INLOGGEN MET GOOGLE"
+    "signInTitle": "INLOGGEN MET GOOGLE",
+    "streakReminderTitle": "Avondherinnering",
+    "streakReminderSub": "Stuurt een melding op je gekozen tijd als je reeks in gevaar is.",
+    "streakReminderTime": "Herinneringstijd",
+    "streakReminderTest": "Testmelding sturen",
+    "streakReminderTestBody": "Testmelding — de herinnering werkt.",
+    "streakReminderTestSent": "Testmelding verzonden.",
+    "streakReminderEnabledMsg": "Herinnering staat aan. We laten het je op je gekozen tijd weten als je reeks in gevaar is.",
+    "streakReminderDenied": "Meldingstoestemming is geweigerd. Sta meldingen toe in je browserinstellingen.",
+    "streakReminderUnsupported": "Deze browser of dit apparaat ondersteunt geen meldingen.",
+    "streakReminderIosHint": "Voeg de app op iPhone eerst toe aan het beginscherm voor meldingen.",
+    "streakReminderError": "Meldingen konden niet worden ingesteld. Probeer het opnieuw.",
+    "streakReminderSettingUp": "Meldingen worden ingesteld… (kan een paar seconden duren)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "We nemen zo snel mogelijk contact op.",
       "updated": "Laatst bijgewerkt: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Je reeks is in gevaar!",
+    "pushBody": "Als je vandaag niet speelt, wordt je reeks van {{streak}} dagen gereset. Speel nu!",
+    "pushBodyFreeze": "Als je vandaag niet speelt, wordt 1 freeze gebruikt. Behoud je reeks van {{streak}} dagen!",
+    "bannerTitle": "Je reeks is in gevaar",
+    "bannerBody": "Als je vandaag niet speelt, wordt je reeks van {{streak}} dagen gereset.",
+    "bannerBodyFreeze": "Als je vandaag niet speelt, wordt 1 freeze gebruikt. Behoud je reeks van {{streak}} dagen!"
   }
 }

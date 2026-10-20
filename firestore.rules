@@ -51,6 +51,18 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if isAdmin();
     }
+    // Web Push abonelikleri (akşam seri hatırlatıcısı).
+    // Misafir oyuncular da hatırlatıcı kurabilsin diye kimlik doğrulaması
+    // istenmez. Belge kimliği endpoint'in SHA-256 özetidir (tahmin edilemez).
+    // Okuma kapalıdır; yalnızca gönderici (Admin SDK) okur.
+    match /push_subscriptions/{tokenId} {
+      allow create, update: if request.resource.data.enabled is bool
+        && request.resource.data.endpoint is string
+        && request.resource.data.reminderTime is string
+        && request.resource.data.timezone is string;
+      allow delete: if true;
+      allow read: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

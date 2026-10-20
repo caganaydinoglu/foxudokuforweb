@@ -10,7 +10,8 @@
     "loading": "Ładowanie…",
     "copy": "Kopiuj",
     "share": "Udostępnij",
-    "load": "Wczytaj"
+    "load": "Wczytaj",
+    "close": "Zamknij"
   },
   "auth": {
     "signIn": "Zaloguj się przez Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Domyślne hasło: foxu (można zmienić w kodzie).",
     "adminErrAccount": "Musisz zalogować się na konto Google administratora.",
     "adminErrPw": "Nieprawidłowe hasło.",
-    "signInTitle": "ZALOGUJ SIĘ PRZEZ GOOGLE"
+    "signInTitle": "ZALOGUJ SIĘ PRZEZ GOOGLE",
+    "streakReminderTitle": "Przypomnienie wieczorne",
+    "streakReminderSub": "Wysyła powiadomienie o wybranej godzinie, jeśli Twoja seria jest zagrożona.",
+    "streakReminderTime": "Godzina przypomnienia",
+    "streakReminderTest": "Wyślij powiadomienie testowe",
+    "streakReminderTestBody": "Powiadomienie testowe — przypomnienie działa.",
+    "streakReminderTestSent": "Wysłano powiadomienie testowe.",
+    "streakReminderEnabledMsg": "Przypomnienie jest włączone. Powiadomimy Cię o wybranej godzinie, jeśli Twoja seria jest zagrożona.",
+    "streakReminderDenied": "Odmówiono pozwolenia na powiadomienia. Zezwól na powiadomienia w ustawieniach przeglądarki.",
+    "streakReminderUnsupported": "Ta przeglądarka lub urządzenie nie obsługuje powiadomień.",
+    "streakReminderIosHint": "Na iPhone dodaj najpierw aplikację do ekranu początkowego, aby otrzymywać powiadomienia.",
+    "streakReminderError": "Nie udało się skonfigurować powiadomień. Spróbuj ponownie.",
+    "streakReminderSettingUp": "Konfigurowanie powiadomień… (może potrwać kilka sekund)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Odpowiemy najszybciej jak to możliwe.",
       "updated": "Ostatnia aktualizacja: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Twoja seria jest zagrożona!",
+    "pushBody": "Jeśli dziś nie zagrasz, Twoja seria {{streak}} dni zostanie wyzerowana. Zagraj teraz!",
+    "pushBodyFreeze": "Jeśli dziś nie zagrasz, zostanie użyte 1 zamrożenie. Utrzymaj serię {{streak}} dni!",
+    "bannerTitle": "Twoja seria jest zagrożona",
+    "bannerBody": "Jeśli dziś nie zagrasz, Twoja seria {{streak}} dni zostanie wyzerowana.",
+    "bannerBodyFreeze": "Jeśli dziś nie zagrasz, zostanie użyte 1 zamrożenie. Utrzymaj serię {{streak}} dni!"
   }
 }

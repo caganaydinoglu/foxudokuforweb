@@ -1,0 +1,14 @@
+{
+  "name": "foxudoku-streak-reminders",
+  "private": true,
+  "type": "module",
+  "description": "FOXUDOKU akşam seri hatırlatıcısı — GitHub Actions zamanlayıcısı",
+  "scripts": {
+    "send": "node send-reminders.mjs",
+    "dry-run": "DRY_RUN=1 node send-reminders.mjs"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.4.0",
+    "web-push": "^3.6.7"
+  }
+}

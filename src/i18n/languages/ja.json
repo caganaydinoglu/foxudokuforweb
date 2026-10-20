@@ -10,7 +10,8 @@
     "loading": "読み込み中…",
     "copy": "コピー",
     "share": "共有",
-    "load": "読み込む"
+    "load": "読み込む",
+    "close": "閉じる"
   },
   "auth": {
     "signIn": "Google でログイン",
@@ -133,7 +134,19 @@
     "adminDefault": "既定のパスワード：foxu（コード内で変更できます）。",
     "adminErrAccount": "管理者の Google アカウントでログインしてください。",
     "adminErrPw": "パスワードが違います。",
-    "signInTitle": "GOOGLE でログイン"
+    "signInTitle": "GOOGLE でログイン",
+    "streakReminderTitle": "夜のリマインダー",
+    "streakReminderSub": "連続記録が危ないとき、選んだ時刻に通知を送ります。",
+    "streakReminderTime": "リマインダー時刻",
+    "streakReminderTest": "テスト通知を送信",
+    "streakReminderTestBody": "テスト通知 — リマインダーは動作しています。",
+    "streakReminderTestSent": "テスト通知を送信しました。",
+    "streakReminderEnabledMsg": "リマインダーはオンです。連続記録が危ないとき、選んだ時刻にお知らせします。",
+    "streakReminderDenied": "通知の許可が拒否されました。ブラウザの設定で通知を許可してください。",
+    "streakReminderUnsupported": "このブラウザまたは端末は通知に対応していません。",
+    "streakReminderIosHint": "iPhoneでは、先にアプリをホーム画面に追加してください。",
+    "streakReminderError": "通知を設定できませんでした。もう一度お試しください。",
+    "streakReminderSettingUp": "通知を設定しています…（数秒かかる場合があります）"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "できるだけ早く返信します。",
       "updated": "最終更新: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 連続記録が危ないです！",
+    "pushBody": "今日プレイしないと、{{streak}}日連続の記録がリセットされます。今すぐプレイ！",
+    "pushBodyFreeze": "今日プレイしないと、フリーズが1つ使われます。{{streak}}日連続の記録を守りましょう！",
+    "bannerTitle": "連続記録が危ないです",
+    "bannerBody": "今日プレイしないと、{{streak}}日連続の記録がリセットされます。",
+    "bannerBodyFreeze": "今日プレイしないと、フリーズが1つ使われます。{{streak}}日連続の記録を守りましょう！"
   }
 }

@@ -10,7 +10,8 @@
     "loading": "Caricamento…",
     "copy": "Copia",
     "share": "Condividi",
-    "load": "Carica"
+    "load": "Carica",
+    "close": "Chiudi"
   },
   "auth": {
     "signIn": "Accedi con Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Password predefinita: foxu (modificabile nel codice).",
     "adminErrAccount": "Devi accedere con l'account Google amministratore.",
     "adminErrPw": "Password errata.",
-    "signInTitle": "ACCEDI CON GOOGLE"
+    "signInTitle": "ACCEDI CON GOOGLE",
+    "streakReminderTitle": "Promemoria serale",
+    "streakReminderSub": "Invia una notifica all'ora scelta se la tua serie è a rischio.",
+    "streakReminderTime": "Ora del promemoria",
+    "streakReminderTest": "Invia notifica di prova",
+    "streakReminderTestBody": "Notifica di prova: il promemoria funziona.",
+    "streakReminderTestSent": "Notifica di prova inviata.",
+    "streakReminderEnabledMsg": "Il promemoria è attivo. Ti avviseremo all'ora scelta se la tua serie è a rischio.",
+    "streakReminderDenied": "Il permesso per le notifiche è stato negato. Consenti le notifiche nelle impostazioni del browser.",
+    "streakReminderUnsupported": "Questo browser o dispositivo non supporta le notifiche.",
+    "streakReminderIosHint": "Su iPhone, aggiungi prima l'app alla schermata Home per le notifiche.",
+    "streakReminderError": "Impossibile configurare le notifiche. Riprova.",
+    "streakReminderSettingUp": "Configurazione delle notifiche… (può richiedere qualche secondo)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Ti risponderemo il prima possibile.",
       "updated": "Ultimo aggiornamento: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 La tua serie è a rischio!",
+    "pushBody": "Se non giochi oggi, la tua serie di {{streak}} giorni verrà azzerata. Gioca ora!",
+    "pushBodyFreeze": "Se non giochi oggi, verrà usato 1 congelamento. Mantieni la tua serie di {{streak}} giorni!",
+    "bannerTitle": "La tua serie è a rischio",
+    "bannerBody": "Se non giochi oggi, la tua serie di {{streak}} giorni verrà azzerata.",
+    "bannerBodyFreeze": "Se non giochi oggi, verrà usato 1 congelamento. Mantieni la tua serie di {{streak}} giorni!"
   }
 }

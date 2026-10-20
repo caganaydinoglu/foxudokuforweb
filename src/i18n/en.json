@@ -10,7 +10,8 @@
     "loading": "Loading…",
     "copy": "Copy",
     "share": "Share",
-    "load": "Load"
+    "load": "Load",
+    "close": "Close"
   },
   "auth": {
     "signIn": "Sign in with Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Default password: foxu (changeable in the code).",
     "adminErrAccount": "You must sign in with the admin Google account.",
     "adminErrPw": "Incorrect password.",
-    "signInTitle": "SIGN IN WITH GOOGLE"
+    "signInTitle": "SIGN IN WITH GOOGLE",
+    "streakReminderTitle": "Evening Reminder",
+    "streakReminderSub": "Sends a notification at your chosen time if your streak is at risk.",
+    "streakReminderTime": "Reminder time",
+    "streakReminderTest": "Send test notification",
+    "streakReminderTestBody": "Test notification — the reminder works.",
+    "streakReminderTestSent": "Test notification sent.",
+    "streakReminderEnabledMsg": "Reminder is on. We'll notify you at your chosen time if your streak is at risk.",
+    "streakReminderDenied": "Notification permission was denied. Allow notifications in your browser settings.",
+    "streakReminderUnsupported": "This browser or device doesn't support notifications.",
+    "streakReminderIosHint": "On iPhone, add the app to your Home Screen first for notifications.",
+    "streakReminderError": "Couldn't set up notifications. Please try again.",
+    "streakReminderSettingUp": "Setting up notifications… (may take a few seconds)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "We will get back to you as soon as possible.",
       "updated": "Last updated: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Your streak is at risk!",
+    "pushBody": "If you don't play today, your {{streak}}-day streak will reset. Play now!",
+    "pushBodyFreeze": "If you don't play today, 1 freeze will be used. Keep your {{streak}}-day streak!",
+    "bannerTitle": "Your streak is at risk",
+    "bannerBody": "If you don't play today, your {{streak}}-day streak will reset.",
+    "bannerBodyFreeze": "If you don't play today, 1 freeze will be used. Keep your {{streak}}-day streak!"
   }
 }

@@ -10,7 +10,8 @@
     "loading": "Cargando…",
     "copy": "Copiar",
     "share": "Compartir",
-    "load": "Cargar"
+    "load": "Cargar",
+    "close": "Cerrar"
   },
   "auth": {
     "signIn": "Iniciar sesión con Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Contraseña predeterminada: foxu (se puede cambiar en el código).",
     "adminErrAccount": "Debes iniciar sesión con la cuenta de Google de administrador.",
     "adminErrPw": "Contraseña incorrecta.",
-    "signInTitle": "INICIAR SESIÓN CON GOOGLE"
+    "signInTitle": "INICIAR SESIÓN CON GOOGLE",
+    "streakReminderTitle": "Recordatorio nocturno",
+    "streakReminderSub": "Envía una notificación a la hora elegida si tu racha está en peligro.",
+    "streakReminderTime": "Hora del recordatorio",
+    "streakReminderTest": "Enviar notificación de prueba",
+    "streakReminderTestBody": "Notificación de prueba: el recordatorio funciona.",
+    "streakReminderTestSent": "Notificación de prueba enviada.",
+    "streakReminderEnabledMsg": "El recordatorio está activo. Te avisaremos a la hora elegida si tu racha está en peligro.",
+    "streakReminderDenied": "Se denegó el permiso de notificaciones. Permite las notificaciones en los ajustes del navegador.",
+    "streakReminderUnsupported": "Este navegador o dispositivo no admite notificaciones.",
+    "streakReminderIosHint": "En iPhone, añade primero la app a la pantalla de inicio para recibir notificaciones.",
+    "streakReminderError": "No se pudieron configurar las notificaciones. Inténtalo de nuevo.",
+    "streakReminderSettingUp": "Configurando las notificaciones… (puede tardar unos segundos)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Te responderemos lo antes posible.",
       "updated": "Última actualización: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 ¡Tu racha está en peligro!",
+    "pushBody": "Si no juegas hoy, tu racha de {{streak}} días se reiniciará. ¡Juega ahora!",
+    "pushBodyFreeze": "Si no juegas hoy, se usará 1 congelación. ¡Mantén tu racha de {{streak}} días!",
+    "bannerTitle": "Tu racha está en peligro",
+    "bannerBody": "Si no juegas hoy, tu racha de {{streak}} días se reiniciará.",
+    "bannerBodyFreeze": "Si no juegas hoy, se usará 1 congelación. ¡Mantén tu racha de {{streak}} días!"
   }
 }

@@ -10,7 +10,8 @@
     "loading": "جارٍ التحميل…",
     "copy": "نسخ",
     "share": "مشاركة",
-    "load": "تحميل"
+    "load": "تحميل",
+    "close": "إغلاق"
   },
   "auth": {
     "signIn": "تسجيل الدخول عبر Google",
@@ -133,7 +134,19 @@
     "adminDefault": "كلمة المرور الافتراضية: foxu (قابلة للتغيير في الكود).",
     "adminErrAccount": "يجب تسجيل الدخول بحساب Google الخاص بالمسؤول.",
     "adminErrPw": "كلمة المرور غير صحيحة.",
-    "signInTitle": "تسجيل الدخول عبر Google"
+    "signInTitle": "تسجيل الدخول عبر Google",
+    "streakReminderTitle": "تذكير مسائي",
+    "streakReminderSub": "يرسل إشعارًا في الوقت الذي تختاره إذا كانت سلسلتك في خطر.",
+    "streakReminderTime": "وقت التذكير",
+    "streakReminderTest": "إرسال إشعار تجريبي",
+    "streakReminderTestBody": "إشعار تجريبي — التذكير يعمل.",
+    "streakReminderTestSent": "تم إرسال الإشعار التجريبي.",
+    "streakReminderEnabledMsg": "التذكير مفعّل. سننبهك في الوقت الذي تختاره إذا كانت سلسلتك في خطر.",
+    "streakReminderDenied": "تم رفض إذن الإشعارات. اسمح بالإشعارات من إعدادات المتصفح.",
+    "streakReminderUnsupported": "هذا المتصفح أو الجهاز لا يدعم الإشعارات.",
+    "streakReminderIosHint": "على iPhone، أضف التطبيق أولًا إلى الشاشة الرئيسية لتلقي الإشعارات.",
+    "streakReminderError": "تعذّر إعداد الإشعارات. حاول مرة أخرى.",
+    "streakReminderSettingUp": "جارٍ إعداد الإشعارات… (قد يستغرق بضع ثوانٍ)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "سنرد في أقرب وقت ممكن.",
       "updated": "آخر تحديث: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 سلسلتك في خطر!",
+    "pushBody": "إذا لم تلعب اليوم، ستُعاد سلسلة {{streak}} يومًا إلى الصفر. العب الآن!",
+    "pushBodyFreeze": "إذا لم تلعب اليوم، سيُستخدم تجميد واحد. حافظ على سلسلة {{streak}} يومًا!",
+    "bannerTitle": "سلسلتك في خطر",
+    "bannerBody": "إذا لم تلعب اليوم، ستُعاد سلسلة {{streak}} يومًا إلى الصفر.",
+    "bannerBodyFreeze": "إذا لم تلعب اليوم، سيُستخدم تجميد واحد. حافظ على سلسلة {{streak}} يومًا!"
   }
 }

@@ -10,7 +10,8 @@
     "loading": "Chargement…",
     "copy": "Copier",
     "share": "Partager",
-    "load": "Charger"
+    "load": "Charger",
+    "close": "Fermer"
   },
   "auth": {
     "signIn": "Se connecter avec Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Mot de passe par défaut : foxu (modifiable dans le code).",
     "adminErrAccount": "Tu dois te connecter avec le compte Google administrateur.",
     "adminErrPw": "Mot de passe incorrect.",
-    "signInTitle": "SE CONNECTER AVEC GOOGLE"
+    "signInTitle": "SE CONNECTER AVEC GOOGLE",
+    "streakReminderTitle": "Rappel du soir",
+    "streakReminderSub": "Envoie une notification à l'heure choisie si ta série est en danger.",
+    "streakReminderTime": "Heure du rappel",
+    "streakReminderTest": "Envoyer une notification test",
+    "streakReminderTestBody": "Notification test — le rappel fonctionne.",
+    "streakReminderTestSent": "Notification test envoyée.",
+    "streakReminderEnabledMsg": "Le rappel est activé. Nous te préviendrons à l'heure choisie si ta série est en danger.",
+    "streakReminderDenied": "L'autorisation de notification a été refusée. Autorise les notifications dans les réglages du navigateur.",
+    "streakReminderUnsupported": "Ce navigateur ou appareil ne prend pas en charge les notifications.",
+    "streakReminderIosHint": "Sur iPhone, ajoute d'abord l'application à l'écran d'accueil pour les notifications.",
+    "streakReminderError": "Impossible de configurer les notifications. Réessaie.",
+    "streakReminderSettingUp": "Configuration des notifications… (cela peut prendre quelques secondes)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Nous vous répondrons dans les plus brefs délais.",
       "updated": "Dernière mise à jour : 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Ta série est en danger !",
+    "pushBody": "Si tu ne joues pas aujourd'hui, ta série de {{streak}} jours sera réinitialisée. Joue maintenant !",
+    "pushBodyFreeze": "Si tu ne joues pas aujourd'hui, 1 gel sera utilisé. Garde ta série de {{streak}} jours !",
+    "bannerTitle": "Ta série est en danger",
+    "bannerBody": "Si tu ne joues pas aujourd'hui, ta série de {{streak}} jours sera réinitialisée.",
+    "bannerBodyFreeze": "Si tu ne joues pas aujourd'hui, 1 gel sera utilisé. Garde ta série de {{streak}} jours !"
   }
 }

@@ -10,7 +10,8 @@
     "loading": "加载中…",
     "copy": "复制",
     "share": "分享",
-    "load": "加载"
+    "load": "加载",
+    "close": "关闭"
   },
   "auth": {
     "signIn": "使用 Google 登录",
@@ -133,7 +134,19 @@
     "adminDefault": "默认密码：foxu（可在代码中修改）。",
     "adminErrAccount": "你必须使用管理员 Google 账号登录。",
     "adminErrPw": "密码错误。",
-    "signInTitle": "使用 GOOGLE 登录"
+    "signInTitle": "使用 GOOGLE 登录",
+    "streakReminderTitle": "晚间提醒",
+    "streakReminderSub": "当你的连续记录有风险时，在所选时间发送通知。",
+    "streakReminderTime": "提醒时间",
+    "streakReminderTest": "发送测试通知",
+    "streakReminderTestBody": "测试通知——提醒功能正常。",
+    "streakReminderTestSent": "测试通知已发送。",
+    "streakReminderEnabledMsg": "提醒已开启。当你的连续记录有风险时，我们会按所选时间通知你。",
+    "streakReminderDenied": "通知权限被拒绝。请在浏览器设置中允许通知。",
+    "streakReminderUnsupported": "此浏览器或设备不支持通知。",
+    "streakReminderIosHint": "在 iPhone 上，请先将应用添加到主屏幕以接收通知。",
+    "streakReminderError": "无法设置通知。请重试。",
+    "streakReminderSettingUp": "正在设置通知…（可能需要几秒钟）"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "我们会尽快回复。",
       "updated": "最后更新：2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 你的连续记录有风险！",
+    "pushBody": "如果今天不玩，你的 {{streak}} 天连续记录将被重置。现在就开始吧！",
+    "pushBodyFreeze": "如果今天不玩，将消耗 1 个冻结。保住你的 {{streak}} 天连续记录！",
+    "bannerTitle": "你的连续记录有风险",
+    "bannerBody": "如果今天不玩，你的 {{streak}} 天连续记录将被重置。",
+    "bannerBodyFreeze": "如果今天不玩，将消耗 1 个冻结。保住你的 {{streak}} 天连续记录！"
   }
 }

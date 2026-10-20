@@ -10,7 +10,8 @@
     "loading": "Carregando…",
     "copy": "Copiar",
     "share": "Compartilhar",
-    "load": "Carregar"
+    "load": "Carregar",
+    "close": "Fechar"
   },
   "auth": {
     "signIn": "Entrar com Google",
@@ -133,7 +134,19 @@
     "adminDefault": "Senha padrão: foxu (pode ser alterada no código).",
     "adminErrAccount": "Você precisa entrar com a conta Google de administrador.",
     "adminErrPw": "Senha incorreta.",
-    "signInTitle": "INICIAR SESSÃO COM O GOOGLE"
+    "signInTitle": "INICIAR SESSÃO COM O GOOGLE",
+    "streakReminderTitle": "Lembrete noturno",
+    "streakReminderSub": "Envia uma notificação na hora escolhida se a tua sequência estiver em risco.",
+    "streakReminderTime": "Hora do lembrete",
+    "streakReminderTest": "Enviar notificação de teste",
+    "streakReminderTestBody": "Notificação de teste — o lembrete funciona.",
+    "streakReminderTestSent": "Notificação de teste enviada.",
+    "streakReminderEnabledMsg": "O lembrete está ativo. Avisaremos-te na hora escolhida se a tua sequência estiver em risco.",
+    "streakReminderDenied": "A permissão de notificações foi negada. Permite as notificações nas definições do navegador.",
+    "streakReminderUnsupported": "Este navegador ou dispositivo não suporta notificações.",
+    "streakReminderIosHint": "No iPhone, adiciona primeiro a app ao ecrã principal para receber notificações.",
+    "streakReminderError": "Não foi possível configurar as notificações. Tenta novamente.",
+    "streakReminderSettingUp": "A configurar as notificações… (pode demorar alguns segundos)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Responderemos o mais breve possível.",
       "updated": "Última atualização: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 A tua sequência está em risco!",
+    "pushBody": "Se não jogares hoje, a tua sequência de {{streak}} dias será reiniciada. Joga agora!",
+    "pushBodyFreeze": "Se não jogares hoje, será usado 1 congelamento. Mantém a tua sequência de {{streak}} dias!",
+    "bannerTitle": "A tua sequência está em risco",
+    "bannerBody": "Se não jogares hoje, a tua sequência de {{streak}} dias será reiniciada.",
+    "bannerBodyFreeze": "Se não jogares hoje, será usado 1 congelamento. Mantém a tua sequência de {{streak}} dias!"
   }
 }

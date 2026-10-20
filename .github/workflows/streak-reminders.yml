@@ -1,0 +1,71 @@
+name: Streak reminders
+
+# Akşam seri hatırlatıcısı. Her 30 dakikada bir çalışır; her abonelik için
+# kullanıcının kendi saat diliminde seçtiği saat geldiyse ve bugün henüz
+# oynamadıysa Web Push gönderir.
+#
+# Gerekli GitHub secret'ları (Settings → Secrets and variables → Actions):
+#   FIREBASE_SERVICE_ACCOUNT  service account JSON (tek satır)
+#   VAPID_PUBLIC_KEY          src/config/push.ts ile aynı
+#   VAPID_PRIVATE_KEY         gizli anahtar
+#   VAPID_SUBJECT             mailto:... veya https://foxudoku.web.app
+#
+# Kurulum: docs/STREAK-REMINDERS.md
+
+on:
+  schedule:
+    # 30 dakikada bir (GitHub zamanlamaları birkaç dakika gecikebilir).
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Göndermeden yalnızca logla'
+        type: boolean
+        default: false
+      force:
+        description: 'Zaman/seri kontrollerini atla (dikkat!)'
+        type: boolean
+        default: false
+      only_doc:
+        description: 'Yalnızca bu belge kimliğini işle (test)'
+        type: string
+        required: false
+        default: ''
+
+# Aynı anda iki gönderim olmasın (çift bildirim riski).
+concurrency:
+  group: streak-reminders
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: scheduler/package-lock.json
+
+      - name: Install scheduler deps
+        run: npm ci --prefix scheduler --no-audit --no-fund
+
+      - name: Send reminders
+        env:
+          TZ: UTC
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          FORCE: ${{ inputs.force && '1' || '' }}
+          ONLY_DOC: ${{ inputs.only_doc }}
+        run: node scheduler/send-reminders.mjs

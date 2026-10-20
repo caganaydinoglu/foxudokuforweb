@@ -429,6 +429,23 @@ body::before {
   color: var(--on-bg); font-size: 12px; font-weight: 700;
   padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
 }
+
+/* Akşam seri hatırlatıcısı (uygulama içi yedek) */
+.streak-reminder {
+  display: flex; align-items: center; gap: 10px;
+  background: color-mix(in srgb, var(--error) 14%, transparent);
+  color: var(--on-bg);
+  border-bottom: 1px solid var(--border-soft);
+  padding: 8px 12px;
+}
+.streak-reminder-icon { color: var(--error); flex: none; }
+.streak-reminder-text {
+  display: flex; flex-direction: column; gap: 1px;
+  flex: 1; min-width: 0; font-size: 12px; line-height: 1.35;
+}
+.streak-reminder-text b { font-size: 12.5px; }
+.streak-reminder-text span { color: var(--on-surface-variant); }
+.streak-reminder .icon-btn { flex: none; }
 .update-bar-btn {
   display: inline-flex; align-items: center; gap: 5px;
   background: var(--primary); color: var(--on-primary);

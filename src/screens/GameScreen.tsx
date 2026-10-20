@@ -12,6 +12,7 @@ import { evaluateAchievements, loadSeenBadges, saveSeenBadges, type EvaluatedAch
 import { randomFact } from '../store/foxFacts'
 import type { AuthUser } from '../store/firebase'
 import { BoardView } from '../components/BoardView'
+import { StreakReminderBanner } from '../components/StreakReminderBanner'
 import { ActionBar, NumberPad } from '../components/Controls'
 import { FoxLogo } from '../components/FoxLogo'
 import type { Equipped } from '../domain/accessories'
@@ -357,6 +358,13 @@ export function GameScreen({
           </button>
         </div>
       </header>
+
+      <StreakReminderBanner
+        settings={settings}
+        stats={game.stats}
+        streak={game.streak}
+        freezes={game.freezes}
+      />
 
       {loading || !state ? (
         <div className="loading">

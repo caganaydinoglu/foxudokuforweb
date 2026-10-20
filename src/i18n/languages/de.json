@@ -10,7 +10,8 @@
     "loading": "Lädt…",
     "copy": "Kopieren",
     "share": "Teilen",
-    "load": "Laden"
+    "load": "Laden",
+    "close": "Schließen"
   },
   "auth": {
     "signIn": "Mit Google anmelden",
@@ -133,7 +134,19 @@
     "adminDefault": "Standardpasswort: foxu (im Code änderbar).",
     "adminErrAccount": "Du musst dich mit dem Admin-Google-Konto anmelden.",
     "adminErrPw": "Falsches Passwort.",
-    "signInTitle": "MIT GOOGLE ANMELDEN"
+    "signInTitle": "MIT GOOGLE ANMELDEN",
+    "streakReminderTitle": "Abend-Erinnerung",
+    "streakReminderSub": "Sendet eine Benachrichtigung zur gewählten Zeit, wenn deine Serie gefährdet ist.",
+    "streakReminderTime": "Erinnerungszeit",
+    "streakReminderTest": "Testbenachrichtigung senden",
+    "streakReminderTestBody": "Testbenachrichtigung – die Erinnerung funktioniert.",
+    "streakReminderTestSent": "Testbenachrichtigung gesendet.",
+    "streakReminderEnabledMsg": "Erinnerung ist aktiv. Wir benachrichtigen dich zur gewählten Zeit, wenn deine Serie gefährdet ist.",
+    "streakReminderDenied": "Benachrichtigungsberechtigung wurde verweigert. Erlaube Benachrichtigungen in den Browsereinstellungen.",
+    "streakReminderUnsupported": "Dieser Browser oder dieses Gerät unterstützt keine Benachrichtigungen.",
+    "streakReminderIosHint": "Füge die App auf dem iPhone zuerst zum Home-Bildschirm hinzu.",
+    "streakReminderError": "Benachrichtigungen konnten nicht eingerichtet werden. Bitte versuche es erneut.",
+    "streakReminderSettingUp": "Benachrichtigungen werden eingerichtet… (kann einige Sekunden dauern)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "Wir melden uns so schnell wie möglich.",
       "updated": "Zuletzt aktualisiert: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Deine Serie ist in Gefahr!",
+    "pushBody": "Wenn du heute nicht spielst, wird deine {{streak}}-Tage-Serie zurückgesetzt. Spiel jetzt!",
+    "pushBodyFreeze": "Wenn du heute nicht spielst, wird 1 Freeze verbraucht. Behalte deine {{streak}}-Tage-Serie!",
+    "bannerTitle": "Deine Serie ist in Gefahr",
+    "bannerBody": "Wenn du heute nicht spielst, wird deine {{streak}}-Tage-Serie zurückgesetzt.",
+    "bannerBodyFreeze": "Wenn du heute nicht spielst, wird 1 Freeze verbraucht. Behalte deine {{streak}}-Tage-Serie!"
   }
 }

@@ -7,7 +7,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     // .tsx de dahil: ekranların gerçek render'ı da test edilir (bkz. coop/CoopScreen.test.tsx).
-    include: ['src/**/*.test.ts', 'src/**/*.test.tsx'],
+    include: ['src/**/*.test.ts', 'src/**/*.test.tsx', 'scheduler/**/*.test.mjs'],
     globals: true,
   },
 })

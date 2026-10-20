@@ -10,7 +10,8 @@
     "loading": "Yükleniyor…",
     "copy": "Kopyala",
     "share": "Paylaş",
-    "load": "Yükle"
+    "load": "Yükle",
+    "close": "Kapat"
   },
   "auth": {
     "signIn": "Google ile giriş yap",
@@ -133,7 +134,19 @@
     "adminDefault": "Varsayılan şifre: foxu (kodda değiştirilebilir).",
     "adminErrAccount": "Yönetici Google hesabıyla giriş yapmalısınız.",
     "adminErrPw": "Şifre hatalı.",
-    "signInTitle": "GOOGLE İLE OTURUM AÇ"
+    "signInTitle": "GOOGLE İLE OTURUM AÇ",
+    "streakReminderTitle": "Akşam Hatırlatıcısı",
+    "streakReminderSub": "Serin tehlikedeyse seçtiğin saatte bildirim gönderir.",
+    "streakReminderTime": "Hatırlatma saati",
+    "streakReminderTest": "Test bildirimi gönder",
+    "streakReminderTestBody": "Test bildirimi — hatırlatıcı çalışıyor.",
+    "streakReminderTestSent": "Test bildirimi gönderildi.",
+    "streakReminderEnabledMsg": "Hatırlatıcı açık. Serin tehlikedeyse seçtiğin saatte haber vereceğiz.",
+    "streakReminderDenied": "Bildirim izni verilmedi. Tarayıcı ayarlarından izin vermelisin.",
+    "streakReminderUnsupported": "Bu tarayıcı veya cihaz bildirimleri desteklemiyor.",
+    "streakReminderIosHint": "iPhone'da bildirim için önce Safari'de 'Ana Ekrana Ekle' yapmalısın.",
+    "streakReminderError": "Bildirim kurulamadı. Tekrar deneyin.",
+    "streakReminderSettingUp": "Bildirim kuruluyor… (birkaç saniye sürebilir)"
   },
   "game": {
     "title": "FOXUDOKU",
@@ -934,5 +947,13 @@
       "p2": "En kısa sürede dönüş yapılacaktır.",
       "updated": "Son güncelleme: 2026"
     }
+  },
+  "reminder": {
+    "pushTitle": "🔥 Serin tehlikede!",
+    "pushBody": "Bugün oynamazsan {{streak}} günlük serin sıfırlanacak. Hemen oyna!",
+    "pushBodyFreeze": "Bugün oynamazsan 1 dondurman harcanacak. {{streak}} günlük serini koru!",
+    "bannerTitle": "Serin tehlikede",
+    "bannerBody": "Bugün oynamazsan {{streak}} günlük serin sıfırlanacak.",
+    "bannerBodyFreeze": "Bugün oynamazsan 1 dondurman harcanacak. {{streak}} günlük serini koru."
   }
 }
