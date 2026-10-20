@@ -160,6 +160,7 @@
     "googleSignIn": "使用 Google 登录",
     "newGameTitle": "开始新游戏",
     "settingsTitle": "设置",
+    "modes": "模式",
     "mistakesProgress": "错误：{{mistakes}}/{{limit}}",
     "armorActive": "护甲生效中",
     "goldenDice": "黄金骰子",

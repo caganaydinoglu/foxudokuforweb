@@ -160,6 +160,7 @@
     "googleSignIn": "Google로 로그인",
     "newGameTitle": "새 게임 시작",
     "settingsTitle": "설정",
+    "modes": "모드",
     "mistakesProgress": "실수: {{mistakes}}/{{limit}}",
     "armorActive": "방어막 활성화",
     "goldenDice": "황금 주사위",

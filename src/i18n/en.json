@@ -160,6 +160,7 @@
     "googleSignIn": "Sign in with Google",
     "newGameTitle": "Start a new game",
     "settingsTitle": "Settings",
+    "modes": "Modes",
     "mistakesProgress": "MISTAKES: {{mistakes}}/{{limit}}",
     "armorActive": "Armor active",
     "goldenDice": "Golden die",

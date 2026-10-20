@@ -160,6 +160,7 @@
     "googleSignIn": "Войти через Google",
     "newGameTitle": "Начать новую игру",
     "settingsTitle": "Настройки",
+    "modes": "Режимы",
     "mistakesProgress": "ОШИБКИ: {{mistakes}}/{{limit}}",
     "armorActive": "Броня активна",
     "goldenDice": "Золотой кубик",

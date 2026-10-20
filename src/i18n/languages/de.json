@@ -160,6 +160,7 @@
     "googleSignIn": "Mit Google anmelden",
     "newGameTitle": "Neues Spiel starten",
     "settingsTitle": "Einstellungen",
+    "modes": "Modi",
     "mistakesProgress": "FEHLER: {{mistakes}}/{{limit}}",
     "armorActive": "Schild aktiv",
     "goldenDice": "Goldener Würfel",

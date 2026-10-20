@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import confetti from 'canvas-confetti'
-import { BarChart3, Check, Coins, Flame, Gift, Handshake, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, X, Zap } from 'lucide-react'
+import { BarChart3, Check, Coins, Flame, Gift, Handshake, Medal, Plus, Settings as SettingsIcon, Share2, Shield, Star, Swords, Timer, Trophy, Users, X, Zap } from 'lucide-react'
 import { formatTime } from '../domain/sudoku'
 import type { GameApi } from '../game/useSudokuGame'
 import type { AppSettings, ThemeColor, ThemeMode } from '../store/settings'
@@ -96,6 +96,8 @@ export function GameScreen({
   const [newBadges, setNewBadges] = useState<EvaluatedAchievement[]>([])
   const [fact, setFact] = useState<string | null>(null)
   const [focusMode, setFocusMode] = useState(false)
+  const [modesOpen, setModesOpen] = useState(false)
+  const modesRef = useRef<HTMLDivElement | null>(null)
   const lastFact = useRef(-1)
   const factTimer = useRef<number | null>(null)
   const fPressCount = useRef(0)
@@ -117,6 +119,23 @@ export function GameScreen({
   useEffect(() => () => {
     if (factTimer.current !== null) window.clearTimeout(factTimer.current)
   }, [])
+
+  // Modlar menüsü: dışına tıklayınca veya Esc ile kapanır.
+  useEffect(() => {
+    if (!modesOpen) return
+    const onPointer = (e: PointerEvent) => {
+      if (modesRef.current && !modesRef.current.contains(e.target as Node)) setModesOpen(false)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setModesOpen(false)
+    }
+    document.addEventListener('pointerdown', onPointer)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('pointerdown', onPointer)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [modesOpen])
 
   // Oyun bitiminde tek seferlik geri bildirim (timer her saniye render eder, ref ile korunur)
   useEffect(() => {
@@ -319,6 +338,49 @@ export function GameScreen({
           <button className="coin-pill" onClick={() => onNav('shop')} title={t('game.shopTitle')}>
             <Coins size={15} /> {coins}
           </button>
+          {/* Mobilde Düello + Ortak Çözüm tek menüde (üst panel). Masaüstünde alttaki iki tuş kalır. */}
+          <div className="modes-wrap modes-mobile" ref={modesRef}>
+            <button
+              type="button"
+              className="icon-btn"
+              title={t('game.modes')}
+              aria-label={t('game.modes')}
+              aria-haspopup="menu"
+              aria-expanded={modesOpen}
+              onClick={() => {
+                tactileFeedback(settings.vibrationEnabled, 'tap')
+                setModesOpen(v => !v)
+              }}
+            >
+              <Users size={20} />
+            </button>
+            {modesOpen && (
+              <div className="modes-dropdown" role="menu" aria-label={t('game.modes')}>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setModesOpen(false)
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('duel')
+                  }}
+                >
+                  <Swords size={17} /> {t('game.duelButton')}
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => {
+                    setModesOpen(false)
+                    tactileFeedback(settings.vibrationEnabled, 'tap')
+                    onNav('coop')
+                  }}
+                >
+                  <Handshake size={17} /> {t('game.coopButton')}
+                </button>
+              </div>
+            )}
+          </div>
           {user ? (
             <button
               className="avatar"
@@ -465,7 +527,7 @@ export function GameScreen({
 
               {/* DÜELLO girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
               <button
-                className="duel-entry"
+                className="duel-entry desktop-modes"
                 onClick={() => {
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('duel')
@@ -477,7 +539,7 @@ export function GameScreen({
 
               {/* ORTAK ÇÖZÜM girişi — modu kaldırmak istersen bu tuşu silmen yeterli. */}
               <button
-                className="duel-entry"
+                className="duel-entry desktop-modes"
                 onClick={() => {
                   tactileFeedback(settings.vibrationEnabled, 'tap')
                   onNav('coop')

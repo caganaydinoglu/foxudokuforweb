@@ -160,6 +160,7 @@
     "googleSignIn": "Inloggen met Google",
     "newGameTitle": "Nieuw spel starten",
     "settingsTitle": "Instellingen",
+    "modes": "Modi",
     "mistakesProgress": "FOUTEN: {{mistakes}}/{{limit}}",
     "armorActive": "Schild actief",
     "goldenDice": "Gouden dobbelsteen",

@@ -160,6 +160,7 @@
     "googleSignIn": "Zaloguj się przez Google",
     "newGameTitle": "Rozpocznij nową grę",
     "settingsTitle": "Ustawienia",
+    "modes": "Tryby",
     "mistakesProgress": "BŁĘDY: {{mistakes}}/{{limit}}",
     "armorActive": "Pancerz aktywny",
     "goldenDice": "Złota kość",

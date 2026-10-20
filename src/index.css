@@ -120,6 +120,30 @@ body::before {
 .fox-bubble b { display: block; color: var(--primary); font-size: 12px; margin-bottom: 4px; letter-spacing: .5px; }
 .fox-bubble p { margin: 0; }
 .top-actions { display: flex; align-items: center; gap: 4px; }
+
+/* Mobil "Modlar" menüsü: Düello + Ortak Çözüm tek ikonda. */
+.modes-wrap { position: relative; }
+.modes-mobile { display: none; }
+.modes-dropdown {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 40;
+  min-width: 190px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--surface); border-radius: 14px; padding: 6px;
+  box-shadow: 0 12px 40px rgba(0,0,0,.45), inset 0 0 0 1px var(--border-soft);
+  animation: pop .16s ease-out;
+}
+.modes-dropdown button {
+  display: flex; align-items: center; gap: 10px;
+  border: 0; background: transparent; color: var(--on-surface);
+  font-family: inherit; font-weight: 800; font-size: 13px;
+  padding: 11px 12px; border-radius: 10px; cursor: pointer; text-align: left;
+}
+.modes-dropdown button:hover { background: var(--surface-variant); }
+.modes-dropdown button:active { transform: scale(.98); }
+.modes-dropdown svg { color: var(--primary); flex: none; }
+@media (max-width: 919px) {
+  .modes-mobile { display: block; }
+  .duel-entry.desktop-modes { display: none; }
+}
 .streak-pill {
   display: flex; align-items: center; gap: 4px;
   background: var(--primary-container); color: var(--on-primary-container);

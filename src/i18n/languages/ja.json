@@ -160,6 +160,7 @@
     "googleSignIn": "Google でログイン",
     "newGameTitle": "新しいゲームを始める",
     "settingsTitle": "設定",
+    "modes": "モード",
     "mistakesProgress": "ミス：{{mistakes}}/{{limit}}",
     "armorActive": "アーマー有効",
     "goldenDice": "黄金のサイコロ",

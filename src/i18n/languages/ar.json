@@ -160,6 +160,7 @@
     "googleSignIn": "تسجيل الدخول عبر Google",
     "newGameTitle": "بدء لعبة جديدة",
     "settingsTitle": "الإعدادات",
+    "modes": "الأوضاع",
     "mistakesProgress": "الأخطاء: {{mistakes}}/{{limit}}",
     "armorActive": "الدرع مفعّل",
     "goldenDice": "زهر ذهبي",

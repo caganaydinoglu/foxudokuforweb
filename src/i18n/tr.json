@@ -160,6 +160,7 @@
     "googleSignIn": "Google ile giriş yap",
     "newGameTitle": "Yeni oyun başlat",
     "settingsTitle": "Ayarlar",
+    "modes": "Modlar",
     "mistakesProgress": "HATALAR: {{mistakes}}/{{limit}}",
     "armorActive": "Zırh aktif",
     "goldenDice": "Altın zar",

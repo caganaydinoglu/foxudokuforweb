@@ -160,6 +160,7 @@
     "googleSignIn": "Iniciar sesión con Google",
     "newGameTitle": "Empezar una nueva partida",
     "settingsTitle": "Ajustes",
+    "modes": "Modos",
     "mistakesProgress": "ERRORES: {{mistakes}}/{{limit}}",
     "armorActive": "Armadura activa",
     "goldenDice": "Dado dorado",
