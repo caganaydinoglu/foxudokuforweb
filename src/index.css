@@ -400,6 +400,11 @@ body::before {
 
 .footer-note { text-align: center; color: var(--on-surface-variant); font-size: 12px; padding: 12px; }
 
+/* Fiziksel klavye ipucu yalnızca fare/klavye olan cihazlarda görünür. */
+@media (hover: none) and (pointer: coarse) {
+  .keyboard-hint { display: none; }
+}
+
 /* Bulut / hesap kartı */
 .acct-row { display: flex; align-items: center; gap: 14px; }
 .avatar-lg {
@@ -428,6 +433,12 @@ body::before {
   background: color-mix(in srgb, var(--primary) 18%, transparent);
   color: var(--on-bg); font-size: 12px; font-weight: 700;
   padding: 6px 12px; border-bottom: 1px solid var(--border-soft);
+}
+
+/* İlk şerit çentik/status bar'ın altında kalmasın. */
+.offline-bar:first-child,
+.update-bar:first-child {
+  padding-top: max(6px, env(safe-area-inset-top));
 }
 
 /* Akşam seri hatırlatıcısı (uygulama içi yedek) */

@@ -696,7 +696,7 @@ export default function CoopScreen({
                 game.useHint()
               }}
             />
-            <div className="footer-note">
+            <div className="footer-note keyboard-hint">
               {t('game.kbKeyboard')} <kbd>1</kbd>–<kbd>9</kbd> {t('game.kbType')} • <kbd>←↑↓→</kbd> {t('game.kbSelect')} •{' '}
               <kbd>⌫</kbd> {t('game.kbErase')} • <kbd>U</kbd> {t('game.kbUndo')} • <kbd>H</kbd> {t('game.kbHint')}
             </div>
