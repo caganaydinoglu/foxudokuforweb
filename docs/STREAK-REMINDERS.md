@@ -50,7 +50,7 @@ bildirimi gönderen sistem.
   ayarlandı.
 - Firestore kuralları ve istemci kodu hazır.
 
-## Yapılması gereken tek şey: service account
+## Yapılması gereken: service account + Firestore izni
 
 Göndericinin Firestore'u okuyabilmesi için bir service account anahtarı gerekir.
 Bu anahtar **hiçbir zaman** repoya eklenmez; yalnızca GitHub secret'ı olur.
@@ -64,9 +64,17 @@ Bu anahtar **hiçbir zaman** repoya eklenmez; yalnızca GitHub secret'ı olur.
    ```
 
 3. İndirilen dosyayı bilgisayarından sil.
+4. **Firestore iznini ver.** Bu projede varsayılan
+   `firebase-adminsdk-fbsvc@foxudoku.iam.gserviceaccount.com` hesabı
+   Firestore'a erişemiyor (`PERMISSION_DENIED`). Düzeltmek için:
+   [Google Cloud Console → IAM](https://console.cloud.google.com/iam-admin/iam?project=foxudoku)
+   → **Grant access** → principal:
+   `firebase-adminsdk-fbsvc@foxudoku.iam.gserviceaccount.com`
+   → rol: **Cloud Datastore User** → **Save**.
+   Rol birkaç dakikada yayılır; sonra workflow'u yeniden çalıştır.
 
-> Varsayılan `firebase-adminsdk` hesabı Firestore'a zaten erişebilir. Yeni bir
-> hesap oluşturduysan **Cloud Datastore User** rolü yeterlidir.
+> Admin SDK Firestore kurallarını **atlar**; bu hata `firestore.rules` ile
+> ilgili değildir, Google Cloud IAM rolü eksiktir.
 
 ## Yayınlama
 
@@ -96,6 +104,38 @@ firebase deploy --only firestore:rules,hosting --project foxudoku
    ```
 
    `force=true` zaman/seri kontrollerini atlar; yalnızca test için kullan.
+
+## Sorun giderme
+
+### `PERMISSION_DENIED: Missing or insufficient permissions`
+
+Service account doğru projede (`foxudoku`) ama Firestore rolü yok. Admin SDK
+Firestore kurallarını atladığı için bu bir IAM sorunudur:
+
+1. [IAM & Admin](https://console.cloud.google.com/iam-admin/iam?project=foxudoku)
+   sayfasını aç.
+2. `firebase-adminsdk-fbsvc@foxudoku.iam.gserviceaccount.com` satırını bul →
+   kalem (**Edit principal**) → **Add another role** →
+   **Cloud Datastore User** → **Save**.
+3. Birkaç dakika bekle, sonra dry-run'ı yeniden çalıştır:
+
+   ```sh
+   gh workflow run streak-reminders.yml -f dry_run=true
+   gh run list --workflow=streak-reminders.yml --limit 1
+   gh run view --log
+   ```
+
+Workflow logunda `service account: ... (proje: foxudoku)` satırı hangi
+hesabın kullanıldığını gösterir.
+
+### Bildirim gelmiyor
+
+- Ayarlar → Akşam Hatırlatıcısı açık mı, saat geçti mi?
+- Seri en az 1 mi? Seri 0 ise gönderilmez.
+- Bugün oynandıysa gönderilmez.
+- iOS'ta uygulama Ana Ekrana eklenmiş mi (iOS 16.4+)?
+- Abonelik belgesi `push_subscriptions` içinde `enabled: true` mı?
+- GitHub Actions zamanlamaları gecikebilir; 15 dakika bekle.
 
 ## Ücretsiz kota
 
