@@ -105,6 +105,10 @@ firebase deploy --only firestore:rules,hosting --project foxudoku
 
    `force=true` zaman/seri kontrollerini atlar; yalnızca test için kullan.
 
+   > `force=true` gerçek gönderim yapar ve o gün için `lastSentLocalDay`
+   > alanını yazar. Aynı gün normal akışta ikinci bildirim gelmez; ertesi gün
+   > seçilen saatte devam eder.
+
 ## Sorun giderme
 
 ### `PERMISSION_DENIED: Missing or insufficient permissions`
