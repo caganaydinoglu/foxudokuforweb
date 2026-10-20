@@ -68,6 +68,19 @@ jobs:
           cache: npm
           cache-dependency-path: scheduler/package-lock.json
 
+      - name: Service account kontrolü
+        if: steps.secret.outputs.missing != 'true'
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          node -e "
+            const s = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT);
+            console.log('type:', s.type);
+            console.log('project_id:', s.project_id);
+            console.log('client_email:', s.client_email);
+            console.log('private_key:', s.private_key ? 'var' : 'YOK');
+          "
+
       - name: Install scheduler deps
         if: steps.secret.outputs.missing != 'true'
         run: npm ci --prefix scheduler --no-audit --no-fund

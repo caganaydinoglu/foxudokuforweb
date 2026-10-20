@@ -54,6 +54,11 @@ try {
   fail('FIREBASE_SERVICE_ACCOUNT geçerli JSON değil.')
 }
 
+// Gizli olmayan kimlik alanları: yanlış proje/hesap teşhisinde işe yarar.
+console.log(
+  `service account: ${serviceAccount.client_email ?? '?'} (proje: ${serviceAccount.project_id ?? '?'})`,
+)
+
 webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY)
 admin.initializeApp({ credential: admin.credential.cert(serviceAccount) })
 const db = admin.firestore()
@@ -205,6 +210,16 @@ async function main() {
 }
 
 main().catch((error) => {
+  const code = error?.code
+  const message = String(error?.message ?? error)
+  if (code === 7 || /PERMISSION_DENIED/.test(message)) {
+    console.error(
+      '✖ Firestore izni yok. Service account\'a "Cloud Datastore User" (veya "Firebase Admin SDK Administrator Service Agent") rolü gerekli.',
+    )
+    console.error(
+      '  Google Cloud Console → IAM & Admin → IAM: service account satırına rolü ekle. Ayrıntı: docs/STREAK-REMINDERS.md',
+    )
+  }
   console.error('✖ beklenmeyen hata:', error)
   process.exit(1)
 })
