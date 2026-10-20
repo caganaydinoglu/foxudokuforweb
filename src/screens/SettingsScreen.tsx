@@ -8,7 +8,8 @@ import { GOLD_PRICE, ROSE_PRICE } from '../store/wallet'
 import { isFirebaseConfigured, type AuthUser } from '../store/firebase'
 import { GoogleLogo } from '../components/GoogleLogo'
 import { TestLoginDialog } from '../components/TestLoginDialog'
-import { clearStats } from '../store/stats'
+import { WidgetSection } from '../components/WidgetSection'
+import { clearStats, type GameStat } from '../store/stats'
 import { snapReminderTime } from '../domain/streakReminder'
 import {
   disablePush,
@@ -44,6 +45,7 @@ export function SettingsScreen({
   onCleared,
   streak,
   freezes,
+  stats,
   lastSuccessDay,
 }: {
   settings: AppSettings
@@ -60,6 +62,8 @@ export function SettingsScreen({
   /** Akşam hatırlatıcısı kaydına yazılacak güncel seri bilgisi. */
   streak: number
   freezes: number
+  /** Android widget anlık görüntüsü için son oyunlar. */
+  stats: GameStat[]
   lastSuccessDay: string | null
 }) {
   const [showDelete, setShowDelete] = useState(false)
@@ -406,6 +410,14 @@ export function SettingsScreen({
           </div>
           <div className="set-col">
         <InstallSection />
+
+        <WidgetSection
+          user={user}
+          stats={stats}
+          streak={streak}
+          freezes={freezes}
+          themeColor={settings.themeColor}
+        />
 
         <div className="center">
           <h3>{t('settings.scanFromPhone')}</h3>

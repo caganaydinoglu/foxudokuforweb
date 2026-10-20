@@ -28,6 +28,7 @@ import { earnForGame, loadWallet, saveWallet, type Wallet } from './store/wallet
 import { buildSyncMessage } from './domain/syncMessage'
 import { hasSuccessToday, localDayKey } from './domain/streakReminder'
 import { isPushSupported, markPushDisabled, syncPushSubscription } from './store/push'
+import { publishWidgetSnapshot } from './store/widgetSnapshot'
 // Düellonun veri tipi (sadece tip: tembel paketi yüklemez).
 import type { DuelStatPayload } from './duel/DuelScreen'
 // Ortak çözümün veri tipi (sadece tip: tembel paketi yüklemez).
@@ -219,6 +220,24 @@ export default function App() {
     lastSuccessDay,
     i18n.language,
   ])
+
+  // ── Android ana ekran widget'ı ──────────────────────────────────────────
+  // Giriş varsa seri/hafta anlık görüntüsünü herkese açık okunabilen belgeye
+  // yaz. Widget uygulaması Google girişi yapmadan bu belgeyi okur.
+  useEffect(() => {
+    if (!user) return
+    const timer = window.setTimeout(() => {
+      void publishWidgetSnapshot({
+        user,
+        stats: game.stats,
+        streak: game.streak,
+        freezes: game.freezes,
+        language: i18n.language,
+        themeColor: settings.themeColor,
+      })
+    }, 1800)
+    return () => window.clearTimeout(timer)
+  }, [user, game.stats, game.streak, game.freezes, settings.themeColor, i18n.language])
 
   const doSync = useCallback(
     async (u: AuthUser) => {
@@ -414,6 +433,7 @@ export default function App() {
             }}
             streak={game.streak}
             freezes={game.freezes}
+            stats={game.stats}
             lastSuccessDay={lastSuccessDay}
           />
         )}
