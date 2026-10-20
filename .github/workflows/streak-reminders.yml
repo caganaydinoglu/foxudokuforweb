@@ -61,6 +61,7 @@ jobs:
           fi
 
       - name: Node
+        if: steps.secret.outputs.missing != 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -68,6 +69,7 @@ jobs:
           cache-dependency-path: scheduler/package-lock.json
 
       - name: Install scheduler deps
+        if: steps.secret.outputs.missing != 'true'
         run: npm ci --prefix scheduler --no-audit --no-fund
 
       - name: Send reminders
