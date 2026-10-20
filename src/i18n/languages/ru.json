@@ -68,6 +68,7 @@
     "signOut": "Выйти",
     "syncing": "Синхронизация…",
     "credits": "Designed by Çağan Aydınoğlu",
+    "version": "Версия {{version}}",
     "appearance": "ВНЕШНИЙ ВИД",
     "scanFromPhone": "ОТСКАНИРУЙ С ТЕЛЕФОНА!",
     "howToPlay": "КАК ИГРАТЬ?",

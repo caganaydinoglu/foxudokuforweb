@@ -68,6 +68,7 @@
     "signOut": "Se déconnecter",
     "syncing": "Synchronisation…",
     "credits": "Designed by Çağan Aydınoğlu",
+    "version": "Version {{version}}",
     "appearance": "APPARENCE",
     "scanFromPhone": "SCANNE DEPUIS TON TÉLÉPHONE !",
     "howToPlay": "COMMENT JOUER ?",

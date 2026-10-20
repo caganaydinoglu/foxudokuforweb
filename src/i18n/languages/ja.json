@@ -68,6 +68,7 @@
     "signOut": "ログアウト",
     "syncing": "同期中…",
     "credits": "Designed by Çağan Aydınoğlu",
+    "version": "バージョン {{version}}",
     "appearance": "外観",
     "scanFromPhone": "スマホでスキャン！",
     "howToPlay": "遊び方は？",
