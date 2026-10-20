@@ -48,6 +48,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Secret kontrolü
+        id: secret
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+            echo "::warning::FIREBASE_SERVICE_ACCOUNT secret'ı yok; hatırlatıcılar atlandı. Kurulum: docs/STREAK-REMINDERS.md"
+          else
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Node
         uses: actions/setup-node@v4
         with:
@@ -59,6 +71,7 @@ jobs:
         run: npm ci --prefix scheduler --no-audit --no-fund
 
       - name: Send reminders
+        if: steps.secret.outputs.missing != 'true'
         env:
           TZ: UTC
           FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
