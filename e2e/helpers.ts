@@ -1,9 +1,10 @@
 // E2E yardımcıları — gizli test girişi (©'a 5 dokunuş) ile oturum açma.
+// Parolalar repoda tutulmaz: E2E_HOST_PASSWORD ve E2E_GUEST_PASSWORD ortam değişkenlerinden okunur.
 import { test as base, expect } from '@playwright/test'
 import type { Page } from '@playwright/test'
 
-export const HOST = { email: 'host@foxudoku.test', password: 'FoxuTest#2026!host' }
-export const GUEST = { email: 'guest@foxudoku.test', password: 'FoxuTest#2026!guest' }
+export const HOST = { email: 'host@foxudoku.test', password: process.env.E2E_HOST_PASSWORD ?? '' }
+export const GUEST = { email: 'guest@foxudoku.test', password: process.env.E2E_GUEST_PASSWORD ?? '' }
 
 // Her testten önce onboarding'i atla ve Türkçe/ORANGE/karanlık tema ayarla.
 export const test = base.extend({
