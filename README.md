@@ -1,38 +1,37 @@
-# 🦊 FOXUDOKU
+# FOXUDOKU
 
-**Tek başına, birlikte ya da kapışarak oynanan tilki temalı Sudoku.**
-*A fox-themed Sudoku web app with duel and co-op modes, 14 languages and cloud sync.*
+A fox-themed Sudoku web app you can play solo, head-to-head or together.
 
-### 👉 [Hemen oyna: foxudoku.web.app](https://foxudoku.web.app)
+**[Play at foxudoku.web.app](https://foxudoku.web.app)**
 
 <p>
-  <img src="docs/screenshots/oyun-koyu.png" alt="FOXUDOKU koyu tema" width="300">
-  <img src="docs/screenshots/oyun-acik.png" alt="FOXUDOKU açık tema" width="300">
+  <img src="docs/screenshots/oyun-koyu.png" alt="Dark theme" width="300">
+  <img src="docs/screenshots/oyun-acik.png" alt="Light theme" width="300">
 </p>
 
-## Öne çıkanlar
+## Features
 
-- ⚔️ **Düello:** Oda koduyla aynı bulmacayı yarışarak çöz, rövanş iste
-- 🤝 **Co-op:** Aynı tahtayı iki kişi eş zamanlı çöz
-- 🔥 **Seri ve rozetler:** Günlük seri, istatistikler, oyun geçmişi
-- 🦊 **Tilki giydirme:** Kazandığın parayla aksesuar al
-- ☁️ **Bulut senkronu:** Google ile giriş yap, ilerlemen cihazlar arasında taşınsın
-- 🌍 **14 dil** ve sağdan sola (RTL) desteği
-- 🎨 Açık, koyu ve farklı renk temaları
+- **Duel:** race on the same puzzle with a room code, then ask for a rematch
+- **Co-op:** solve one board together in real time
+- **Progress:** daily streaks, badges, statistics and game history
+- **Shop:** spend in-game coins on accessories for the fox
+- **Cloud sync:** sign in with Google to keep progress across devices
+- **14 languages**, including right-to-left support
+- Light, dark and multiple color themes
 
-## Teknolojiler
+## Tech
 
-React · TypeScript · Vite · Firebase (Auth, Firestore) · i18next · Vitest · Playwright · GitHub Actions
+React, TypeScript, Vite, Firebase (Auth, Firestore), i18next, Vitest, Playwright, GitHub Actions
 
-## Çalıştırma
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Testler: `npm test` · Firebase kurulumu ve mimari ayrıntıları: [docs/GELISTIRME.md](docs/GELISTIRME.md)
+Tests: `npm test`. Setup and architecture notes (in Turkish): [docs/GELISTIRME.md](docs/GELISTIRME.md)
 
-## Lisans
+## License
 
-© 2026 Çağan Aydınoğlu. Tüm hakları saklıdır. Ayrıntılar: [LICENSE](LICENSE)
+© 2026 Çağan Aydınoğlu. All rights reserved. See [LICENSE](LICENSE).
